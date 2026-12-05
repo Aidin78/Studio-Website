@@ -1,9 +1,9 @@
 import { BackToTop } from "@/components/back-to-top"
 import { Closing } from "@/components/home/closing"
-import { FeaturedWork } from "@/components/home/featured-work"
 import { Hero } from "@/components/home/hero"
-import { Intro } from "@/components/home/intro"
+import { MoreWork } from "@/components/home/more-work"
 import { Process } from "@/components/home/process"
+import { ProjectReel } from "@/components/home/project-reel"
 import { Services } from "@/components/home/services"
 import { Support } from "@/components/home/support"
 import { SiteFooter } from "@/components/site-footer"
@@ -15,8 +15,8 @@ export default function Home() {
       <SiteHeader />
       <main id="top">
         <Hero />
-        <Intro />
-        <FeaturedWork />
+        <ProjectReel />
+        <MoreWork />
         <Services />
         <Process />
         <Support />
