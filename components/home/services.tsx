@@ -7,7 +7,7 @@ export function Services() {
     <section
       id={site.services.id}
       aria-labelledby="services-title"
-      className="scroll-mt-24 border-t border-line"
+      className="scroll-mt-24 border-t border-line bg-white"
     >
       <Container className="py-20 md:py-28">
         <Reveal>
@@ -24,7 +24,7 @@ export function Services() {
             {site.services.items.map((item) => (
               <li
                 key={item.number}
-                className="group grid gap-3 border-t border-line py-8 transition-colors hover:bg-[#f6f6f6] md:grid-cols-12 md:gap-6 md:px-4"
+                className="group grid gap-3 border-t border-line py-8 transition-colors hover:bg-[#f7f4ed] md:grid-cols-12 md:gap-6 md:px-4"
               >
                 <span className="text-sm text-accent md:col-span-2">
                   {item.number}

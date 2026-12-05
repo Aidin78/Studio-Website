@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #ffffff;
-  --ink: #1a1a1a;
-  --muted: #4d4d4d;
-  --accent: #0e8f62;
-  --line: rgba(0, 0, 0, 0.1);
+  --paper: #f7f4ed;
+  --ink: #101c22;
+  --muted: #53605f;
+  --accent: #1f9f78;
+  --line: rgba(16, 28, 34, 0.14);
 }
 
 @theme inline {
@@ -36,7 +36,14 @@ html {
 body {
   background: var(--paper);
   color: var(--ink);
+  background-image: radial-gradient(rgba(16, 28, 34, 0.045) 0.6px, transparent 0.6px);
+  background-size: 7px 7px;
 }
+
+.phone-rail { scrollbar-width: thin; scrollbar-color: rgba(156, 247, 200, 0.45) transparent; }
+.phone-rail::-webkit-scrollbar { height: 7px; }
+.phone-rail::-webkit-scrollbar-track { background: transparent; }
+.phone-rail::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(156, 247, 200, 0.45); }
 
 .logo-draw path,
 .logo-draw ellipse {

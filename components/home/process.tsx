@@ -7,7 +7,7 @@ export function Process() {
     <section
       id={site.process.id}
       aria-labelledby="process-title"
-      className="scroll-mt-24 border-t border-line"
+      className="scroll-mt-24 border-t border-line bg-[#f7f4ed]"
     >
       <Container className="py-20 md:py-28">
         <Reveal>
@@ -22,7 +22,7 @@ export function Process() {
           </h2>
           <ol className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {site.process.steps.map((step) => (
-              <li key={step.number} className="group border-t border-line pt-5">
+              <li key={step.number} className="group rounded-2xl border border-line bg-white/60 p-5 transition-colors hover:bg-[#101c22] hover:text-white">
                 <span className="text-sm text-accent transition-colors group-hover:text-[#ff6ea5]">
                   {step.number}
                 </span>

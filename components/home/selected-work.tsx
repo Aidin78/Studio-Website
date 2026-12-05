@@ -5,8 +5,9 @@ import { site } from "@/content/site"
 export function SelectedWork() {
   return (
     <section
+      id={site.work.id}
       aria-labelledby="work-title"
-      className="scroll-mt-28 border-t border-black/10"
+      className="scroll-mt-28 border-t border-black/10 bg-[#f7f4ed]"
     >
       <Container className="py-20 md:py-28">
         <Reveal>
@@ -23,10 +24,10 @@ export function SelectedWork() {
             {site.work.lede}
           </p>
         </Reveal>
-        <div className="mt-16 grid gap-10 md:grid-cols-2 md:gap-x-8 md:gap-y-14">
+        <div className="mt-16 grid gap-8 md:grid-cols-12 md:gap-10">
           {site.work.projects.map((project) => (
-            <article key={project.number} className="group">
-              <div className="overflow-hidden rounded-2xl border border-black/10 bg-[#101418]">
+            <article key={project.number} className={`group md:col-span-6 ${project.number === "01" || project.number === "04" ? "md:col-span-7" : ""}`}>
+              <div className="overflow-hidden rounded-[1.35rem] border border-black/10 bg-[#101418] shadow-[0_15px_40px_rgba(20,25,20,0.08)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={project.image}
@@ -39,7 +40,7 @@ export function SelectedWork() {
                 />
               </div>
               <div className="mt-4">
-                <p className="text-sm text-[#8a8a8a]">
+                <p className="text-xs font-medium tracking-[0.12em] text-[#7b817a] uppercase">
                   {project.number}
                   <span className="text-[#1a1a1a]"> · {project.businessType}</span>
                 </p>

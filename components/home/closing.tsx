@@ -9,7 +9,7 @@ export function Closing() {
     <section
       id={site.closing.id}
       aria-labelledby="start-title"
-      className="scroll-mt-24"
+      className="scroll-mt-24 bg-[#ff8faf]"
     >
       <Container className="py-20 md:py-32">
         <Reveal>

@@ -51,8 +51,8 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-30 transition-colors duration-300 ${
-        solid || open ? "bg-white text-[#1a1a1a]" : "bg-transparent text-white"
+      className={`fixed inset-x-0 top-0 z-30 transition-all duration-300 ${
+        solid || open ? "border-b border-black/10 bg-[#f7f4ed]/90 text-[#101c22] shadow-[0_8px_30px_rgba(16,28,34,0.06)] backdrop-blur-xl" : "bg-transparent text-white"
       }`}
     >
       <Container className="flex h-[72px] items-center justify-between gap-4 md:h-28">
@@ -68,12 +68,12 @@ export function SiteHeader() {
           />
         </a>
         <nav aria-label="Sections" className="hidden md:block">
-          <ul className="flex items-center gap-12">
+          <ul className={`flex items-center gap-8 rounded-full border px-5 py-3 backdrop-blur-md ${solid || open ? "border-black/10" : "border-white/15"}`}>
             {site.nav.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="text-[22px] font-light transition-colors hover:text-[#7ddec8] focus-visible:outline-2 focus-visible:outline-offset-4"
+                  className="text-sm font-medium transition-colors hover:text-[#1f9f78] focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   {item.label}
                 </a>
