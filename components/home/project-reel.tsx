@@ -2,13 +2,14 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react"
+import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react"
 import { type CSSProperties, useRef, useState } from "react"
 import { site } from "@/content/site"
 
 const projects = site.featured.projects
 const last = projects.length - 1
 const stages = ["#eed2c9", "#c3d6da", "#d9d2bc"]
+const thread = "M-60 350 C160 510 205 110 450 175 S680 448 847 264 S1070 42 1290 148"
 
 function ProjectSlide({ index }: { index: number }) {
   const project = projects[index]
@@ -36,6 +37,9 @@ export function ProjectReel() {
   const [mobileActive, setMobileActive] = useState(0)
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] })
   const progress = useSpring(scrollYProgress, { stiffness: 150, damping: 30 })
+  const touchPosition = useMotionValue(0)
+  const touchTrace = useTransform(touchPosition, [0, 1], [.12, 1])
+  const desktopTrace = useTransform(progress, [0, 1], [.12, 1])
   // Hold each composition long enough to read before sliding the film strip.
   const x = useTransform(progress, [0, .17, .41, .59, .83, 1], ["0%", "0%", "-100%", "-100%", "-200%", "-200%"])
   useMotionValueEvent(progress, "change", value => setActive(value < .29 ? 0 : value < .71 ? 1 : last))
@@ -56,6 +60,11 @@ export function ProjectReel() {
   return (
     <section ref={section} id={site.featured.id} data-header="dark" aria-labelledby="reel-title" className="project-reel bg-ink text-paper">
       <div className="reel-stage">
+        <svg className="reel-thread" aria-hidden="true" viewBox="0 0 1240 540" preserveAspectRatio="none" fill="none">
+          <path d={thread} stroke="currentColor" opacity=".18" />
+          <motion.path className="desktop-trace" d={thread} stroke="currentColor" style={{ pathLength: desktopTrace }} />
+          <motion.path className="touch-trace" d={thread} stroke="currentColor" style={{ pathLength: touchTrace }} />
+        </svg>
         <div className="reel-inner">
           <header className="flex items-center justify-between gap-5">
             <h2 id="reel-title" className="font-serif text-[clamp(2rem,4vw,3.8rem)] leading-none tracking-[-0.045em]">Selected work</h2>
@@ -74,11 +83,12 @@ export function ProjectReel() {
           </div>
           <div className="reel-window" ref={rail} onScroll={event => {
             const node = event.currentTarget
+            touchPosition.set(node.scrollLeft / Math.max(1, node.scrollWidth - node.clientWidth))
             setMobileActive(Math.round(node.scrollLeft / node.clientWidth))
           }}>
             <motion.div className="reel-strip" style={{ x }}>
               {projects.map((project, index) => (
-                <div key={project.slug} className="reel-cell" onFocus={() => {
+                <div key={project.slug} className="reel-cell" data-desktop-current={active === index} data-touch-current={mobileActive === index} onFocus={() => {
                   // Bring an offscreen case into view when reached via the keyboard.
                   if (rail.current && getComputedStyle(rail.current).overflowX === "clip" && active !== index) select(index)
                 }}>

@@ -26,13 +26,15 @@ export function PhoneGallery() {
   }
 
   return (
-    <section aria-labelledby="phone-title" data-header="light" className="overflow-hidden bg-[#dae6df] text-ink">
+    <section aria-labelledby="phone-title" data-header="light" data-scene={active} className="phone-stage overflow-hidden text-ink">
       <Container className="grid items-center gap-8 py-16 md:grid-cols-[0.85fr_1.15fr] md:py-24">
         <div>
           <h2 id="phone-title" className="max-w-[12ch] font-serif text-[clamp(2.8rem,5.5vw,5.5rem)] leading-[0.95] tracking-[-0.05em]">On the small screen.</h2>
           <div className="mt-8 min-h-24 border-l-2 border-ink/30 pl-4" aria-live="polite">
-            <h3 className="text-xl">{screens[active].caption}</h3>
-            <p className="mt-1 max-w-[32ch] text-base text-ink/70">{screens[active].detail}</p>
+            <div key={active} className="phone-description">
+              <h3 className="text-xl">{screens[active].caption}</h3>
+              <p className="mt-1 max-w-[32ch] text-base text-ink/70">{screens[active].detail}</p>
+            </div>
           </div>
           <div className="mt-4 flex gap-2">
             {[-1, 1].map(step => (
@@ -54,7 +56,7 @@ export function PhoneGallery() {
           setActive(index < 0 ? screens.length - 1 : index)
         }}>
           {screens.map(({ project }, index) => (
-            <figure key={project.slug} data-current={active === index} className="phone-screen">
+            <figure key={project.slug} data-current={active === index} data-side={Math.sign(index - active)} className="phone-screen">
               <div className="relative aspect-[0.462] overflow-hidden rounded-[1.65rem] border-[5px] border-[#202728] bg-ink shadow-xl">
                 <Image src={project.mobileImage} alt={`${project.title} mobile homepage`} fill sizes="(max-width: 600px) 57vw, 234px" className="object-cover object-top" />
               </div>
