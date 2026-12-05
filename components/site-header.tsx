@@ -195,7 +195,7 @@ export function SiteHeader() {
                       />
                     ) : null}
                     <a
-                      href={item.href}
+                      href={item.href.startsWith("#") ? (onHome ? item.href : `/${item.href}`) : item.href}
                       aria-current={isActive ? "location" : undefined}
                       onPointerEnter={() => setHovered(item.href)}
                       onFocus={() => setHovered(item.href)}
