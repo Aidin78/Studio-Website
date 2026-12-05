@@ -5,8 +5,10 @@ import { Reveal } from "@/components/home/reveal"
 import { TextLink } from "@/components/ui/button"
 import { archive, archiveSlug, site } from "@/content/site"
 
-const featuredTitles = new Set(site.featured.projects.map((project) => project.title))
-const projects = archive.filter((project) => !featuredTitles.has(project.title)).slice(0, 6)
+const featuredTitles = new Set<string>(site.featured.projects.map((project) => project.title))
+const otherProjects = archive.filter((project) => !featuredTitles.has(project.title))
+const projects = otherProjects.slice(0, 6)
+const remaining = otherProjects.slice(6)
 
 export function MoreWork() {
   return (
@@ -21,12 +23,12 @@ export function MoreWork() {
               </p>
             </Reveal>
             <h2 id="more-work-title" className="mt-4 max-w-[12ch] font-serif text-[clamp(2.4rem,4.7vw,4.6rem)] leading-[0.96] font-light tracking-[-0.045em]">
-              Different teams. Different challenges.
+              {site.featured.title}
             </h2>
           </div>
           <div className="max-w-sm md:pb-2">
             <p className="text-base leading-7 text-muted">A few more websites and products from the archive, each built around the needs of its team.</p>
-            <TextLink href="/work" className="mt-5">Browse all 26 projects</TextLink>
+            <TextLink href="/work" className="mt-5">{`Browse all ${archive.length} projects`}</TextLink>
           </div>
         </div>
 
@@ -51,13 +53,24 @@ export function MoreWork() {
                       <h3 className="font-serif text-2xl tracking-[-0.03em] md:text-[1.7rem]">{project.title}</h3>
                       <p className="mt-1 text-sm text-muted">{project.businessType}</p>
                     </div>
-                    <span className="pt-1 text-xs tracking-[0.12em] text-muted">{String(index + 1).padStart(2, "0")}</span>
                   </div>
                 </Link>
               </Reveal>
             )
           })}
         </div>
+        <details className="mt-12 border-y border-line py-4">
+          <summary className="cursor-pointer py-2 font-medium">More studio projects ({remaining.length})</summary>
+          <ul className="mt-4 grid gap-x-8 sm:grid-cols-2">
+            {remaining.map(project => (
+              <li key={project.title} className="border-t border-line">
+                <Link href={`/work/${archiveSlug(project.title)}`} className="flex items-center justify-between gap-3 py-4 hover:underline">
+                  {project.title}<span className="text-right text-sm text-muted">{project.businessType}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
       </Container>
     </section>
   )

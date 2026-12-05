@@ -347,3 +347,75 @@ html[data-preloaded] .preloader {
   background-position: 0% 100%;
   background-size: 100% 1px;
 }
+
+/* The studio mark's elliptical forms, drawn as a single tilted volume. */
+.studio-orbit {
+  position: absolute;
+  pointer-events: none;
+  width: min(64vw, 880px);
+  aspect-ratio: 1;
+  top: -9%;
+  right: -10%;
+  transform: rotate(-24deg);
+  mask-image: linear-gradient(130deg, #000 40%, transparent 94%);
+}
+.studio-orbit i {
+  position: absolute;
+  inset: 14% 6%;
+  border: clamp(1px, .19vw, 3px) solid #93d4c6;
+  border-bottom-color: #25616b;
+  border-left-color: #477d87;
+  border-radius: 50%;
+  box-shadow: inset 1px 0 2px #c5f7df66;
+}
+.reel-stage { overflow: clip; }
+.reel-inner { width: min(100% - 2.5rem, 86rem); margin: auto; padding-block: 4.5rem; }
+.reel-window { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.reel-strip { display: flex; }
+@media (max-width: 899.98px), (max-height: 579.98px), (prefers-reduced-motion: reduce) {
+  .reel-strip { transform: none !important; }
+  .reel-line > div { transform: scaleX(var(--touch-progress)) !important; transition: transform .35s ease; }
+}
+.reel-cell { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; }
+.reel-picture { display: grid; place-items: center; padding: 5%; border-radius: 1rem; }
+.reel-print { display: block; position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: .4rem; box-shadow: 0 15px 32px #17202133; }
+.reel-caption { padding: 1.5rem .3rem .5rem; }
+.reel-selector[data-touch-current="true"] { background: var(--paper); color: var(--ink); }
+.reel-window:focus-within { outline-offset: 3px; }
+.reel-picture:focus-visible { outline-offset: -4px; }
+
+@media (min-width: 900px) and (min-height: 580px) and (prefers-reduced-motion: no-preference) {
+  .project-reel { height: 245svh; }
+  .reel-stage { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; }
+  .reel-inner { padding: 5rem 1rem 2rem; }
+  .reel-window { overflow: clip; }
+  .reel-slide { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, .9fr); align-items: center; gap: 5%; }
+  .reel-picture { height: min(61svh, 42rem); }
+  .reel-print { height: 100%; }
+  .reel-selector[data-touch-current] { background: transparent; color: var(--paper); }
+  .reel-selector[data-desktop-current="true"] { background: var(--paper); color: var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-strip { display: grid; gap: 3rem; }
+  .reel-controls, .reel-line { display: none; }
+  .reel-window { margin-top: 2rem; }
+  .phone-screen { transition: none !important; }
+}
+.phone-gallery {
+  --phone-width: clamp(10rem, 56vw, 14.6rem);
+  display: flex;
+  position: relative;
+  min-width: 0;
+  align-items: center;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-block: 1.5rem;
+}
+.phone-gallery::before, .phone-gallery::after { content: ""; flex: 0 0 calc(50% - var(--phone-width) / 2 - 24px); }
+.phone-screen { flex: 0 0 var(--phone-width); scroll-snap-align: center; opacity: .62; scale: .88; transition: scale .45s, opacity .45s; }
+.phone-screen[data-current="true"] { opacity: 1; scale: 1; }
+@media (max-width: 650px) {
+  .studio-orbit { width: 90vw; top: -12%; right: -30%; opacity: .75; }
+}

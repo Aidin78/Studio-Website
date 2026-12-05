@@ -2,6 +2,7 @@ import { BackToTop } from "@/components/back-to-top"
 import { Closing } from "@/components/home/closing"
 import { Hero } from "@/components/home/hero"
 import { MoreWork } from "@/components/home/more-work"
+import { PhoneGallery } from "@/components/home/phone-gallery"
 import { Process } from "@/components/home/process"
 import { ProjectReel } from "@/components/home/project-reel"
 import { Services } from "@/components/home/services"
@@ -17,6 +18,7 @@ export default function Home() {
         <Hero />
         <ProjectReel />
         <MoreWork />
+        <PhoneGallery />
         <Services />
         <Process />
         <Support />

@@ -58,7 +58,7 @@ export const site = {
   ],
   hero: {
     eyebrow: "Web design and development studio",
-    title: "Websites that help businesses grow, and teams that can run them.",
+    title: "Custom websites your team can run.",
     lede: "For founders and small teams who need a professional website, a clear handoff, and support after launch.",
     secondaryCta: {
       label: "See the work",
