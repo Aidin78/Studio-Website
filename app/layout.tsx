@@ -1,7 +1,25 @@
 import type { Metadata } from "next"
+import { Fraunces, Outfit } from "next/font/google"
 import type { ReactNode } from "react"
+import { Cursor } from "@/components/cursor"
+import { Preloader } from "@/components/preloader"
+import { Providers } from "@/components/providers"
+import { SmoothScroll } from "@/components/smooth-scroll"
 import { site } from "@/content/site"
 import "./globals.css"
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
+  axes: ["opsz", "SOFT"],
+})
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  display: "swap",
+})
 
 export const metadata: Metadata = {
   title: `${site.name} — Websites for growing businesses`,
@@ -10,15 +28,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full bg-paper font-sans text-ink">
+    <html lang="en" className={`${fraunces.variable} ${outfit.variable}`} suppressHydrationWarning>
+      <body className="min-h-svh bg-paper font-sans text-ink">
         <a
           href="#top"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[110] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
         >
           Skip to content
         </a>
-        {children}
+        <Preloader />
+        <SmoothScroll />
+        <Cursor />
+        <Providers>{children}</Providers>
       </body>
     </html>
   )

@@ -25,13 +25,13 @@ type Puff = {
 }
 
 const orbs: Orb[] = [
-  { angle: 0.4, spin: 0.18, orbit: 0.2, size: 0.46, color: "32, 140, 150" },
-  { angle: 1.7, spin: -0.14, orbit: 0.26, size: 0.52, color: "12, 70, 88" },
-  { angle: 3.1, spin: 0.11, orbit: 0.15, size: 0.34, color: "120, 214, 204" },
-  { angle: 4.4, spin: -0.16, orbit: 0.22, size: 0.4, color: "20, 110, 120" },
+  { angle: 0.4, spin: 0.16, orbit: 0.2, size: 0.5, color: "40, 120, 140" },
+  { angle: 1.7, spin: -0.12, orbit: 0.26, size: 0.56, color: "22, 44, 74" },
+  { angle: 3.1, spin: 0.1, orbit: 0.15, size: 0.3, color: "64, 195, 197" },
+  { angle: 4.4, spin: -0.14, orbit: 0.22, size: 0.42, color: "36, 64, 110" },
 ]
 
-const puffColors = ["150, 230, 224", "64, 195, 197", "180, 236, 230", "40, 120, 130"]
+const puffColors = ["120, 210, 214", "64, 195, 197", "150, 170, 210", "40, 90, 130"]
 
 export function SmokeField({ className = "" }: SmokeFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -101,7 +101,7 @@ export function SmokeField({ className = "" }: SmokeFieldProps) {
       current.x += (pointer.x - current.x) * 0.06
       current.y += (pointer.y - current.y) * 0.06
       context.clearRect(0, 0, width, height)
-      context.fillStyle = "#071018"
+      context.fillStyle = "#0d0f11"
       context.fillRect(0, 0, width, height)
       context.globalCompositeOperation = "lighter"
 
@@ -109,7 +109,7 @@ export function SmokeField({ className = "" }: SmokeFieldProps) {
         const turn = media.matches ? orb.angle : orb.angle + time * orb.spin * 0.001
         const x = width * (0.52 + Math.cos(turn) * orb.orbit + (current.x - 0.55) * 0.48)
         const y = height * (0.42 + Math.sin(turn * 0.8) * orb.orbit * 0.7 + (current.y - 0.4) * 0.4)
-        drawOrb(x, y, orb.size * Math.min(width, height), orb.color, 0.5)
+        drawOrb(x, y, orb.size * Math.max(width, height) * 0.62, orb.color, 0.42)
       })
 
       for (let index = puffs.length - 1; index >= 0; index -= 1) {
@@ -149,16 +149,21 @@ export function SmokeField({ className = "" }: SmokeFieldProps) {
     observer.observe(parent)
     parent.addEventListener("pointermove", onPointerMove)
 
-    if (!media.matches) {
-      const tick = (time: number) => {
-        draw(time)
-        frame = requestAnimationFrame(tick)
-      }
+    const tick = (time: number) => {
+      draw(time)
       frame = requestAnimationFrame(tick)
     }
+    const visibility = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame)
+      if (entry.isIntersecting && !media.matches) {
+        frame = requestAnimationFrame(tick)
+      }
+    })
+    visibility.observe(parent)
 
     return () => {
       cancelAnimationFrame(frame)
+      visibility.disconnect()
       observer.disconnect()
       parent.removeEventListener("pointermove", onPointerMove)
     }

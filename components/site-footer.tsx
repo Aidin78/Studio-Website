@@ -1,40 +1,56 @@
+"use client"
+
+import { motion, useScroll, useTransform } from "motion/react"
+import { useRef } from "react"
 import { Container } from "@/components/container"
 import { StudioLogo } from "@/components/studio-logo"
+import { RollText } from "@/components/ui/roll-text"
 import { site } from "@/content/site"
 
 export function SiteFooter() {
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] })
+  const y = useTransform(scrollYProgress, [0, 1], ["35%", "0%"])
+  const opacity = useTransform(scrollYProgress, [0.2, 1], [0, 1])
+
   return (
-    <footer className="border-t border-black/10">
-      <Container className="flex min-h-48 flex-col justify-center gap-8 py-12 md:min-h-72 md:flex-row md:items-center md:justify-between">
-        <a
-          href="#top"
-          aria-label={site.name}
-          className="block w-52 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:w-64"
-        >
-          <StudioLogo className="h-auto w-full" />
-        </a>
-        <nav aria-label="Footer">
-          <ul className="flex flex-wrap gap-x-8 gap-y-3">
+    <footer ref={ref} data-header="dark" className="relative overflow-hidden bg-ink text-paper">
+      <Container className="grid gap-12 pt-24 pb-10 md:grid-cols-12 md:pt-32">
+        <div className="md:col-span-5">
+          <p className="max-w-xs font-serif text-3xl leading-tight font-light tracking-[-0.03em]">
+            Websites that a business can keep running.
+          </p>
+          <a href={`mailto:${site.email}`} className="draw-line mt-6 inline-block text-paper/70 hover:text-paper">
+            {site.email}
+          </a>
+        </div>
+        <nav aria-label="Footer" className="md:col-span-4 md:col-start-9">
+          <ul className="grid grid-cols-2 gap-x-8 gap-y-3">
             {site.nav.map((item) => (
               <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="text-lg font-light transition-colors hover:text-[#0e8f62] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-                >
-                  {item.label}
+                <a href={item.href} className="roll-trigger text-lg text-paper/70 transition-colors hover:text-paper">
+                  <RollText text={item.label} />
                 </a>
               </li>
             ))}
             <li>
-              <a
-                href={site.cta.href}
-                className="text-lg font-medium text-[#0e8f62] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-              >
-                {site.cta.label}
+              <a href="#top" className="roll-trigger text-lg text-paper/70 transition-colors hover:text-paper">
+                <RollText text="Back to top ↑" />
               </a>
             </li>
           </ul>
         </nav>
+      </Container>
+      <Container>
+        <motion.div style={{ y, opacity }} className="pb-6 will-change-transform">
+          <StudioLogo tone="paper" className="h-auto w-full" />
+        </motion.div>
+        <div className="flex flex-wrap justify-between gap-4 border-t border-line-dark py-6 text-xs text-paper/45">
+          <span>
+            © 2026 {site.name}
+          </span>
+          <span>Design, build, launch, support.</span>
+        </div>
       </Container>
     </footer>
   )

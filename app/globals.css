@@ -1,64 +1,151 @@
 @import "tailwindcss";
 
+/*
+ * Palette: a warm paper, a near-black ink, and one accent taken from the
+ * logo (#40c3c5). The accent is used for small signals only, never for
+ * large fills or body text on light backgrounds.
+ */
 :root {
-  --paper: #f7f4ed;
-  --ink: #101c22;
-  --muted: #53605f;
-  --accent: #1f9f78;
-  --line: rgba(16, 28, 34, 0.14);
+  --paper: #f2f0eb;
+  --paper-2: #e8e5de;
+  --ink: #0d0f11;
+  --ink-2: #16191c;
+  --muted: #62666b;
+  --accent: #40c3c5;
+  --line: rgba(13, 15, 17, 0.12);
+  --line-dark: rgba(242, 240, 235, 0.12);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 @theme inline {
   --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
   --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-line: var(--line);
-  --font-serif: "Fraunces", "Iowan Old Style", "Times New Roman", serif;
-  --font-sans: "Outfit", "Avenir Next", Avenir, Arial, sans-serif;
+  --color-line-dark: var(--line-dark);
+  --font-serif: var(--font-fraunces), "Iowan Old Style", "Times New Roman", serif;
+  --font-sans: var(--font-outfit), "Avenir Next", Avenir, Arial, sans-serif;
+  --ease-out-expo: var(--ease-out);
+  --ease-in-out-quart: var(--ease-in-out);
 }
 
 html {
   color-scheme: light;
-  scroll-behavior: smooth;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
 
-  .reel-viewport {
-    overflow-x: auto;
-  }
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
-  background-image: radial-gradient(rgba(16, 28, 34, 0.045) 0.6px, transparent 0.6px);
-  background-size: 7px 7px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-.phone-rail { scrollbar-width: thin; scrollbar-color: rgba(156, 247, 200, 0.45) transparent; }
-.phone-rail::-webkit-scrollbar { height: 7px; }
-.phone-rail::-webkit-scrollbar-track { background: transparent; }
-.phone-rail::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(156, 247, 200, 0.45); }
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- Preloader ---------- */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  pointer-events: none;
+  animation: preloader-out 0.9s var(--ease-in-out) 1.05s forwards;
+}
+
+.preloader__logo {
+  width: min(58vw, 340px);
+  animation: preloader-logo 0.7s var(--ease-in-out) 1s forwards;
+}
+
+.preloader__bar {
+  position: absolute;
+  bottom: 12vh;
+  left: 50%;
+  width: min(40vw, 220px);
+  height: 1px;
+  transform: translateX(-50%);
+  background: var(--line-dark);
+  overflow: hidden;
+}
+
+.preloader__bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: preloader-bar 0.95s var(--ease-out) 0.1s forwards;
+}
+
+@keyframes preloader-out {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+
+@keyframes preloader-logo {
+  to {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+@keyframes preloader-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.preloader {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Already played in this visit: skip the curtain. */
+html[data-preloaded] .preloader {
+  display: none;
+}
+
+/* ---------- Logo draw ---------- */
 
 .logo-draw path,
 .logo-draw ellipse {
   stroke-dasharray: 2800;
   stroke-dashoffset: 2800;
-  animation: logo-draw 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: logo-draw 1.5s var(--ease-out) forwards;
 }
 
 .logo-draw ellipse:nth-of-type(1) {
-  animation-delay: 0.15s;
+  animation-delay: 0.12s;
 }
 
 .logo-draw .logo-dot {
   opacity: 0;
-  animation: logo-dot 0.35s ease 1.15s forwards;
+  animation: logo-dot 0.35s ease 0.9s forwards;
 }
 
 @keyframes logo-draw {
@@ -73,7 +160,293 @@ body {
   }
 }
 
+/* ---------- Text roll on hover ---------- */
+
+.roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.roll__line {
+  display: inline-flex;
+  white-space: pre;
+}
+
+.roll__line--clone {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.roll__char {
+  display: inline-block;
+  transition: transform 0.55s var(--ease-out);
+  transition-delay: calc(var(--i) * 18ms);
+}
+
+.roll__line--clone .roll__char {
+  transform: translateY(105%);
+}
+
+.roll-trigger:hover .roll__line:not(.roll__line--clone) .roll__char,
+.roll-trigger:focus-visible .roll__line:not(.roll__line--clone) .roll__char {
+  transform: translateY(-105%);
+}
+
+.roll-trigger:hover .roll__line--clone .roll__char,
+.roll-trigger:focus-visible .roll__line--clone .roll__char {
+  transform: translateY(0);
+}
+
+/* ---------- Underline that draws in and out ---------- */
+
+.draw-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.6s var(--ease-out);
+}
+
+.draw-line:hover,
+.draw-line:focus-visible {
+  background-position: 0% 100%;
+  background-size: 100% 1px;
+}
+
+/* ---------- Spotlight card ---------- */
+
+.spotlight {
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--x) var(--y),
+    rgba(64, 195, 197, 0.16),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+}
+
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* ---------- Custom cursor ---------- */
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  pointer-events: none;
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor {
+    display: block;
+  }
+}
+
+.cursor__dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 999px;
+  background: #fff;
+  mix-blend-mode: difference;
+  transition:
+    transform 0.45s var(--ease-out),
+    opacity 0.3s ease;
+}
+
+.cursor__label {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: scale(0);
+  transition: transform 0.5s var(--ease-out);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.cursor[data-state="label"] .cursor__label {
+  transform: scale(1);
+}
+
+.cursor[data-state="label"] .cursor__dot {
+  transform: scale(0);
+}
+
+/* Over links and buttons the dot steps aside so it never covers the label;
+   the element's own hover state takes over. */
+.cursor[data-state="link"] .cursor__dot {
+  transform: scale(0);
+  opacity: 0;
+}
+
+.cursor[data-hidden="true"] .cursor__dot {
+  opacity: 0;
+}
+
+/* ---------- Marquee ---------- */
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--duration, 40s) linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+}
+
+/* ---------- Phone hardware (mobile work) ---------- */
+
+.phone {
+  --phone-accent: var(--accent);
+  aspect-ratio: 9 / 19.5;
+  position: relative;
+  border-radius: 14% / 6.6%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(
+    112deg,
+    #5e6064 0%,
+    #1d1f22 4%,
+    #08090a 14%,
+    #060708 72%,
+    #26282b 92%,
+    #6a6c70 97%,
+    #18191b 100%
+  );
+  box-shadow:
+    0 50px 100px rgba(0, 0, 0, 0.6),
+    0 18px 50px color-mix(in srgb, var(--phone-accent) 18%, transparent),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.9),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.05);
+}
+
+.phone::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  right: 1px;
+  bottom: 12%;
+  width: 1px;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.35) 18%, rgba(255, 255, 255, 0.08) 52%, transparent);
+}
+
+.phone__button {
+  position: absolute;
+  z-index: -1;
+  width: 3px;
+  background: linear-gradient(90deg, #111, #46484b 55%, #161718);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.phone__button--a {
+  left: -3px;
+  top: 13%;
+  height: 5%;
+  border-radius: 2px 0 0 2px;
+}
+
+.phone__button--b {
+  left: -3px;
+  top: 21%;
+  height: 8.5%;
+  border-radius: 3px 0 0 3px;
+}
+
+.phone__button--c {
+  left: -3px;
+  top: 31.5%;
+  height: 8.5%;
+  border-radius: 3px 0 0 3px;
+}
+
+.phone__button--d {
+  right: -3px;
+  top: 25%;
+  height: 13%;
+  border-radius: 0 3px 3px 0;
+}
+
+.phone__screen {
+  position: absolute;
+  inset: 6px;
+  overflow: hidden;
+  border-radius: 12.6% / 5.9%;
+  background: #111;
+  box-shadow: 0 0 0 1px #020202;
+}
+
+.phone__screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(0, 0, 0, var(--phone-dim, 0)), rgba(0, 0, 0, var(--phone-dim, 0))),
+    linear-gradient(116deg, rgba(255, 255, 255, 0.08), transparent 16% 73%, rgba(255, 255, 255, 0.03));
+}
+
+.phone__island {
+  position: absolute;
+  top: 2.4%;
+  left: 50%;
+  z-index: 7;
+  width: 30%;
+  height: 3.6%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #000;
+}
+
+/* ---------- Reduced motion ---------- */
+
 @media (prefers-reduced-motion: reduce) {
+  .preloader {
+    display: none;
+  }
+
   .logo-draw path,
   .logo-draw ellipse {
     stroke-dashoffset: 0;
@@ -84,4 +457,42 @@ body {
     opacity: 1;
     animation: none;
   }
+
+  .roll__char {
+    transition: none;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .cursor {
+    display: none;
+  }
+}
+
+/* ---------- Small keyframes ---------- */
+
+@keyframes reel-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes scroll-cue {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(200%);
+  }
+}
+
+.roll-trigger:hover .draw-line,
+.roll-trigger:focus-visible .draw-line {
+  background-position: 0% 100%;
+  background-size: 100% 1px;
 }

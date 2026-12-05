@@ -1,11 +1,13 @@
 import { BackToTop } from "@/components/back-to-top"
 import { Audiences } from "@/components/home/audiences"
 import { Closing } from "@/components/home/closing"
+import { FeaturedWork } from "@/components/home/featured-work"
 import { Hero } from "@/components/home/hero"
-import { PhoneStory } from "@/components/home/phone-story"
+import { Intro } from "@/components/home/intro"
+import { PhoneOrbit } from "@/components/home/phone-orbit"
 import { Process } from "@/components/home/process"
-import { SelectedWork } from "@/components/home/selected-work"
 import { Services } from "@/components/home/services"
+import { Showreel } from "@/components/home/showreel"
 import { Support } from "@/components/home/support"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
@@ -16,10 +18,12 @@ export default function Home() {
       <SiteHeader />
       <main id="top">
         <Hero />
-        <PhoneStory />
-        <Audiences />
+        <Intro />
+        <FeaturedWork />
+        <PhoneOrbit />
+        <Showreel />
         <Services />
-        <SelectedWork />
+        <Audiences />
         <Process />
         <Support />
         <Closing />
