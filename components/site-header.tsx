@@ -1,7 +1,8 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Container } from "@/components/container";
 import { StudioLogo } from "@/components/studio-logo";
 import { Magnetic } from "@/components/ui/magnetic";
@@ -10,10 +11,8 @@ import { site } from "@/content/site";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-/** Header items lift away one by one on scroll down and drop back in on scroll up. */
 const bar = {
   shown: { transition: { staggerChildren: 0.05, delayChildren: 0.04 } },
-  hidden: { transition: { staggerChildren: 0.035, staggerDirection: -1 } },
 };
 
 const item = {
@@ -23,17 +22,10 @@ const item = {
     filter: "blur(0px)",
     transition: { duration: 0.8, ease },
   },
-  hidden: {
-    y: "-160%",
-    opacity: 0,
-    filter: "blur(6px)",
-    transition: { duration: 0.55, ease: [0.55, 0, 0.75, 0.25] as const },
-  },
 };
 
 const fadeItem = {
   shown: { opacity: 1, transition: { duration: 0.3 } },
-  hidden: { opacity: 0, transition: { duration: 0.2 } },
 };
 
 /** Which theme sits under the header: sections opt in with data-header. */
@@ -50,11 +42,16 @@ function themeUnderHeader(): "dark" | "light" {
 }
 
 /** The nav link whose section currently fills the upper part of the screen. */
-function sectionInView(): string | null {
+function sectionInView(pathname: string): string | null {
   const line = window.innerHeight * 0.4;
   let current: string | null = null;
   for (const item of site.nav) {
-    const section = document.querySelector(item.href);
+    if (item.href === "/work" && pathname.startsWith("/work")) {
+      current = item.href;
+      continue;
+    }
+    const sectionId = item.href === "/work" ? "work" : item.href.startsWith("#") ? item.href.slice(1) : undefined;
+    const section = sectionId ? document.getElementById(sectionId) : null;
     if (section && section.getBoundingClientRect().top <= line) {
       current = item.href;
     }
@@ -64,25 +61,27 @@ function sectionInView(): string | null {
 
 export function SiteHeader() {
   const reduce = useReducedMotion();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [dark, setDark] = useState(true);
-  const [hidden, setHidden] = useState(false);
+  const [dark, setDark] = useState(pathname === "/");
   const [active, setActive] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
+  const menuRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const onHome = pathname === "/";
+
+  const closeMenu = useCallback(() => {
+    setOpen(false);
+    requestAnimationFrame(() => menuButtonRef.current?.focus());
+  }, []);
 
   useEffect(() => {
-    let last = window.scrollY;
     let frame = 0;
 
     const update = () => {
       frame = 0;
-      const y = window.scrollY;
       setDark(themeUnderHeader() === "dark");
-      setActive(sectionInView());
-      if (Math.abs(y - last) > 6) {
-        setHidden(y > last && y > 240);
-        last = y;
-      }
+      setActive(sectionInView(pathname));
     };
 
     const onScroll = () => {
@@ -97,28 +96,49 @@ export function SiteHeader() {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 768px)");
-    const onChange = () => media.matches && setOpen(false);
+    const onChange = () => media.matches && closeMenu();
     media.addEventListener("change", onChange);
     return () => media.removeEventListener("change", onChange);
-  }, []);
+  }, [closeMenu]);
 
   useEffect(() => {
-    if (!open) {
-      return;
-    }
+    if (!open) return;
+    const menu = menuRef.current;
+    const focusable = () =>
+      menu?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+    const first = focusable()?.[0];
+    first?.focus();
     window.__lenis?.stop();
-    const onKey = (event: KeyboardEvent) =>
-      event.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeMenu();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = focusable();
+      if (!items?.length) return;
+      const firstItem = items[0];
+      const lastItem = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === firstItem) {
+        event.preventDefault();
+        lastItem.focus();
+      } else if (!event.shiftKey && document.activeElement === lastItem) {
+        event.preventDefault();
+        firstItem.focus();
+      }
+    };
+    menu?.addEventListener("keydown", onKey);
     return () => {
       window.__lenis?.start();
-      window.removeEventListener("keydown", onKey);
+      menu?.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, closeMenu]);
 
   const motionItem = reduce ? fadeItem : item;
   const onDark = dark || open;
@@ -129,10 +149,8 @@ export function SiteHeader() {
       <motion.header
         variants={bar}
         initial={false}
-        animate={hidden && !open ? "hidden" : "shown"}
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-700 ${tone} ${
-          hidden && !open ? "pointer-events-none" : ""
-        }`}
+        animate="shown"
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-700 ${tone}`}
       >
         <Container className="flex h-[76px] items-center justify-between gap-4 md:h-24">
           <motion.a
@@ -182,7 +200,7 @@ export function SiteHeader() {
                       onPointerEnter={() => setHovered(item.href)}
                       onFocus={() => setHovered(item.href)}
                       onBlur={() => setHovered(null)}
-                      className={`roll-trigger relative flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[13px] font-medium tracking-[0.01em] transition-opacity duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                      className={`roll-trigger relative flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium tracking-[0.01em] transition-opacity duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 ${
                         lit || isActive ? "opacity-100" : "opacity-65"
                       }`}
                     >
@@ -216,7 +234,7 @@ export function SiteHeader() {
             <motion.div variants={motionItem}>
               <Magnetic>
                 <a
-                  href={site.cta.href}
+                  href={onHome ? site.cta.href : `/${site.cta.href}`}
                   className={`roll-trigger group relative inline-flex min-h-11 items-center gap-2 overflow-hidden rounded-full px-5 text-sm font-medium transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 ${
                     onDark ? "bg-paper text-ink" : "bg-ink text-paper"
                   }`}
@@ -238,6 +256,7 @@ export function SiteHeader() {
             <motion.button
               variants={motionItem}
               type="button"
+              ref={menuButtonRef}
               className={`relative inline-flex size-11 items-center justify-center rounded-full border transition-colors md:hidden ${
                 onDark ? "border-line-dark" : "border-line"
               }`}
@@ -266,8 +285,11 @@ export function SiteHeader() {
       <AnimatePresence>
         {open ? (
           <motion.nav
+            ref={menuRef}
             id="mobile-nav"
-            aria-label="Sections"
+            aria-label="Mobile navigation"
+            role="dialog"
+            aria-modal="true"
             className="fixed inset-0 z-40 flex flex-col justify-end bg-ink px-5 pt-28 pb-10 text-paper md:hidden"
             initial={
               reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }
@@ -286,12 +308,12 @@ export function SiteHeader() {
                   className="overflow-hidden border-b border-line-dark"
                 >
                   <motion.a
-                    href={item.href}
+                    href={item.href.startsWith("#") ? (onHome ? item.href : `/${item.href}`) : item.href}
                     aria-current={active === item.href ? "location" : undefined}
                     className={`flex items-baseline justify-between py-3 font-serif text-[clamp(2.4rem,11vw,3.4rem)] leading-none tracking-[-0.04em] transition-opacity ${
                       active === item.href ? "opacity-100" : "opacity-60"
                     }`}
-                    onClick={() => setOpen(false)}
+                    onClick={closeMenu}
                     initial={reduce ? false : { y: "110%" }}
                     animate={{ y: "0%" }}
                     transition={{
@@ -301,7 +323,7 @@ export function SiteHeader() {
                     }}
                   >
                     {item.label}
-                    <span className="flex items-center gap-2 font-sans text-xs tracking-[0.2em] text-paper/40">
+                    <span className="flex items-center gap-2 font-sans text-sm tracking-[0.12em] text-paper/70">
                       {active === item.href ? (
                         <span className="size-1.5 rounded-full bg-accent" />
                       ) : null}
@@ -321,8 +343,8 @@ export function SiteHeader() {
                 {site.email}
               </a>
               <a
-                href={site.cta.href}
-                onClick={() => setOpen(false)}
+                href={onHome ? site.cta.href : `/${site.cta.href}`}
+                onClick={closeMenu}
                 className="rounded-full bg-paper px-5 py-3 font-medium text-ink"
               >
                 {site.cta.label}

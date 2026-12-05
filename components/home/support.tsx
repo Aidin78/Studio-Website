@@ -1,7 +1,5 @@
 "use client"
 
-import { motion, useScroll, useTransform } from "motion/react"
-import { Fragment, useRef } from "react"
 import { Container } from "@/components/container"
 import { Reveal } from "@/components/home/reveal"
 import { LineReveal } from "@/components/ui/line-reveal"
@@ -9,38 +7,13 @@ import { site } from "@/content/site"
 
 const { support } = site
 
-/** A row of words that slides sideways with the page scroll. */
-function ScrollBand({ direction, outline }: { direction: 1 | -1; outline?: boolean }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] })
-  const x = useTransform(scrollYProgress, [0, 1], direction === 1 ? ["-30%", "0%"] : ["0%", "-30%"])
-  const words = [...support.marquee, ...support.marquee, ...support.marquee]
-
-  return (
-    <div ref={ref} aria-hidden="true" className="overflow-hidden">
-      <motion.p
-        style={{ x }}
-        className={`flex w-max items-center gap-[0.3em] font-serif text-[clamp(3.5rem,11vw,10rem)] leading-[1.05] font-light tracking-[-0.05em] whitespace-nowrap will-change-transform ${
-          outline ? "text-outline text-paper/40" : "text-paper"
-        }`}
-      >
-        {words.map((word, index) => (
-          <Fragment key={index}>
-            <span>{word}</span>
-            <span className="inline-block size-[0.14em] rounded-full bg-accent" />
-          </Fragment>
-        ))}
-      </motion.p>
-    </div>
-  )
-}
-
 export function Support() {
   return (
     <section id={support.id} data-header="dark" aria-labelledby="support-title" className="relative overflow-hidden bg-ink text-paper">
-      <div className="pt-24 md:pt-32">
-        <ScrollBand direction={1} />
-        <ScrollBand direction={-1} outline />
+      <div className="px-5 pt-20 md:px-10 md:pt-28">
+        <p className="border-y border-line-dark py-4 text-sm font-medium tracking-[0.1em] text-paper/70 uppercase">
+          {support.marquee.join(" · ")}
+        </p>
       </div>
       <Container className="grid gap-12 pt-20 pb-28 md:grid-cols-12 md:pt-28 md:pb-36">
         <div className="md:col-span-6">

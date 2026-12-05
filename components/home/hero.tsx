@@ -11,7 +11,7 @@ import { LineReveal } from "@/components/ui/line-reveal"
 import { site } from "@/content/site"
 
 /** Matches the CSS preloader so the headline rises as the curtain lifts. */
-const INTRO = 1.05
+const INTRO = 0.2
 
 export function Hero() {
   const reduce = useReducedMotion()
@@ -45,7 +45,7 @@ export function Hero() {
       <motion.div style={{ y, opacity, scale }} className="relative z-10 origin-top will-change-transform">
         <Container className="flex min-h-svh flex-col justify-end pt-32 pb-10 md:pb-14">
           <motion.p
-            className="flex items-center gap-3 text-xs font-medium tracking-[0.22em] text-paper/60 uppercase"
+            className="flex items-center gap-3 text-sm font-medium tracking-[0.16em] text-paper/70 uppercase"
             {...rise(start)}
           >
             <span className="size-1.5 rounded-full bg-accent" />
@@ -77,7 +77,7 @@ export function Hero() {
           </div>
 
           <motion.div
-            className="mt-10 hidden items-center gap-4 text-[11px] tracking-[0.22em] text-paper/45 uppercase md:flex"
+            className="mt-10 hidden items-center gap-4 text-sm tracking-[0.12em] text-paper/70 uppercase md:flex"
             {...rise(after + 0.25)}
           >
             <span className="relative h-10 w-px overflow-hidden bg-line-dark">

@@ -62,6 +62,11 @@ body {
   color: var(--paper);
 }
 
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
 /* ---------- Preloader ---------- */
 
 .preloader {
@@ -72,12 +77,12 @@ body {
   place-items: center;
   background: var(--ink);
   pointer-events: none;
-  animation: preloader-out 0.9s var(--ease-in-out) 1.05s forwards;
+  animation: preloader-out 0.55s var(--ease-in-out) 0.2s forwards;
 }
 
 .preloader__logo {
   width: min(58vw, 340px);
-  animation: preloader-logo 0.7s var(--ease-in-out) 1s forwards;
+  animation: preloader-logo 0.45s var(--ease-in-out) 0.25s forwards;
 }
 
 .preloader__bar {
@@ -98,7 +103,7 @@ body {
   background: var(--accent);
   transform-origin: left;
   transform: scaleX(0);
-  animation: preloader-bar 0.95s var(--ease-out) 0.1s forwards;
+  animation: preloader-bar 0.45s var(--ease-out) 0.05s forwards;
 }
 
 @keyframes preloader-out {
@@ -216,34 +221,6 @@ html[data-preloaded] .preloader {
   background-size: 100% 1px;
 }
 
-/* ---------- Spotlight card ---------- */
-
-.spotlight {
-  --x: 50%;
-  --y: 50%;
-  position: relative;
-  isolation: isolate;
-}
-
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(
-    420px circle at var(--x) var(--y),
-    rgba(64, 195, 197, 0.16),
-    transparent 60%
-  );
-  opacity: 0;
-  transition: opacity 0.5s var(--ease-out);
-}
-
-.spotlight:hover::before {
-  opacity: 1;
-}
-
 /* ---------- Custom cursor ---------- */
 
 .cursor {
@@ -312,137 +289,24 @@ html[data-preloaded] .preloader {
   opacity: 0;
 }
 
-/* ---------- Marquee ---------- */
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee var(--duration, 40s) linear infinite;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px currentColor;
-}
-
-/* ---------- Phone hardware (mobile work) ---------- */
-
-.phone {
-  --phone-accent: var(--accent);
-  aspect-ratio: 9 / 19.5;
-  position: relative;
-  border-radius: 14% / 6.6%;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: linear-gradient(
-    112deg,
-    #5e6064 0%,
-    #1d1f22 4%,
-    #08090a 14%,
-    #060708 72%,
-    #26282b 92%,
-    #6a6c70 97%,
-    #18191b 100%
-  );
-  box-shadow:
-    0 50px 100px rgba(0, 0, 0, 0.6),
-    0 18px 50px color-mix(in srgb, var(--phone-accent) 18%, transparent),
-    inset 0 0 0 1px rgba(0, 0, 0, 0.9),
-    inset 0 0 0 3px rgba(255, 255, 255, 0.05);
-}
-
-.phone::after {
-  content: "";
-  position: absolute;
-  top: 8%;
-  right: 1px;
-  bottom: 12%;
-  width: 1px;
-  z-index: 5;
-  pointer-events: none;
-  background: linear-gradient(transparent, rgba(255, 255, 255, 0.35) 18%, rgba(255, 255, 255, 0.08) 52%, transparent);
-}
-
-.phone__button {
-  position: absolute;
-  z-index: -1;
-  width: 3px;
-  background: linear-gradient(90deg, #111, #46484b 55%, #161718);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.phone__button--a {
-  left: -3px;
-  top: 13%;
-  height: 5%;
-  border-radius: 2px 0 0 2px;
-}
-
-.phone__button--b {
-  left: -3px;
-  top: 21%;
-  height: 8.5%;
-  border-radius: 3px 0 0 3px;
-}
-
-.phone__button--c {
-  left: -3px;
-  top: 31.5%;
-  height: 8.5%;
-  border-radius: 3px 0 0 3px;
-}
-
-.phone__button--d {
-  right: -3px;
-  top: 25%;
-  height: 13%;
-  border-radius: 0 3px 3px 0;
-}
-
-.phone__screen {
-  position: absolute;
-  inset: 6px;
-  overflow: hidden;
-  border-radius: 12.6% / 5.9%;
-  background: #111;
-  box-shadow: 0 0 0 1px #020202;
-}
-
-.phone__screen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  pointer-events: none;
-  background:
-    linear-gradient(rgba(0, 0, 0, var(--phone-dim, 0)), rgba(0, 0, 0, var(--phone-dim, 0))),
-    linear-gradient(116deg, rgba(255, 255, 255, 0.08), transparent 16% 73%, rgba(255, 255, 255, 0.03));
-}
-
-.phone__island {
-  position: absolute;
-  top: 2.4%;
-  left: 50%;
-  z-index: 7;
-  width: 30%;
-  height: 3.6%;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: #000;
-}
-
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
+  html,
+  html.lenis,
+  html.lenis body {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
   .preloader {
     display: none;
   }
@@ -462,25 +326,12 @@ html[data-preloaded] .preloader {
     transition: none;
   }
 
-  .marquee-track {
-    animation: none;
-  }
-
   .cursor {
     display: none;
   }
 }
 
 /* ---------- Small keyframes ---------- */
-
-@keyframes reel-fill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
 
 @keyframes scroll-cue {
   from {

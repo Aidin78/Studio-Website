@@ -11,6 +11,9 @@ declare global {
 
 export function SmoothScroll() {
   useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    if (reducedMotion.matches) return
+
     const lenis = new Lenis({
       lerp: 0.085,
       wheelMultiplier: 0.95,

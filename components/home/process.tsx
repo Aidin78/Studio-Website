@@ -1,6 +1,6 @@
 "use client"
 
-import { motion, useScroll, useSpring } from "motion/react"
+import { motion, useReducedMotion, useScroll, useSpring } from "motion/react"
 import { useRef } from "react"
 import { Container } from "@/components/container"
 import { Reveal } from "@/components/home/reveal"
@@ -10,6 +10,7 @@ import { site } from "@/content/site"
 const { process } = site
 
 export function Process() {
+  const reduce = useReducedMotion()
   const list = useRef<HTMLOListElement>(null)
   const { scrollYProgress } = useScroll({ target: list, offset: ["start 0.7", "end 0.6"] })
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 28 })
@@ -38,7 +39,7 @@ export function Process() {
           <motion.span
             aria-hidden="true"
             className="absolute top-2 bottom-2 left-[19px] w-px origin-top bg-ink"
-            style={{ scaleY: fill }}
+            style={{ scaleY: reduce ? 1 : fill }}
           />
           {process.steps.map((step) => (
             <motion.li

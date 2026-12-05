@@ -1,14 +1,8 @@
 "use client"
 
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react"
-import Image from "next/image"
-import { useCallback, useEffect, useRef, useState } from "react"
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
+import Link from "next/link"
+import { useRef } from "react"
 import { Container } from "@/components/container"
 import { Reveal, ease } from "@/components/home/reveal"
 import { TextLink } from "@/components/ui/button"
@@ -23,12 +17,10 @@ function ProjectCard({
   project,
   index,
   column,
-  onOpen,
 }: {
   project: Project
   index: number
   column: number
-  onOpen: (project: Project) => void
 }) {
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
@@ -44,15 +36,12 @@ function ProjectCard({
       viewport={{ once: true, margin: "0px 0px -12% 0px" }}
       transition={{ duration: reduce ? 0 : 1.3, delay: reduce ? 0 : column * 0.12, ease }}
     >
-      <button
-        type="button"
+      <Link
+        href={`/work/${project.slug}`}
         data-cursor="View"
-        onClick={() => onOpen(project)}
-        aria-label={`View ${project.title}`}
         className="block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-ink"
       >
         <motion.div
-          layoutId={reduce ? undefined : `frame-${project.slug}`}
           className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem]"
           initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0% round 20px)" }}
           whileInView={{ clipPath: "inset(0% 0% 0% 0% round 20px)" }}
@@ -76,14 +65,14 @@ function ProjectCard({
           <span className="absolute top-6 right-6 grid size-12 scale-50 place-items-center rounded-full bg-paper text-ink opacity-0 transition-[transform,opacity] duration-700 ease-out-expo group-hover:scale-100 group-hover:rotate-45 group-hover:opacity-100">
             ↑
           </span>
-          <span className="absolute bottom-6 left-6 rounded-full bg-ink/60 px-3 py-1.5 text-[11px] tracking-[0.16em] text-paper uppercase backdrop-blur-md">
+          <span className="absolute bottom-6 left-6 rounded-full bg-ink/75 px-3 py-1.5 text-sm tracking-[0.08em] text-paper uppercase backdrop-blur-md">
             {String(index + 1).padStart(2, "0")}
           </span>
         </motion.div>
 
         <div className="roll-trigger mt-6 flex items-start justify-between gap-6">
           <div>
-            <p className="flex flex-wrap items-center gap-x-2 text-xs tracking-[0.04em] text-muted">
+            <p className="flex flex-wrap items-center gap-x-2 text-sm tracking-[0.02em] text-muted">
               {project.tags.map((tag, tagIndex) => (
                 <span key={tag} className="flex items-center gap-2">
                   {tagIndex > 0 ? <span className="size-1 rounded-full bg-ink/25" /> : null}
@@ -96,85 +85,15 @@ function ProjectCard({
             </h3>
             <p className="mt-3 max-w-md text-[15px] leading-6 text-muted">{project.outcome}</p>
           </div>
-          <span className="shrink-0 pt-0.5 text-right text-xs leading-5 text-muted">{project.businessType}</span>
+          <span className="shrink-0 pt-0.5 text-right text-sm leading-5 text-muted">{project.businessType}</span>
         </div>
-      </button>
+      </Link>
     </motion.article>
-  )
-}
-
-function Lightbox({ project, onClose }: { project: Project; onClose: () => void }) {
-  const reduce = useReducedMotion()
-  const closeRef = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    window.__lenis?.stop()
-    closeRef.current?.focus()
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && onClose()
-    window.addEventListener("keydown", onKey)
-    return () => {
-      window.__lenis?.start()
-      window.removeEventListener("keydown", onKey)
-    }
-  }, [onClose])
-
-  return (
-    <motion.div
-      role="dialog"
-      aria-modal="true"
-      aria-label={project.title}
-      className="fixed inset-0 z-[60] flex items-center justify-center p-4 md:p-10"
-      initial={{ opacity: 1 }}
-      exit={{ opacity: 1 }}
-    >
-      <motion.button
-        type="button"
-        aria-label="Close"
-        tabIndex={-1}
-        onClick={onClose}
-        className="absolute inset-0 cursor-default bg-ink/85 backdrop-blur-sm"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.5 }}
-      />
-      <div className="relative flex max-h-full w-full max-w-6xl flex-col gap-5">
-        <motion.div
-          layoutId={reduce ? undefined : `frame-${project.slug}`}
-          className="relative aspect-[16/10] max-h-[72svh] w-full overflow-hidden rounded-[1.25rem] bg-ink-2"
-          transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-        >
-          <Image src={project.full} alt={project.imageAlt} fill sizes="90vw" className="object-contain" />
-        </motion.div>
-        <motion.div
-          className="flex flex-wrap items-end justify-between gap-4 text-paper"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0, transition: { delay: 0.4, duration: 0.8, ease } }}
-          exit={{ opacity: 0, y: 10, transition: { duration: 0.25 } }}
-        >
-          <div>
-            <p className="text-xs tracking-[0.18em] text-paper/50 uppercase">{project.businessType}</p>
-            <h3 className="mt-2 font-serif text-4xl tracking-[-0.035em]">{project.title}</h3>
-            <p className="mt-2 max-w-lg text-paper/70">{project.outcome}</p>
-          </div>
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            className="roll-trigger rounded-full border border-line-dark px-5 py-3 text-sm transition-colors hover:bg-paper hover:text-ink"
-          >
-            <RollText text="Close" />
-          </button>
-        </motion.div>
-      </div>
-    </motion.div>
   )
 }
 
 export function FeaturedWork() {
   const { featured } = site
-  const [active, setActive] = useState<Project | null>(null)
-  const close = useCallback(() => setActive(null), [])
   const columns = [
     featured.projects.filter((_, index) => index % 2 === 0),
     featured.projects.filter((_, index) => index % 2 === 1),
@@ -222,17 +141,12 @@ export function FeaturedWork() {
                   project={project}
                   index={featured.projects.indexOf(project)}
                   column={columnIndex}
-                  onOpen={setActive}
                 />
               ))}
             </motion.div>
           ))}
         </div>
       </Container>
-
-      <AnimatePresence>
-        {active ? <Lightbox key={active.slug} project={active} onClose={close} /> : null}
-      </AnimatePresence>
     </section>
   )
 }

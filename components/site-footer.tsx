@@ -1,6 +1,7 @@
 "use client"
 
 import { motion, useScroll, useTransform } from "motion/react"
+import { usePathname } from "next/navigation"
 import { useRef } from "react"
 import { Container } from "@/components/container"
 import { StudioLogo } from "@/components/studio-logo"
@@ -8,6 +9,8 @@ import { RollText } from "@/components/ui/roll-text"
 import { site } from "@/content/site"
 
 export function SiteFooter() {
+  const pathname = usePathname()
+  const onHome = pathname === "/"
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] })
   const y = useTransform(scrollYProgress, [0, 1], ["35%", "0%"])
@@ -28,7 +31,7 @@ export function SiteFooter() {
           <ul className="grid grid-cols-2 gap-x-8 gap-y-3">
             {site.nav.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="roll-trigger text-lg text-paper/70 transition-colors hover:text-paper">
+                <a href={item.href.startsWith("#") ? (onHome ? item.href : `/${item.href}`) : item.href} className="roll-trigger text-lg text-paper/70 transition-colors hover:text-paper">
                   <RollText text={item.label} />
                 </a>
               </li>
@@ -45,7 +48,7 @@ export function SiteFooter() {
         <motion.div style={{ y, opacity }} className="pb-6 will-change-transform">
           <StudioLogo tone="paper" className="h-auto w-full" />
         </motion.div>
-        <div className="flex flex-wrap justify-between gap-4 border-t border-line-dark py-6 text-xs text-paper/45">
+        <div className="flex flex-wrap justify-between gap-4 border-t border-line-dark py-6 text-sm text-paper/70">
           <span>
             © 2026 {site.name}
           </span>

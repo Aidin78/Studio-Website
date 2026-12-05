@@ -60,13 +60,6 @@ export function Services() {
                     {item.text}
                   </p>
                   <div className="flex items-center justify-between gap-4 md:col-span-2 md:justify-end">
-                    <ul className="flex flex-wrap gap-1.5 md:hidden">
-                      {item.points.map((point) => (
-                        <li key={point} className="rounded-full border border-line px-3 py-1 text-xs text-muted">
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
                     <span
                       aria-hidden="true"
                       className="grid size-12 shrink-0 place-items-center rounded-full border border-line text-lg transition-[transform,background-color,color,border-color] duration-700 ease-out-expo group-hover:-rotate-45 group-hover:border-paper group-hover:bg-paper group-hover:text-ink"
@@ -75,12 +68,11 @@ export function Services() {
                     </span>
                   </div>
                 </div>
-                <ul className="hidden max-h-0 gap-2 overflow-hidden px-8 opacity-0 transition-[max-height,opacity,padding] duration-700 ease-out-expo group-hover:max-h-20 group-hover:pb-9 group-hover:opacity-100 md:flex">
-                  {item.points.map((point, pointIndex) => (
+                <ul className="flex flex-wrap gap-2 px-5 pb-7 md:px-8 md:pb-8">
+                  {item.points.map((point) => (
                     <li
                       key={point}
-                      className="translate-y-3 rounded-full border border-line-dark px-4 py-1.5 text-xs text-paper/80 transition-transform duration-700 ease-out-expo group-hover:translate-y-0"
-                      style={{ transitionDelay: `${pointIndex * 60}ms` }}
+                      className="rounded-full border border-line px-3 py-1.5 text-sm text-muted transition-colors duration-500 group-hover:border-line-dark group-hover:text-paper/80"
                     >
                       {point}
                     </li>
