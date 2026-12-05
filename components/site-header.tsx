@@ -66,6 +66,8 @@ export function SiteHeader() {
   const [dark, setDark] = useState(pathname === "/");
   const [active, setActive] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [tucked, setTucked] = useState(false);
   const menuRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const onHome = pathname === "/";
@@ -77,9 +79,21 @@ export function SiteHeader() {
 
   useEffect(() => {
     let frame = 0;
+    let lastY = window.scrollY;
+    // Distance travelled in one direction before the bar reacts, so small
+    // trackpad jitters don't make it flicker.
+    let travel = 0;
 
     const update = () => {
       frame = 0;
+      const y = window.scrollY;
+      const delta = y - lastY;
+      lastY = y;
+      travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta;
+      setScrolled(y > 24);
+      if (y < 160) setTucked(false);
+      else if (travel > 48) setTucked(true);
+      else if (travel < -24) setTucked(false);
       setDark(themeUnderHeader() === "dark");
       setActive(sectionInView(pathname));
     };
@@ -143,6 +157,8 @@ export function SiteHeader() {
   const motionItem = reduce ? fadeItem : item;
   const onDark = dark || open;
   const tone = onDark ? "text-paper" : "text-ink";
+  const hidden = tucked && !open;
+  const glass = scrolled && !open;
 
   return (
     <>
@@ -150,9 +166,23 @@ export function SiteHeader() {
         variants={bar}
         initial={false}
         animate="shown"
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-700 ${tone}`}
+        className={`fixed inset-x-0 top-0 z-50 transition-[color,transform] duration-700 ease-out-expo ${tone} ${
+          hidden ? "-translate-y-full" : "translate-y-0"
+        }`}
       >
-        <Container className="flex h-[76px] items-center justify-between gap-4 md:h-24">
+        {/* Frosted bar: fades in once the page moves so the nav never sits
+            straight on top of headlines or images. */}
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 border-b backdrop-blur-xl transition-[opacity,background-color,border-color] duration-500 ${
+            onDark ? "border-line-dark bg-ink/70" : "border-line bg-paper/75"
+          } ${glass ? "opacity-100" : "opacity-0"}`}
+        />
+        <Container
+          className={`relative flex items-center justify-between gap-4 transition-[height] duration-500 ease-out-expo ${
+            glass ? "h-[64px] md:h-[72px]" : "h-[76px] md:h-24"
+          }`}
+        >
           <motion.a
             variants={motionItem}
             href="#top"

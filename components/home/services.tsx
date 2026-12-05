@@ -11,7 +11,7 @@ const { services } = site
 export function Services() {
   return (
     <section id={services.id} data-header="light" aria-labelledby="services-title" className="relative bg-paper">
-      <Container className="py-28 md:py-36">
+      <Container className="pt-28 pb-16 md:pt-36 md:pb-20">
         <div className="grid gap-8 md:grid-cols-12">
           <Reveal className="md:col-span-3" y={16}>
             <p className="flex items-center gap-3 text-sm font-medium">
@@ -49,14 +49,26 @@ export function Services() {
                   aria-hidden="true"
                   className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-ink transition-transform duration-[750ms] ease-out-expo group-hover:scale-y-100"
                 />
-                <div className="grid gap-4 py-9 transition-[color,padding] duration-700 ease-out-expo group-hover:text-paper md:grid-cols-12 md:items-center md:gap-6 md:py-11 md:group-hover:px-8">
-                  <span className="text-sm text-muted tabular-nums transition-colors duration-500 group-hover:text-accent md:col-span-1">
+                <div className="grid gap-4 py-9 transition-[color,padding] duration-700 ease-out-expo group-hover:text-paper md:grid-cols-12 md:items-start md:gap-6 md:py-11 md:group-hover:px-8">
+                  <span className="text-sm text-muted tabular-nums transition-colors duration-500 group-hover:text-accent md:col-span-1 md:pt-3">
                     {item.number}
                   </span>
-                  <h3 className="font-serif text-[clamp(1.9rem,3.2vw,3rem)] leading-none tracking-[-0.04em] transition-transform duration-700 ease-out-expo md:col-span-5 md:group-hover:translate-x-3">
-                    {item.title}
-                  </h3>
-                  <p className="max-w-md text-[15px] leading-6 text-muted transition-colors duration-500 group-hover:text-paper/70 md:col-span-4">
+                  <div className="md:col-span-5">
+                    <h3 className="font-serif text-[clamp(1.9rem,3.2vw,3rem)] leading-none font-light tracking-[-0.04em] transition-transform duration-700 ease-out-expo md:group-hover:translate-x-3">
+                      {item.title}
+                    </h3>
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {item.points.map((point) => (
+                        <li
+                          key={point}
+                          className="rounded-full border border-line px-3 py-1.5 text-sm text-muted transition-colors duration-500 group-hover:border-line-dark group-hover:text-paper/80"
+                        >
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <p className="max-w-md text-[15px] leading-6 text-muted transition-colors duration-500 group-hover:text-paper/70 md:col-span-4 md:pt-2">
                     {item.text}
                   </p>
                   <div className="flex items-center justify-between gap-4 md:col-span-2 md:justify-end">
@@ -68,16 +80,6 @@ export function Services() {
                     </span>
                   </div>
                 </div>
-                <ul className="flex flex-wrap gap-2 px-5 pb-7 md:px-8 md:pb-8">
-                  {item.points.map((point) => (
-                    <li
-                      key={point}
-                      className="rounded-full border border-line px-3 py-1.5 text-sm text-muted transition-colors duration-500 group-hover:border-line-dark group-hover:text-paper/80"
-                    >
-                      {point}
-                    </li>
-                  ))}
-                </ul>
               </div>
             </motion.li>
           ))}

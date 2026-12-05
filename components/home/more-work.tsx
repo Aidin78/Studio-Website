@@ -3,6 +3,8 @@ import Link from "next/link"
 import { Container } from "@/components/container"
 import { Reveal } from "@/components/home/reveal"
 import { TextLink } from "@/components/ui/button"
+import { LineReveal } from "@/components/ui/line-reveal"
+import { RollText } from "@/components/ui/roll-text"
 import { archive, archiveSlug, site } from "@/content/site"
 
 const featuredTitles = new Set<string>(site.featured.projects.map((project) => project.title))
@@ -22,9 +24,11 @@ export function MoreWork() {
                 More from the studio
               </p>
             </Reveal>
-            <h2 id="more-work-title" className="mt-4 max-w-[12ch] font-serif text-[clamp(2.4rem,4.7vw,4.6rem)] leading-[0.96] font-light tracking-[-0.045em]">
-              {site.featured.title}
-            </h2>
+            <LineReveal
+              id="more-work-title"
+              text={site.featured.title}
+              className="mt-4 max-w-[12ch] font-serif text-[clamp(2.4rem,4.7vw,4.6rem)] leading-[0.96] font-light tracking-[-0.045em]"
+            />
           </div>
           <div className="max-w-sm md:pb-2">
             <p className="text-base leading-7 text-muted">A few more websites and products from the archive, each built around the needs of its team.</p>
@@ -36,21 +40,21 @@ export function MoreWork() {
           {projects.map((project, index) => {
             const slug = archiveSlug(project.title)
             return (
-              <Reveal key={project.title} delay={(index % 3) * 0.08} y={28}>
-                <Link href={`/work/${slug}`} className="group block focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-ink">
-                  <div className="relative aspect-[1.42] overflow-hidden rounded-[1.1rem] bg-paper-2">
+              <Reveal key={project.title} delay={(index % 3) * 0.1} y={60}>
+                <Link href={`/work/${slug}`} data-cursor="View" className="roll-trigger group block focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-ink">
+                  <div className="relative aspect-[1.42] overflow-hidden rounded-[1.1rem] bg-paper-2 [clip-path:inset(0%_round_1.1rem)] transition-[clip-path] duration-[900ms] ease-out-expo group-hover:[clip-path:inset(3%_round_1.6rem)]">
                     <Image
                       src={project.thumb}
                       alt={`${project.title} project preview`}
                       fill
                       sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+                      className="object-cover transition-transform duration-[1400ms] ease-out-expo group-hover:scale-[1.08]"
                     />
-                    <span className="absolute top-4 right-4 grid size-10 place-items-center rounded-full bg-ink/75 text-sm text-paper backdrop-blur-md transition-transform duration-500 group-hover:rotate-45">↗</span>
+                    <span className="absolute top-5 right-5 grid size-10 scale-75 place-items-center rounded-full bg-paper text-sm text-ink opacity-0 transition-[transform,opacity] duration-700 ease-out-expo group-hover:scale-100 group-hover:rotate-45 group-hover:opacity-100">↑</span>
                   </div>
                   <div className="mt-4 flex items-start justify-between gap-4">
                     <div>
-                      <h3 className="font-serif text-2xl tracking-[-0.03em] md:text-[1.7rem]">{project.title}</h3>
+                      <h3 className="font-serif text-2xl tracking-[-0.03em] md:text-[1.7rem]"><RollText text={project.title} /></h3>
                       <p className="mt-1 text-sm text-muted">{project.businessType}</p>
                     </div>
                   </div>
@@ -59,13 +63,17 @@ export function MoreWork() {
             )
           })}
         </div>
-        <details className="mt-12 border-y border-line py-4">
-          <summary className="cursor-pointer py-2 font-medium">More studio projects ({remaining.length})</summary>
-          <ul className="mt-4 grid gap-x-8 sm:grid-cols-2">
+        <details className="disclosure group/d mt-16 border-y border-line">
+          <summary className="flex cursor-pointer items-center justify-between gap-4 py-6 font-serif text-[clamp(1.5rem,2.4vw,2.1rem)] tracking-[-0.03em] transition-colors hover:text-ink/70">
+            <span>More studio projects <span className="font-sans text-base text-muted tabular-nums">({remaining.length})</span></span>
+            <span aria-hidden="true" className="disclosure__icon grid size-11 place-items-center rounded-full border border-line font-sans text-xl transition-[transform,background-color,color] duration-500 ease-out-expo group-hover/d:bg-ink group-hover/d:text-paper">+</span>
+          </summary>
+          <ul className="grid gap-x-10 pb-6 sm:grid-cols-2">
             {remaining.map(project => (
               <li key={project.title} className="border-t border-line">
-                <Link href={`/work/${archiveSlug(project.title)}`} className="flex items-center justify-between gap-3 py-4 hover:underline">
-                  {project.title}<span className="text-right text-sm text-muted">{project.businessType}</span>
+                <Link href={`/work/${archiveSlug(project.title)}`} className="roll-trigger group flex items-center justify-between gap-3 py-4">
+                  <span className="transition-transform duration-500 ease-out-expo group-hover:translate-x-2"><RollText text={project.title} /></span>
+                  <span className="text-right text-sm text-muted">{project.businessType}</span>
                 </Link>
               </li>
             ))}

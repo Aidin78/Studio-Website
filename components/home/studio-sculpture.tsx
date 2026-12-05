@@ -2,10 +2,12 @@
 
 import { useEffect, useRef } from "react"
 
+const COUNT = 84
+
 // Stack tilted elliptical hoops along a loop. The half twist makes a single
 // continuous ribbon; sorting the hoops by depth keeps its crossings legible.
-const hoops = Array.from({ length: 84 }, (_, i) => {
-  const u = (i / 84) * Math.PI * 2
+const hoops = Array.from({ length: COUNT }, (_, i) => {
+  const u = (i / COUNT) * Math.PI * 2
   return Array.from({ length: 37 }, (_, j) => {
     const v = (j / 36) * Math.PI * 2
     const wide = .44 * Math.cos(v)
@@ -15,7 +17,15 @@ const hoops = Array.from({ length: 84 }, (_, i) => {
   })
 })
 
-export function StudioSculpture() {
+const clamp = (value: number) => Math.max(0, Math.min(1, value))
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 4)
+
+/**
+ * The studio's ribbon. It unfurls hoop by hoop as the page opens, turns
+ * slowly on its own, leans toward the pointer, and twists further as the
+ * hero is scrolled away.
+ */
+export function StudioSculpture({ delay = 0 }: { delay?: number }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -24,33 +34,44 @@ export function StudioSculpture() {
     const ctx = canvas?.getContext("2d")
     if (!canvas || !ctx || !hero) return
     const reduced = matchMedia("(prefers-reduced-motion: reduce)")
-    let visible = false
+    const born = performance.now() + delay * 1000
+    let visible = true
     let frame = 0
     let size = 0
     let phase = 0
-    let previous = 0
-    let pointer = 0
-    let tilt = 0
+    let previous = performance.now()
+    const pointer = { x: 0, y: 0 }
+    const tilt = { x: 0, y: 0 }
+    let scroll = 0
 
     function paint(time: number) {
       if (!ctx || !canvas) return
       frame = 0
+      const still = reduced.matches
       const dt = Math.min(50, time - previous)
-      const animated = visible && !document.hidden && !reduced.matches
-      if (animated && dt < 30) {
-        frame = requestAnimationFrame(paint)
-        return
-      }
       previous = time
-      if (animated) phase += dt * .00017
-      tilt += ((reduced.matches ? 0 : pointer) - tilt) * .08
-      const turn = -.28 + Math.sin(phase) * .32 + tilt * .18
-      const pitch = -.87 + Math.cos(phase) * .13
+      const reveal = still ? 1 : easeOut(clamp((time - born) / 2000))
+      const animated = visible && !document.hidden && !still
+      if (animated) phase += dt * .00016
+
+      const rect = hero!.getBoundingClientRect()
+      const target = clamp(-rect.top / Math.max(1, rect.height))
+      scroll += (target - scroll) * (still ? 1 : .12)
+      tilt.x += ((still ? 0 : pointer.x) - tilt.x) * .06
+      tilt.y += ((still ? 0 : pointer.y) - tilt.y) * .06
+
+      const turn = -.28 + Math.sin(phase) * .32 + tilt.x * .3 + scroll * 1.4 + (1 - reveal) * -1.1
+      const pitch = -.87 + Math.cos(phase) * .13 + tilt.y * .18 - scroll * .5
       const ca = Math.cos(turn), sa = Math.sin(turn)
       const cb = Math.cos(pitch), sb = Math.sin(pitch)
-      const radius = size * .328
+      const radius = size * .328 * (.78 + .22 * reveal)
+      const shown = reveal * COUNT
+
       ctx.clearRect(0, 0, size, size)
-      const layers = hoops.map(points => {
+      const layers: { path: Path2D, depth: number, alpha: number }[] = []
+      hoops.forEach((points, index) => {
+        const alpha = clamp(shown - index)
+        if (alpha <= 0) return
         const path = new Path2D()
         let depth = 0
         points.forEach(([x, y, z], i) => {
@@ -63,28 +84,31 @@ export function StudioSculpture() {
           else path.lineTo(px, py)
           depth += d
         })
-        return { path, depth: depth / points.length }
+        layers.push({ path, depth: depth / points.length, alpha })
       })
       layers.sort((a, b) => a.depth - b.depth)
-      for (const { path, depth } of layers) {
-        const light = Math.max(0, Math.min(1, .52 + depth * .49))
+      ctx.lineWidth = Math.max(.85, size * .0024)
+      for (const { path, depth, alpha } of layers) {
+        const light = clamp(.52 + depth * .49)
+        ctx.globalAlpha = alpha
         ctx.fillStyle = `hsl(184 48% ${9 + light * 20}%)`
-        ctx.strokeStyle = `hsl(${183 - light * 19} 50% ${28 + light * 57}%)`
-        ctx.lineWidth = Math.max(.85, size * .0024)
+        ctx.strokeStyle = `hsl(${183 - light * 19} 52% ${28 + light * 57}%)`
         ctx.fill(path)
         ctx.stroke(path)
       }
-      if (animated) frame = requestAnimationFrame(paint)
+      ctx.globalAlpha = 1
+
+      const settling = Math.abs(target - scroll) > .001 || Math.abs(pointer.x - tilt.x) + Math.abs(pointer.y - tilt.y) > .002
+      if (animated || (visible && (reveal < 1 || settling))) frame = requestAnimationFrame(paint)
     }
 
     function refresh() {
       cancelAnimationFrame(frame)
-      previous = performance.now()
-      paint(previous)
+      frame = requestAnimationFrame(paint)
     }
     const resize = new ResizeObserver(() => {
       size = canvas.clientWidth
-      const ratio = Math.min(devicePixelRatio, 1.5)
+      const ratio = Math.min(devicePixelRatio, 1.75)
       canvas.width = canvas.height = Math.round(size * ratio)
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
       refresh()
@@ -93,12 +117,19 @@ export function StudioSculpture() {
       visible = entry.isIntersecting
       refresh()
     })
-    const move = (event: PointerEvent) => { if (event.pointerType === "mouse") pointer = 2 * event.clientX / innerWidth - 1 }
-    const reset = () => { pointer = 0 }
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return
+      pointer.x = 2 * event.clientX / innerWidth - 1
+      pointer.y = 2 * event.clientY / innerHeight - 1
+      if (!frame) refresh()
+    }
+    const reset = () => { pointer.x = pointer.y = 0 }
+    const onScroll = () => { if (!frame) refresh() }
     resize.observe(canvas)
     observer.observe(hero)
     hero.addEventListener("pointermove", move)
     hero.addEventListener("pointerleave", reset)
+    window.addEventListener("scroll", onScroll, { passive: true })
     reduced.addEventListener("change", refresh)
     document.addEventListener("visibilitychange", refresh)
     return () => {
@@ -107,10 +138,11 @@ export function StudioSculpture() {
       observer.disconnect()
       hero.removeEventListener("pointermove", move)
       hero.removeEventListener("pointerleave", reset)
+      window.removeEventListener("scroll", onScroll)
       reduced.removeEventListener("change", refresh)
       document.removeEventListener("visibilitychange", refresh)
     }
-  }, [])
+  }, [delay])
 
   return <canvas aria-hidden="true" ref={ref} className="studio-sculpture" />
 }

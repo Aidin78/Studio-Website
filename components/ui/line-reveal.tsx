@@ -14,6 +14,8 @@ type LineRevealProps = {
   trigger?: "mount" | "view"
   delay?: number
   stagger?: number
+  /** Words (as written in `text`) set in the serif italic for emphasis. */
+  italic?: readonly string[]
 }
 
 /**
@@ -29,6 +31,7 @@ export function LineReveal({
   trigger = "view",
   delay = 0,
   stagger = 0.04,
+  italic = [],
 }: LineRevealProps) {
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
@@ -45,7 +48,7 @@ export function LineReveal({
           className="-mb-[0.1em] inline-block overflow-hidden pb-[0.1em] align-bottom"
         >
           <motion.span
-            className="inline-block origin-bottom-left will-change-transform"
+            className={`inline-block origin-bottom-left will-change-transform ${italic.includes(word) ? "pr-[0.04em] italic" : ""}`}
             initial={reduce ? false : { y: "110%", rotate: 4 }}
             animate={play ? { y: "0%", rotate: 0 } : undefined}
             transition={{ duration: reduce ? 0 : 1.1, delay: reduce ? 0 : delay + index * stagger, ease }}

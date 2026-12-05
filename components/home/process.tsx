@@ -17,7 +17,7 @@ export function Process() {
 
   return (
     <section id={process.id} data-header="light" aria-labelledby="process-title" className="relative bg-paper">
-      <Container className="grid gap-14 py-28 md:grid-cols-12 md:py-36">
+      <Container className="grid gap-14 pt-16 pb-28 md:grid-cols-12 md:pt-20 md:pb-36">
         <div className="md:col-span-5">
           <div className="md:sticky md:top-32">
             <Reveal y={16}>

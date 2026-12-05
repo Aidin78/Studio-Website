@@ -348,52 +348,323 @@ html[data-preloaded] .preloader {
   background-size: 100% 1px;
 }
 
+
+/* ---------- Hero ---------- */
+
+@property --gx {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 72%;
+}
+
+@property --gy {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 42%;
+}
+
+.hero {
+  transition: --gx 0.9s var(--ease-out), --gy 0.9s var(--ease-out);
+}
+
+.hero-glow {
+  background:
+    radial-gradient(38rem circle at var(--gx) var(--gy), rgba(64, 195, 197, 0.13), transparent 62%),
+    radial-gradient(60rem 40rem at 78% 46%, rgba(25, 64, 66, 0.45), transparent 70%);
+}
+
+.hero-grid {
+  opacity: 0.07;
+  background-image:
+    linear-gradient(var(--paper) 1px, transparent 1px),
+    linear-gradient(90deg, var(--paper) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse at 70% 45%, #000 5%, transparent 65%);
+}
+
 .studio-sculpture {
   position: absolute;
-  width: min(67vw, 900px);
+  width: min(58vw, 92svh, 880px);
   aspect-ratio: 1;
-  right: max(-8vw, calc((100vw - 1500px) / 2));
-  top: 43%;
+  right: max(-7vw, calc((100vw - 1500px) / 2));
+  top: calc(50% + 1.5rem);
   transform: translateY(-50%);
+  mask-image: linear-gradient(90deg, transparent, #000 30%);
+}
+
+@media (max-width: 767.98px) {
+  .studio-sculpture {
+    width: min(92vw, 26rem);
+    right: -24vw;
+    top: 4.25rem;
+    transform: none;
+    opacity: 0.75;
+    mask-image: linear-gradient(180deg, #000 30%, transparent 80%);
+  }
+}
+
+/* ---------- Project reel ---------- */
+
+.reel-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.reel-inner {
+  width: 100%;
+  max-width: 84rem;
+  margin: auto;
+  padding: 4.5rem 1.25rem;
+}
+
+.reel-window {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.reel-strip {
+  display: flex;
+}
+
+.reel-cell {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: center;
+}
+
+.reel-picture {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 5%;
+  border-radius: 1.25rem;
+}
+
+.reel-print {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  box-shadow: 0 30px 60px -20px rgba(8, 20, 22, 0.45);
+}
+
+.reel-caption {
+  padding: 1.5rem 0.3rem 0.5rem;
+}
+
+.reel-selector {
+  background: var(--ink);
+  transition: background-color 0.4s, color 0.4s, border-color 0.4s;
+}
+
+.reel-selector:hover {
+  border-color: rgba(242, 240, 235, 0.6);
+}
+
+.reel-selector[data-touch-current="true"] {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.reel-window:focus-within {
+  outline-offset: 3px;
+}
+
+.reel-picture:focus-visible {
+  outline-offset: -4px;
+}
+
+.reel-thread {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  color: var(--accent);
   pointer-events: none;
-  background: radial-gradient(ellipse at center, #19404255, transparent 65%);
-  mask-image: linear-gradient(90deg, transparent, #000 29%);
+  display: none;
 }
-.reel-stage { overflow: clip; }
-.reel-inner { width: min(100% - 2.5rem, 86rem); margin: auto; padding-block: 4.5rem; }
-.reel-window { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.reel-strip { display: flex; }
+
+.reel-thread path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5px;
+}
+
+.reel-count {
+  display: inline-block;
+  animation: count-in 0.6s var(--ease-out) both;
+}
+
+@keyframes count-in {
+  from {
+    transform: translateY(70%);
+    opacity: 0;
+  }
+}
+
 @media (max-width: 899.98px), (max-height: 579.98px), (prefers-reduced-motion: reduce) {
-  .reel-strip { transform: none !important; }
-  .reel-line > div { transform: scaleX(var(--touch-progress)) !important; transition: transform .35s ease; }
+  .reel-strip {
+    transform: none !important;
+  }
+
+  .reel-line > div {
+    transform: scaleX(var(--touch-progress)) !important;
+    transition: transform 0.35s ease;
+  }
 }
-.reel-cell { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; }
-.reel-picture { display: grid; place-items: center; padding: 5%; border-radius: 1rem; }
-.reel-print { display: block; position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: .4rem; box-shadow: 0 15px 32px #17202133; }
-.reel-caption { padding: 1.5rem .3rem .5rem; }
-.reel-selector[data-touch-current="true"] { background: var(--paper); color: var(--ink); }
-.reel-window:focus-within { outline-offset: 3px; }
-.reel-picture:focus-visible { outline-offset: -4px; }
+
+@media (min-width: 768px) {
+  .reel-inner {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reel-print {
+    transition: transform 0.9s var(--ease-out);
+  }
+
+  .reel-print img {
+    transition: transform 1.4s var(--ease-out);
+  }
+
+  .reel-cell[data-touch-current="false"] .reel-print {
+    transform: scale(0.93);
+  }
+
+  .reel-picture:hover .reel-print img {
+    transform: scale(1.04);
+  }
+}
 
 @media (min-width: 900px) and (min-height: 580px) and (prefers-reduced-motion: no-preference) {
-  .project-reel { height: 245svh; }
-  .reel-stage { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; }
-  .reel-inner { padding: 5rem 1rem 2rem; }
-  .reel-window { overflow: clip; }
-  .reel-slide { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, .9fr); align-items: center; gap: 5%; }
-  .reel-picture { height: min(61svh, 42rem); }
-  .reel-print { height: 100%; }
-  .reel-selector[data-touch-current] { background: transparent; color: var(--paper); }
-  .reel-selector[data-desktop-current="true"] { background: var(--paper); color: var(--ink); }
+  .project-reel {
+    height: 260svh;
+  }
+
+  .reel-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: grid;
+    align-items: center;
+  }
+
+  .reel-thread {
+    display: block;
+  }
+
+  .reel-inner {
+    padding-top: 5.5rem;
+    padding-bottom: 2rem;
+  }
+
+  .reel-window {
+    overflow: clip;
+  }
+
+  .reel-slide {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: 5%;
+  }
+
+  .reel-picture {
+    height: min(60svh, 42rem);
+  }
+
+  .reel-print {
+    height: 100%;
+  }
+
+  .reel-selector[data-touch-current] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .reel-selector[data-desktop-current="true"] {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .reel-cell[data-touch-current] .reel-print {
+    transform: none;
+  }
+
+  .reel-cell[data-desktop-current="false"] .reel-print {
+    transform: perspective(1000px) rotateY(-9deg) scale(0.88);
+  }
+
+  .reel-cell[data-desktop-current="false"] .reel-print img {
+    transform: scale(1.18);
+  }
+
+  .reel-caption > * {
+    transition: opacity 0.5s, transform 0.8s var(--ease-out), filter 0.6s;
+  }
+
+  .reel-caption > :nth-child(2) {
+    transition-delay: 0.05s;
+  }
+
+  .reel-caption > :nth-child(3) {
+    transition-delay: 0.1s;
+  }
+
+  .reel-caption > :nth-child(4) {
+    transition-delay: 0.15s;
+  }
+
+  .reel-cell[data-desktop-current="false"] .reel-caption > * {
+    opacity: 0;
+    transform: translateX(3rem);
+    filter: blur(6px);
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .reel-strip { display: grid; gap: 3rem; }
-  .reel-controls, .reel-line { display: none; }
-  .reel-window { margin-top: 2rem; }
-  .phone-screen { transition: none !important; }
+  .reel-strip {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .reel-controls,
+  .reel-line,
+  .reel-thread {
+    display: none;
+  }
+
+  .reel-window {
+    margin-top: 2rem;
+  }
+
+  .phone-screen {
+    transition: none !important;
+  }
 }
+
+/* ---------- Phone gallery ---------- */
+
+.phone-stage {
+  background-color: #dfe7e8;
+  transition: background-color 0.8s ease;
+}
+
+.phone-stage[data-scene="1"] {
+  background-color: #dcdfe6;
+}
+
+.phone-stage[data-scene="2"] {
+  background-color: #e7e2d9;
+}
+
 .phone-gallery {
-  --phone-width: clamp(10rem, 56vw, 14.6rem);
+  --phone-width: clamp(10rem, 56vw, 15rem);
   display: flex;
   position: relative;
   min-width: 0;
@@ -402,48 +673,76 @@ html[data-preloaded] .preloader {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  padding-block: 1.5rem;
-}
-.phone-gallery::before, .phone-gallery::after { content: ""; flex: 0 0 calc(50% - var(--phone-width) / 2 - 24px); }
-.phone-screen { flex: 0 0 var(--phone-width); scroll-snap-align: center; opacity: .62; scale: .88; transition: scale .45s, opacity .45s; }
-.phone-screen[data-current="true"] { opacity: 1; scale: 1; }
-@media (max-width: 650px) {
-  .studio-sculpture { width: min(88vw, 26rem); right: -16vw; top: 1.5rem; transform: translateY(-8%); mask-image: linear-gradient(180deg, transparent, #000 25%); }
+  padding-block: 2.5rem;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
-/* The thread continues behind the photographic frames as the reel advances. */
-.reel-stage { position: relative; isolation: isolate; }
-.reel-thread { position: absolute; inset: 0; z-index: -1; height: 100%; width: 100%; color: #6cc7be; pointer-events: none; }
-.reel-thread path { vector-effect: non-scaling-stroke; stroke-width: 1.5px; }
-.desktop-trace { display: none; }
-.reel-picture { overflow: hidden; }
-.phone-stage { background-color: #dae6df; transition: background-color .7s ease; }
-.phone-stage[data-scene="1"] { background-color: #d7e3eb; }
-.phone-stage[data-scene="2"] { background-color: #e8dfd1; }
+.phone-gallery::before,
+.phone-gallery::after {
+  content: "";
+  flex: 0 0 calc(50% - var(--phone-width) / 2 - 24px);
+}
+
+.phone-screen {
+  flex: 0 0 var(--phone-width);
+  scroll-snap-align: center;
+  opacity: 0.55;
+  scale: 0.86;
+  transition: scale 0.6s var(--ease-out), opacity 0.6s;
+}
+
+.phone-screen[data-current="true"] {
+  opacity: 1;
+  scale: 1;
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  .phone-screen > div { transition: transform .68s var(--ease-out); }
-  .phone-screen[data-side="-1"] > div { transform: perspective(750px) rotateY(19deg) rotateZ(-4deg); }
-  .phone-screen[data-side="1"] > div { transform: perspective(750px) rotateY(-19deg) rotateZ(4deg); }
-  .phone-description { animation: caption-in .45s var(--ease-out) both; }
-  .reel-print { transition: transform .8s var(--ease-out); }
-  .reel-cell[data-touch-current="false"] .reel-print { transform: scale(.93); }
+  .phone-screen > div {
+    transition: transform 0.8s var(--ease-out), box-shadow 0.8s;
+  }
+
+  .phone-screen[data-side="-1"] > div {
+    transform: perspective(750px) rotateY(22deg) rotateZ(-4deg);
+  }
+
+  .phone-screen[data-side="1"] > div {
+    transform: perspective(750px) rotateY(-22deg) rotateZ(4deg);
+  }
+
+  .phone-screen[data-current="true"] > div {
+    box-shadow: 0 40px 70px -25px rgba(13, 15, 17, 0.45);
+  }
+
+  .phone-description {
+    animation: caption-in 0.6s var(--ease-out) both;
+  }
 }
+
 @keyframes caption-in {
-  from { transform: translateY(.6rem); opacity: .45; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(0.8rem);
+    opacity: 0;
+    filter: blur(4px);
+  }
 }
-@media (min-width: 900px) and (min-height: 580px) and (prefers-reduced-motion: no-preference) {
-  .reel-stage { position: sticky; }
-  .desktop-trace { display: block; }
-  .touch-trace { display: none; }
-  .reel-cell[data-desktop-current="false"] .reel-print { transform: perspective(1000px) rotateY(-7deg) scale(.92); }
-  .reel-cell[data-desktop-current="true"] .reel-print { transform: none; }
-  .reel-caption > * { transition: opacity .45s, transform .65s var(--ease-out); }
-  .reel-caption > :nth-child(2) { transition-delay: .04s; }
-  .reel-caption > :nth-child(3) { transition-delay: .08s; }
-  .reel-cell[data-desktop-current="false"] .reel-caption > * { opacity: .35; transform: translateX(1.7rem); }
+
+/* ---------- Marquee ---------- */
+
+.marquee-track {
+  display: flex;
+  width: max-content;
 }
-@media (prefers-reduced-motion: reduce) {
-  .reel-thread { display: none; }
+
+/* ---------- Disclosure ---------- */
+
+.disclosure summary {
+  list-style: none;
+}
+
+.disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure[open] .disclosure__icon {
+  transform: rotate(45deg);
 }
