@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #ffffff;
+  --ink: #1a1a1a;
+  --muted: #4d4d4d;
+  --accent: #0e8f62;
+  --line: rgba(0, 0, 0, 0.1);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --font-serif: "Fraunces", "Iowan Old Style", "Times New Roman", serif;
+  --font-sans: "Outfit", "Avenir Next", Avenir, Arial, sans-serif;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reel-viewport {
+    overflow-x: auto;
+  }
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.logo-draw path,
+.logo-draw ellipse {
+  stroke-dasharray: 2800;
+  stroke-dashoffset: 2800;
+  animation: logo-draw 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.logo-draw ellipse:nth-of-type(1) {
+  animation-delay: 0.15s;
+}
+
+.logo-draw .logo-dot {
+  opacity: 0;
+  animation: logo-dot 0.35s ease 1.15s forwards;
+}
+
+@keyframes logo-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes logo-dot {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-draw path,
+  .logo-draw ellipse {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .logo-draw .logo-dot {
+    opacity: 1;
+    animation: none;
+  }
+}
