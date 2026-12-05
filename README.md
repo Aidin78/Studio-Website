@@ -14,7 +14,11 @@ The studio helps businesses design, build, launch, learn, and maintain professio
 
 ## Current status
 
-The first homepage is ready for review. Other pages are not designed yet.
+The homepage, work archive, and project overview pages are ready for review.
+
+## Contact form setup
+
+The project form sends submissions through the Resend API. Copy `.env.example` to `.env.local` and set `RESEND_API_KEY` plus a verified `CONTACT_FROM_EMAIL` before enabling delivery. `CONTACT_TO_EMAIL` is optional and defaults to the studio address in `content/site.ts`. Without the required Resend settings, the form shows a direct email fallback.
 
 ## Documentation
 
