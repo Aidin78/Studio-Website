@@ -6,6 +6,7 @@ import { PhoneGallery } from "@/components/home/phone-gallery"
 import { Process } from "@/components/home/process"
 import { ProjectReel } from "@/components/home/project-reel"
 import { Services } from "@/components/home/services"
+import { StudioRibbon } from "@/components/home/studio-ribbon"
 import { Support } from "@/components/home/support"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
@@ -26,6 +27,7 @@ export default function Home() {
       </main>
       <SiteFooter />
       <BackToTop />
+      <StudioRibbon />
     </>
   )
 }

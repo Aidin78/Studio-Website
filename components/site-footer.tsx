@@ -17,7 +17,7 @@ export function SiteFooter() {
   const opacity = useTransform(scrollYProgress, [0.2, 1], [0, 1])
 
   return (
-    <footer ref={ref} data-header="dark" className="relative overflow-hidden bg-ink text-paper">
+    <footer ref={ref} data-header="dark" className="backdrop backdrop-ink overflow-hidden text-paper">
       <Container className="grid gap-12 pt-24 pb-10 md:grid-cols-12 md:pt-32">
         <div className="md:col-span-5">
           <p className="max-w-xs font-serif text-3xl leading-tight font-light tracking-[-0.03em]">
@@ -27,6 +27,12 @@ export function SiteFooter() {
             {site.email}
           </a>
         </div>
+        {onHome && (
+          <div aria-hidden="true" className="relative md:col-span-3 md:col-start-6">
+            {/* Where the homepage ribbon coils back into its loop. */}
+            <div data-ribbon="end" className="ribbon-dock" />
+          </div>
+        )}
         <nav aria-label="Footer" className="md:col-span-4 md:col-start-9">
           <ul className="grid grid-cols-2 gap-x-8 gap-y-3">
             {site.nav.map((item) => (

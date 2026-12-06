@@ -4,7 +4,6 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "mo
 import { type PointerEvent, useRef } from "react"
 import { Container } from "@/components/container"
 import { ease } from "@/components/home/reveal"
-import { StudioSculpture } from "@/components/home/studio-sculpture"
 import { preloaderSkipped } from "@/components/preloader"
 import { ButtonLink, TextLink } from "@/components/ui/button"
 import { LineReveal } from "@/components/ui/line-reveal"
@@ -22,9 +21,6 @@ export function Hero() {
   const still = reduce ?? false
   const copyY = useTransform(eased, [0, 1], ["0%", still ? "0%" : "-18%"])
   const copyOpacity = useTransform(eased, [0, 0.6], [1, still ? 1 : 0])
-  const artY = useTransform(eased, [0, 1], ["0%", still ? "0%" : "22%"])
-  const artScale = useTransform(eased, [0, 1], [1, still ? 1 : 1.18])
-  const artOpacity = useTransform(eased, [0.15, 0.95], [1, still ? 1 : 0.15])
 
   const start = reduce ? 0 : preloaderSkipped() ? 0.1 : INTRO
   const words = hero.title.split(" ").length
@@ -50,15 +46,13 @@ export function Hero() {
       data-header="dark"
       aria-labelledby="hero-title"
       onPointerMove={onPointerMove}
-      className="hero relative isolate min-h-svh overflow-hidden bg-ink text-paper"
+      className="hero backdrop backdrop-ink min-h-svh overflow-hidden text-paper"
     >
-      <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-0 -z-10" />
-
-      <motion.div aria-hidden="true" className="hero-art pointer-events-none absolute inset-0 -z-10" style={{ y: artY, scale: artScale, opacity: artOpacity }}>
-        <StudioSculpture delay={start} />
-      </motion.div>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
+      <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-1" />
+      <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-0 -z-1" />
+      {/* The ribbon is drawn by StudioRibbon on a page-wide canvas; this only marks where its loop rests. */}
+      <div aria-hidden="true" data-ribbon="start" className="studio-sculpture pointer-events-none" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-1 h-2/5 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
 
       <motion.div style={{ y: copyY, opacity: copyOpacity }} className="will-change-transform">
         <Container className="flex min-h-svh flex-col justify-end pt-36 pb-8 md:pb-10">

@@ -14,7 +14,7 @@ const remaining = otherProjects.slice(6)
 
 export function MoreWork() {
   return (
-    <section data-header="light" aria-labelledby="more-work-title" className="relative bg-paper">
+    <section data-header="light" aria-labelledby="more-work-title" className="backdrop">
       <Container className="pt-20 pb-28 md:pt-28 md:pb-36">
         <div className="flex flex-col gap-7 border-t border-line pt-7 md:flex-row md:items-end md:justify-between">
           <div>

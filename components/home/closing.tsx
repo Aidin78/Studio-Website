@@ -7,7 +7,7 @@ import { site } from "@/content/site"
 
 export function Closing() {
   return (
-    <section id={site.closing.id} data-header="light" aria-labelledby="start-title" className="relative bg-paper">
+    <section id={site.closing.id} data-header="light" aria-labelledby="start-title" className="backdrop">
       <Container className="grid gap-16 py-28 md:grid-cols-12 md:py-40">
         <div className="md:col-span-5">
           <Reveal y={16}>

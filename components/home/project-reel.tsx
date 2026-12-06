@@ -11,7 +11,6 @@ const projects = site.featured.projects
 const last = projects.length - 1
 // Quiet stages drawn from the paper and the logo cyan; no warm pinks or greens.
 const stages = ["#cfe2e2", "#d6d9e0", "#e2ddd3"]
-const thread = "M-60 350 C160 510 205 110 450 175 S680 448 847 264 S1070 42 1290 148"
 
 function ProjectSlide({ index }: { index: number }) {
   const project = projects[index]
@@ -40,7 +39,6 @@ export function ProjectReel() {
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] })
   const progress = useSpring(scrollYProgress, { stiffness: 150, damping: 30 })
-  const desktopTrace = useTransform(progress, [0, 1], [.12, 1])
   // Hold each composition long enough to read before sliding the film strip.
   const x = useTransform(progress, [0, .17, .41, .59, .83, 1], ["0%", "0%", "-100%", "-100%", "-200%", "-200%"])
   useMotionValueEvent(progress, "change", value => setActive(value < .29 ? 0 : value < .71 ? 1 : last))
@@ -59,12 +57,8 @@ export function ProjectReel() {
   }
 
   return (
-    <section ref={section} id={site.featured.id} data-header="dark" aria-labelledby="reel-title" className="project-reel bg-ink text-paper">
+    <section ref={section} id={site.featured.id} data-header="dark" data-ribbon-stop="reel" aria-labelledby="reel-title" className="project-reel backdrop backdrop-ink text-paper">
       <div className="reel-stage">
-        <svg className="reel-thread" aria-hidden="true" viewBox="0 0 1240 540" preserveAspectRatio="none" fill="none">
-          <path d={thread} stroke="currentColor" opacity=".12" />
-          <motion.path d={thread} stroke="currentColor" style={{ pathLength: desktopTrace }} />
-        </svg>
         <div className="reel-inner">
           <header className="flex items-end justify-between gap-5">
             <div>

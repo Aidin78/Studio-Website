@@ -16,7 +16,7 @@ export function Process() {
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 28 })
 
   return (
-    <section id={process.id} data-header="light" aria-labelledby="process-title" className="relative bg-paper">
+    <section id={process.id} data-header="light" aria-labelledby="process-title" className="backdrop">
       <Container className="grid gap-14 pt-16 pb-28 md:grid-cols-12 md:pt-20 md:pb-36">
         <div className="md:col-span-5">
           <div className="md:sticky md:top-32">

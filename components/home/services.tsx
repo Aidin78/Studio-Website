@@ -10,7 +10,7 @@ const { services } = site
 
 export function Services() {
   return (
-    <section id={services.id} data-header="light" aria-labelledby="services-title" className="relative bg-paper">
+    <section id={services.id} data-header="light" aria-labelledby="services-title" className="backdrop">
       <Container className="pt-28 pb-16 md:pt-36 md:pb-20">
         <div className="grid gap-8 md:grid-cols-12">
           <Reveal className="md:col-span-3" y={16}>

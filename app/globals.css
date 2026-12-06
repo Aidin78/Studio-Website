@@ -348,7 +348,6 @@ html[data-preloaded] .preloader {
   background-size: 100% 1px;
 }
 
-
 /* ---------- Hero ---------- */
 
 @property --gx {
@@ -382,6 +381,7 @@ html[data-preloaded] .preloader {
   mask-image: radial-gradient(ellipse at 70% 45%, #000 5%, transparent 65%);
 }
 
+/* Anchors the ribbon measures: its loop in the hero, its dock in the footer. */
 .studio-sculpture {
   position: absolute;
   width: min(58vw, 92svh, 880px);
@@ -389,7 +389,12 @@ html[data-preloaded] .preloader {
   right: max(-7vw, calc((100vw - 1500px) / 2));
   top: calc(50% + 1.5rem);
   transform: translateY(-50%);
-  mask-image: linear-gradient(90deg, transparent, #000 30%);
+}
+
+.ribbon-dock {
+  width: min(72vw, 19rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
 }
 
 @media (max-width: 767.98px) {
@@ -398,9 +403,51 @@ html[data-preloaded] .preloader {
     right: -24vw;
     top: 4.25rem;
     transform: none;
-    opacity: 0.75;
-    mask-image: linear-gradient(180deg, #000 30%, transparent 80%);
   }
+}
+
+@media (min-width: 768px) {
+  .ribbon-dock {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(22vw, 19rem);
+    transform: translate(-50%, -58%);
+  }
+}
+
+/* Sections paint their background one layer down, so the ribbon's canvas
+   can slide between the background and the content. */
+.backdrop {
+  position: relative;
+  --backdrop: var(--paper);
+}
+
+.backdrop-ink {
+  --backdrop: var(--ink);
+}
+
+.backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--backdrop);
+  transition: background-color 0.8s ease;
+  pointer-events: none;
+}
+
+/* One canvas draws the ribbon wherever it travels. It comes after every
+   section in the page, so at z-index -1 it lies above their backgrounds and
+   below everything else. */
+.studio-ribbon {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  contain: strict;
 }
 
 /* ---------- Project reel ---------- */
@@ -478,22 +525,6 @@ html[data-preloaded] .preloader {
   outline-offset: -4px;
 }
 
-.reel-thread {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  color: var(--accent);
-  pointer-events: none;
-  display: none;
-}
-
-.reel-thread path {
-  vector-effect: non-scaling-stroke;
-  stroke-width: 1.5px;
-}
-
 .reel-count {
   display: inline-block;
   animation: count-in 0.6s var(--ease-out) both;
@@ -552,10 +583,6 @@ html[data-preloaded] .preloader {
     height: 100svh;
     display: grid;
     align-items: center;
-  }
-
-  .reel-thread {
-    display: block;
   }
 
   .reel-inner {
@@ -634,8 +661,7 @@ html[data-preloaded] .preloader {
   }
 
   .reel-controls,
-  .reel-line,
-  .reel-thread {
+  .reel-line {
     display: none;
   }
 
@@ -647,17 +673,15 @@ html[data-preloaded] .preloader {
 /* ---------- Phone gallery ---------- */
 
 .phone-stage {
-  position: relative;
-  background-color: #dfe7e8;
-  transition: background-color 0.8s ease;
+  --backdrop: #dfe7e8;
 }
 
 .phone-stage[data-scene="1"] {
-  background-color: #dcdfe6;
+  --backdrop: #dcdfe6;
 }
 
 .phone-stage[data-scene="2"] {
-  background-color: #e7e2d9;
+  --backdrop: #e7e2d9;
 }
 
 .phone-pin {

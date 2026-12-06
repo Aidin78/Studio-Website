@@ -10,7 +10,7 @@ const { support } = site
 
 export function Support() {
   return (
-    <section id={support.id} data-header="dark" aria-labelledby="support-title" className="relative overflow-hidden bg-ink text-paper">
+    <section id={support.id} data-header="dark" aria-labelledby="support-title" className="backdrop backdrop-ink overflow-hidden text-paper">
       <div className="pt-20 md:pt-28">
         <Marquee
           items={support.marquee}

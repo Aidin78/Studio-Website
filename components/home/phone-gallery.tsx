@@ -1,8 +1,8 @@
 "use client"
 
 import Image from "next/image"
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react"
-import { useRef, useState } from "react"
+import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react"
+import { type PointerEvent, useRef, useState } from "react"
 import { LineReveal } from "@/components/ui/line-reveal"
 import { site } from "@/content/site"
 
@@ -23,16 +23,32 @@ export function PhoneGallery() {
   const progress = useSpring(scrollYProgress, { stiffness: 150, damping: 30 })
   // Hold each screen long enough to read before it scrolls away inside the phone.
   const screenY = useTransform(progress, [0, .17, .41, .59, .83, 1], ["0%", "0%", "-100%", "-100%", "-200%", "-200%"])
-  const rotateY = useTransform(progress, [0, .5, 1], [-18, 0, 18])
-  const rotateZ = useTransform(progress, [0, .5, 1], [-4, 0, 4])
   const dip = useTransform(progress, [.17, .29, .41, .59, .71, .83], [1, .95, 1, 1, .95, 1])
-  const glare = useTransform(progress, [0, 1], ["-40%", "60%"])
   useMotionValueEvent(progress, "change", value => setActive(value < .29 ? 0 : value < .71 ? 1 : last))
 
   // Entrance: the phone lifts into place as the section arrives.
   const { scrollYProgress: arrival } = useScroll({ target: section, offset: ["start end", "start start"] })
   const lift = useTransform(arrival, [0, 1], ["22%", "0%"])
   const grow = useTransform(arrival, [0, 1], [.82, 1])
+
+  // The phone stands straight until a mouse moves over the section, then
+  // leans towards the pointer; the glare slides with the lean.
+  const pointerX = useMotionValue(0)
+  const pointerY = useMotionValue(0)
+  const lean = { stiffness: 110, damping: 18, mass: .7 }
+  const rotateY = useSpring(useTransform(pointerX, [-1, 1], [-16, 16]), lean)
+  const rotateX = useSpring(useTransform(pointerY, [-1, 1], [10, -10]), lean)
+  const glare = useTransform(rotateY, [-16, 16], ["-40%", "60%"])
+
+  function onPointerMove(event: PointerEvent<HTMLElement>) {
+    if (reduce || event.pointerType !== "mouse") return
+    pointerX.set(Math.max(-1, Math.min(1, 2 * event.clientX / window.innerWidth - 1)))
+    pointerY.set(Math.max(-1, Math.min(1, 2 * event.clientY / window.innerHeight - 1)))
+  }
+  function onPointerLeave() {
+    pointerX.set(0)
+    pointerY.set(0)
+  }
 
   function select(index: number) {
     if (reduce) {
@@ -47,7 +63,7 @@ export function PhoneGallery() {
   }
 
   return (
-    <section ref={section} aria-labelledby="phone-title" data-header="light" data-scene={active} className="phone-stage text-ink">
+    <section ref={section} aria-labelledby="phone-title" data-header="light" data-ribbon-stop="phone" data-scene={active} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave} className="phone-stage backdrop text-ink">
       <div className="phone-pin">
         <div className="phone-layout">
           <div className="phone-copy">
@@ -59,7 +75,7 @@ export function PhoneGallery() {
           </div>
 
           <div className="phone-holder" aria-hidden="true">
-            <motion.div className="phone-device" style={reduce ? undefined : { y: lift, scale: grow, rotateY, rotateZ }}>
+            <motion.div className="phone-device" style={reduce ? undefined : { y: lift, scale: grow, rotateX, rotateY }}>
               <span className="phone-key phone-key-action" />
               <span className="phone-key phone-key-up" />
               <span className="phone-key phone-key-down" />
