@@ -1,0 +1,116 @@
+[
+  {
+    "file": "home-hero.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 226600,
+    "page": "/en",
+    "description": "The studio headline, booking buttons and a collage of three tattoo photographs fill the homepage hero."
+  },
+  {
+    "file": "artists.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 160130,
+    "page": "/en/artists",
+    "description": "The artists directory opens with a studio introduction and the first row of artist portraits."
+  },
+  {
+    "file": "artist-profile.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 147668,
+    "page": "/en/artists/nelson",
+    "description": "Nelson’s portrait, biography, tattoo styles and booking link introduce the studio founder."
+  },
+  {
+    "file": "artist-portfolio.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 211106,
+    "page": "/en/artists/nelson",
+    "description": "Nelson’s selected-work gallery displays colour and black-and-grey tattoo photography."
+  },
+  {
+    "file": "booking.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 107132,
+    "page": "/en/book",
+    "description": "The booking page shows the session request form, artist choices and a sidebar explaining the process."
+  },
+  {
+    "file": "aftercare.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 121084,
+    "page": "/en/aftercare",
+    "description": "The aftercare page shows four stages of tattoo healing above the care and touch-up cards."
+  },
+  {
+    "file": "home-full.webp",
+    "width": 1440,
+    "height": 9985,
+    "bytes": 674508,
+    "page": "/en",
+    "description": "The complete desktop homepage includes the hero, artist directory, tattoo and flash galleries, pricing, FAQs, studio details and footer."
+  },
+  {
+    "file": "mobile-home.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 103724,
+    "page": "/en",
+    "description": "The mobile homepage shows the studio headline, booking buttons and the beginning of the tattoo collage."
+  },
+  {
+    "file": "mobile-artist.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 152252,
+    "page": "/en/artists/nelson",
+    "description": "Nelson’s portrait and the start of his artist profile appear below the mobile header."
+  },
+  {
+    "file": "mobile-booking.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 102718,
+    "page": "/en/book",
+    "description": "The mobile booking view shows the session introduction and the start of the artist selection."
+  },
+  {
+    "file": "mobile-menu.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 70036,
+    "page": "/en",
+    "description": "The open mobile navigation shows the main site links and four studio information cards."
+  },
+  {
+    "file": "krets-reel-poster.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 109494,
+    "page": "/en",
+    "description": "The fully loaded English homepage hero pairs the studio headline and booking buttons with three tattoo photographs."
+  },
+  {
+    "file": "krets-reel.mp4",
+    "width": 1440,
+    "height": 900,
+    "bytes": 4036060,
+    "duration": 16.466667,
+    "page": "/en",
+    "description": "A scroll through the English homepage passes artist portraits, tattoo photography, the booking steps and flash designs before reaching the footer."
+  },
+  {
+    "file": "krets-reel.webm",
+    "width": 1440,
+    "height": 900,
+    "bytes": 3282297,
+    "duration": 16.466,
+    "page": "/en",
+    "description": "A scroll through the English homepage passes artist portraits, tattoo photography, the booking steps and flash designs before reaching the footer."
+  }
+]

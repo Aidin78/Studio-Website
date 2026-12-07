@@ -889,3 +889,102 @@ html[data-preloaded] .preloader {
 .disclosure[open] .disclosure__icon {
   transform: rotate(45deg);
 }
+
+/* ---------- Case study ---------- */
+
+.case-study-homepage {
+  padding-block: 5rem;
+}
+
+.case-study-homepage--pin {
+  height: 300svh;
+  padding-block: 0;
+}
+
+.case-study-homepage--pin .case-study-homepage-stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100svh;
+  align-items: center;
+}
+
+@keyframes case-study-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.case-study-pulse {
+  animation: case-study-pulse 1.8s ease-in-out infinite;
+}
+
+.case-study-palette {
+  align-items: stretch;
+}
+
+.case-study-swatch {
+  flex: 1 1 0;
+  transition: flex-grow 0.7s var(--ease-out);
+}
+
+.case-study-swatch:hover,
+.case-study-swatch:focus-within {
+  flex-grow: 2.4;
+}
+
+.case-study-mobile {
+  background: #dfe7e8;
+}
+
+.case-study-phone-row {
+  --phone-h: min(58svh, 22rem);
+  display: flex;
+  gap: 1.5rem;
+  padding-inline: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.case-study-phone {
+  width: min(58vw, 14rem);
+}
+
+@media (min-width: 900px) {
+  .case-study-phone-row {
+    --phone-h: min(64svh, 28rem);
+    justify-content: center;
+    gap: 2.5rem;
+    padding-inline: 2.5rem;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .case-study-phone {
+    width: auto;
+  }
+}
+
+@media (hover: none) {
+  .case-study-swatch-label {
+    translate: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-study-pulse {
+    animation: none;
+  }
+
+  .case-study-swatch {
+    transition: none;
+  }
+}

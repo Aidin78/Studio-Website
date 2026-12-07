@@ -1,0 +1,176 @@
+[
+  {
+    "file": "/work/krets/photos/shop-hands.webp",
+    "width": 690,
+    "height": 423,
+    "kind": "shop"
+  },
+  {
+    "file": "/work/krets/photos/shop-interior.webp",
+    "width": 900,
+    "height": 675,
+    "kind": "shop"
+  },
+  {
+    "file": "/work/krets/photos/shop-station.webp",
+    "width": 900,
+    "height": 1070,
+    "kind": "shop"
+  },
+  {
+    "file": "/work/krets/photos/shop-tattooing.webp",
+    "width": 900,
+    "height": 904,
+    "kind": "shop"
+  },
+  {
+    "file": "/work/krets/photos/artists-christel.webp",
+    "width": 568,
+    "height": 701,
+    "kind": "artists"
+  },
+  {
+    "file": "/work/krets/photos/artists-lisette.webp",
+    "width": 900,
+    "height": 1141,
+    "kind": "artists"
+  },
+  {
+    "file": "/work/krets/photos/artists-lorenzo.webp",
+    "width": 900,
+    "height": 904,
+    "kind": "artists"
+  },
+  {
+    "file": "/work/krets/photos/artists-nelson.webp",
+    "width": 900,
+    "height": 740,
+    "kind": "artists"
+  },
+  {
+    "file": "/work/krets/photos/artists-sarah.webp",
+    "width": 819,
+    "height": 850,
+    "kind": "artists"
+  },
+  {
+    "file": "/work/krets/photos/work-christel-01.webp",
+    "width": 900,
+    "height": 981,
+    "kind": "work"
+  },
+  {
+    "file": "/work/krets/photos/work-christel-08.webp",
+    "width": 900,
+    "height": 1054,
+    "kind": "work"
+  },
+  {
+    "file": "/work/krets/photos/work-lisette-06.webp",
+    "width": 900,
+    "height": 1200,
+    "kind": "work"
+  },
+  {
+    "file": "/work/krets/photos/work-lisette-17.webp",
+    "width": 900,
+    "height": 1200,
+    "kind": "work"
+  },
+  {
+    "file": "/work/krets/photos/work-lisette-27.webp",
+    "width": 900,
+    "height": 1200,
+    "kind": "work"
+  },
+  {
+    "file": "/work/krets/photos/work-lorenzo-06.webp",
+    "width": 731,
+    "height": 680,
+    "kind": "work"
+  },
+  {
+    "file": "/work/krets/photos/work-lorenzo-13.webp",
+    "width": 710,
+    "height": 734,
+    "kind": "work"
+  },
+  {
+    "file": "/work/krets/photos/work-lorenzo-20.webp",
+    "width": 678,
+    "height": 658,
+    "kind": "work"
+  },
+  {
+    "file": "/work/krets/photos/work-nelson-06.webp",
+    "width": 787,
+    "height": 1400,
+    "kind": "work"
+  },
+  {
+    "file": "/work/krets/photos/work-nelson-13.webp",
+    "width": 787,
+    "height": 1400,
+    "kind": "work"
+  },
+  {
+    "file": "/work/krets/photos/work-nelson-20.webp",
+    "width": 900,
+    "height": 1178,
+    "kind": "work"
+  },
+  {
+    "file": "/work/krets/photos/work-nelson-28.webp",
+    "width": 900,
+    "height": 900,
+    "kind": "work"
+  },
+  {
+    "file": "/work/krets/photos/work-sarah-03.webp",
+    "width": 900,
+    "height": 1238,
+    "kind": "work"
+  },
+  {
+    "file": "/work/krets/photos/work-sarah-10.webp",
+    "width": 900,
+    "height": 1200,
+    "kind": "work"
+  },
+  {
+    "file": "/work/krets/photos/work-sarah-17.webp",
+    "width": 900,
+    "height": 1200,
+    "kind": "work"
+  },
+  {
+    "file": "/work/krets/photos/flash-christel-12.webp",
+    "width": 900,
+    "height": 900,
+    "kind": "flash"
+  },
+  {
+    "file": "/work/krets/photos/flash-christel-15.webp",
+    "width": 900,
+    "height": 900,
+    "kind": "flash"
+  },
+  {
+    "file": "/work/krets/photos/flash-lisette-05.webp",
+    "width": 900,
+    "height": 1200,
+    "kind": "flash"
+  },
+  {
+    "file": "/work/krets/photos/flash-lisette-13.webp",
+    "width": 900,
+    "height": 1200,
+    "kind": "flash"
+  },
+  {
+    "file": "/work/krets/photos/flash-lisette-23.webp",
+    "width": 900,
+    "height": 1273,
+    "kind": "flash"
+  }
+]
