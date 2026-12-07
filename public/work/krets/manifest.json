@@ -89,28 +89,28 @@
   },
   {
     "file": "krets-reel-poster.webp",
-    "width": 1440,
-    "height": 900,
-    "bytes": 109494,
+    "width": 1920,
+    "height": 1200,
+    "bytes": 163650,
     "page": "/en",
-    "description": "The fully loaded English homepage hero pairs the studio headline and booking buttons with three tattoo photographs."
+    "description": "Poster frame from the Krets showreel: the English homepage hero with studio headline, booking buttons and tattoo collage."
   },
   {
     "file": "krets-reel.mp4",
-    "width": 1440,
-    "height": 900,
-    "bytes": 4036060,
-    "duration": 16.466667,
+    "width": 1920,
+    "height": 1200,
+    "bytes": 8631463,
+    "duration": 21.033008,
     "page": "/en",
-    "description": "A scroll through the English homepage passes artist portraits, tattoo photography, the booking steps and flash designs before reaching the footer."
+    "description": "Interactive showreel: homepage hero with booking CTA hovers; eased scroll across artist cards and tattoo gallery; Nelson’s profile with portfolio lightbox; booking form filled (artist, idea, placement, size) without submit; flash grid hover and scroll."
   },
   {
     "file": "krets-reel.webm",
-    "width": 1440,
-    "height": 900,
-    "bytes": 3282297,
-    "duration": 16.466,
+    "width": 1920,
+    "height": 1200,
+    "bytes": 5634944,
+    "duration": 21.033008,
     "page": "/en",
-    "description": "A scroll through the English homepage passes artist portraits, tattoo photography, the booking steps and flash designs before reaching the footer."
+    "description": "Interactive showreel: homepage hero with booking CTA hovers; eased scroll across artist cards and tattoo gallery; Nelson’s profile with portfolio lightbox; booking form filled (artist, idea, placement, size) without submit; flash grid hover and scroll."
   }
 ]

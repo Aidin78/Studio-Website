@@ -92,9 +92,9 @@ export const workCaseStudies: Readonly<Record<string, WorkCaseStudy | undefined>
       mp4: "/work/krets/krets-reel.mp4",
       webm: "/work/krets/krets-reel.webm",
       poster: "/work/krets/krets-reel-poster.webp",
-      width: 1440,
-      height: 900,
-      caption: "A scroll through the English homepage: artists, tattoo work, booking steps, and flash designs.",
+      width: 1920,
+      height: 1200,
+      caption: "From the homepage to an artist’s portfolio, a booking request, and the flash designs.",
     },
     photos: [
       { src: "/work/krets/photos/shop-hands.webp", alt: "Hands at work in the Krets studio", width: 690, height: 423 },
