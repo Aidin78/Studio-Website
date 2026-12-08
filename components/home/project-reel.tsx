@@ -1,26 +1,20 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { motion, useMotionValueEvent, useScroll } from "motion/react"
 import { type CSSProperties, useRef, useState } from "react"
+import { CompactMonitor, StudioMonitor, type ProjectReels } from "@/components/home/studio-monitor"
 import { RollText } from "@/components/ui/roll-text"
 import { site } from "@/content/site"
 
 const projects = site.featured.projects
 const last = projects.length - 1
-// Quiet stages drawn from the paper and the logo cyan; no warm pinks or greens.
-const stages = ["#cfe2e2", "#d6d9e0", "#e2ddd3"]
 
-function ProjectSlide({ index }: { index: number }) {
+function ProjectSlide({ index, reel }: { index: number; reel: ProjectReels[string] }) {
   const project = projects[index]
   return (
     <article className="reel-slide">
-      <Link href={`/work/${project.slug}`} data-cursor="View" className="reel-picture" style={{ backgroundColor: stages[index] }}>
-        <span className="reel-print">
-          <Image src={project.full} alt={project.imageAlt} fill sizes="(min-width: 900px) 57vw, 85vw" className="object-cover object-top" />
-        </span>
-      </Link>
+      <CompactMonitor project={project} reel={reel} />
       <div className="reel-caption">
         <p className="flex items-center gap-3 text-sm text-paper/60"><span className="tabular-nums text-accent">{String(index + 1).padStart(2, "0")}</span><span className="h-px w-8 bg-paper/30" />{project.businessType}</p>
         <h3 className="mt-4 font-serif text-[clamp(2.5rem,5vw,5rem)] leading-[0.95] font-light tracking-[-0.05em]">{project.title}</h3>
@@ -31,7 +25,7 @@ function ProjectSlide({ index }: { index: number }) {
   )
 }
 
-export function ProjectReel() {
+export function ProjectReel({ reels }: { reels: ProjectReels }) {
   const section = useRef<HTMLElement>(null)
   const rail = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
@@ -100,9 +94,10 @@ export function ProjectReel() {
             }}
           >
             <div className="reel-strip">
+              <StudioMonitor active={active} reels={reels} section={section} />
               {projects.map((project, index) => (
                 <div key={project.slug} className="reel-cell" data-position={index === active ? "current" : index < active ? "previous" : "next"}>
-                  <ProjectSlide index={index} />
+                  <ProjectSlide index={index} reel={reels[project.slug]} />
                 </div>
               ))}
             </div>
