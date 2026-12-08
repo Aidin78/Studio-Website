@@ -74,7 +74,7 @@ export function SiteHeader() {
 
   const closeMenu = useCallback(() => {
     setOpen(false);
-    requestAnimationFrame(() => menuButtonRef.current?.focus());
+    requestAnimationFrame(() => menuButtonRef.current?.focus({ preventScroll: true }));
   }, []);
 
   useEffect(() => {
@@ -166,8 +166,8 @@ export function SiteHeader() {
         variants={bar}
         initial={false}
         animate="shown"
-        className={`fixed inset-x-0 top-0 z-50 transition-[color,transform] duration-700 ease-out-expo ${tone} ${
-          hidden ? "-translate-y-full" : "translate-y-0"
+        className={`group/header fixed inset-x-0 top-0 z-50 transition-[color,translate,opacity] ease-out-expo ${tone} ${
+          hidden ? "-translate-y-full opacity-0 duration-300" : "translate-y-0 opacity-100 duration-500"
         }`}
       >
         {/* Frosted bar: fades in once the page moves so the nav never sits
@@ -175,7 +175,9 @@ export function SiteHeader() {
         <span
           aria-hidden="true"
           className={`pointer-events-none absolute inset-0 border-b backdrop-blur-xl transition-[opacity,background-color,border-color] duration-500 ${
-            onDark ? "border-line-dark bg-ink/70" : "border-line bg-paper/75"
+            onDark
+              ? "border-line-dark bg-ink/90 group-hover/header:bg-ink"
+              : "border-line bg-paper/90 group-hover/header:bg-paper"
           } ${glass ? "opacity-100" : "opacity-0"}`}
         />
         <Container

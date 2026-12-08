@@ -31,7 +31,7 @@ export function BackToTop() {
 
   return (
     <div
-      className={`fixed right-4 bottom-5 z-40 transition-[transform,opacity] duration-700 ease-out-expo md:right-8 md:bottom-8 ${
+      className={`fixed right-4 bottom-5 z-40 transition-[translate,opacity] duration-700 ease-out-expo md:right-8 md:bottom-8 ${
         shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-8 opacity-0"
       }`}
     >

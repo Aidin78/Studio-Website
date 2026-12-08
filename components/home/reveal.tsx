@@ -18,8 +18,8 @@ export function Reveal({ children, className, delay = 0, y = 48 }: RevealProps) 
 
   return (
     <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y, filter: "blur(6px)" }}
+      className={`motion-reduce:opacity-100! motion-reduce:filter-none! motion-reduce:transform-none! ${className ?? ""}`}
+      initial={{ opacity: 0, y, filter: "blur(6px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
       transition={{ duration: reduce ? 0 : 1.2, delay: reduce ? 0 : delay, ease }}

@@ -57,7 +57,9 @@ export function PhoneGallery() {
     }
     const track = section.current
     if (!track) return
-    const top = window.scrollY + track.getBoundingClientRect().top + (track.offsetHeight - window.innerHeight) * index / last
+    // Land inside each screen's hold, with room before the pin releases.
+    const position = [.085, .5, .915][index]
+    const top = window.scrollY + track.getBoundingClientRect().top + (track.offsetHeight - document.documentElement.clientHeight) * position
     if (window.__lenis) window.__lenis.scrollTo(top, { duration: .9 })
     else window.scrollTo({ top, behavior: "smooth" })
   }

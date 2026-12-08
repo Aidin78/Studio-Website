@@ -527,21 +527,16 @@ html[data-preloaded] .preloader {
 
 .reel-count {
   display: inline-block;
-  animation: count-in 0.6s var(--ease-out) both;
+  animation: count-in 0.3s ease both;
 }
 
 @keyframes count-in {
   from {
-    transform: translateY(70%);
     opacity: 0;
   }
 }
 
 @media (max-width: 899.98px), (max-height: 579.98px), (prefers-reduced-motion: reduce) {
-  .reel-strip {
-    transform: none !important;
-  }
-
   .reel-line > div {
     transform: scaleX(var(--touch-progress)) !important;
     transition: transform 0.35s ease;
@@ -554,27 +549,19 @@ html[data-preloaded] .preloader {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .reel-print {
-    transition: transform 0.9s var(--ease-out);
-  }
-
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .reel-print img {
-    transition: transform 1.4s var(--ease-out);
-  }
-
-  .reel-cell[data-touch-current="false"] .reel-print {
-    transform: scale(0.93);
+    transition: transform 0.55s var(--ease-out);
   }
 
   .reel-picture:hover .reel-print img {
-    transform: scale(1.04);
+    transform: scale(1.025);
   }
 }
 
 @media (min-width: 900px) and (min-height: 580px) and (prefers-reduced-motion: no-preference) {
   .project-reel {
-    height: 260svh;
+    height: 180svh;
   }
 
   .reel-stage {
@@ -592,6 +579,33 @@ html[data-preloaded] .preloader {
 
   .reel-window {
     overflow: clip;
+  }
+
+  .reel-strip {
+    display: grid;
+  }
+
+  .reel-cell {
+    grid-area: 1 / 1;
+    align-self: start;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(1.5rem);
+    transition: opacity 0.38s ease, transform 0.55s var(--ease-out), visibility 0s 0.55s;
+  }
+
+  .reel-cell[data-position="previous"] {
+    transform: translateX(-1.5rem);
+  }
+
+  .reel-cell[data-position="current"] {
+    z-index: 1;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: 0s;
   }
 
   .reel-slide {
@@ -617,40 +631,6 @@ html[data-preloaded] .preloader {
   .reel-selector[data-desktop-current="true"] {
     background: var(--paper);
     color: var(--ink);
-  }
-
-  .reel-cell[data-touch-current] .reel-print {
-    transform: none;
-  }
-
-  .reel-cell[data-desktop-current="false"] .reel-print {
-    transform: perspective(1000px) rotateY(-9deg) scale(0.88);
-  }
-
-  .reel-cell[data-desktop-current="false"] .reel-print img {
-    transform: scale(1.18);
-  }
-
-  .reel-caption > * {
-    transition: opacity 0.5s, transform 0.8s var(--ease-out), filter 0.6s;
-  }
-
-  .reel-caption > :nth-child(2) {
-    transition-delay: 0.05s;
-  }
-
-  .reel-caption > :nth-child(3) {
-    transition-delay: 0.1s;
-  }
-
-  .reel-caption > :nth-child(4) {
-    transition-delay: 0.15s;
-  }
-
-  .reel-cell[data-desktop-current="false"] .reel-caption > * {
-    opacity: 0;
-    transform: translateX(3rem);
-    filter: blur(6px);
   }
 }
 

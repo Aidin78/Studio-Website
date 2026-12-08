@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react"
+import { motion, useMotionValueEvent, useScroll } from "motion/react"
 import { type CSSProperties, useRef, useState } from "react"
 import { RollText } from "@/components/ui/roll-text"
 import { site } from "@/content/site"
@@ -36,12 +36,15 @@ export function ProjectReel() {
   const rail = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const [mobileActive, setMobileActive] = useState(0)
-  const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] })
-  const progress = useSpring(scrollYProgress, { stiffness: 150, damping: 30 })
-  // Hold each composition long enough to read before sliding the film strip.
-  const x = useTransform(progress, [0, .17, .41, .59, .83, 1], ["0%", "0%", "-100%", "-100%", "-200%", "-200%"])
-  useMotionValueEvent(progress, "change", value => setActive(value < .29 ? 0 : value < .71 ? 1 : last))
+  // Give each threshold a small buffer so a trackpad correction doesn't swap the slide back.
+  useMotionValueEvent(scrollYProgress, "change", (value) => {
+    setActive((current) => {
+      if (value >= .58 || (current === last && value >= .54)) return last
+      if (value >= .18 || (current > 0 && value >= .14)) return 1
+      return 0
+    })
+  })
 
   function select(index: number) {
     const track = section.current
@@ -51,7 +54,9 @@ export function ProjectReel() {
       strip.scrollTo({ left: index * strip.clientWidth, behavior: "smooth" })
       return
     }
-    const top = window.scrollY + track.getBoundingClientRect().top + (track.offsetHeight - window.innerHeight) * index / last
+    // Land inside each slide's hold, with room before the pin releases.
+    const position = [.085, .38, .79][index]
+    const top = window.scrollY + track.getBoundingClientRect().top + (track.offsetHeight - document.documentElement.clientHeight) * position
     if (window.__lenis) window.__lenis.scrollTo(top, { duration: .8 })
     else window.scrollTo({ top, behavior: "smooth" })
   }
@@ -84,28 +89,24 @@ export function ProjectReel() {
             </div>
           </header>
           <div className="reel-line my-5 h-px bg-paper/20" aria-hidden="true" style={{ "--touch-progress": (mobileActive + 1) / projects.length } as CSSProperties}>
-            <motion.div className="h-full origin-left bg-accent" style={{ scaleX: progress }} />
+            <motion.div className="h-full origin-left bg-accent" style={{ scaleX: scrollYProgress }} />
           </div>
-          <motion.div className="reel-window" ref={rail}
-            initial={reduce ? false : { clipPath: "inset(8% 4% 8% 4% round 1.5rem)", opacity: .4 }}
-            whileInView={{ clipPath: "inset(0% 0% 0% 0% round 0rem)", opacity: 1 }}
-            viewport={{ once: true, amount: .25 }}
-            transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
-            onScroll={event => {
-            const node = event.currentTarget
-            setMobileActive(Math.round(node.scrollLeft / node.clientWidth))
-          }}>
-            <motion.div className="reel-strip" style={{ x }}>
+          <div
+            className="reel-window"
+            ref={rail}
+            onScroll={(event) => {
+              const { scrollLeft, clientWidth } = event.currentTarget
+              setMobileActive(Math.round(scrollLeft / clientWidth))
+            }}
+          >
+            <div className="reel-strip">
               {projects.map((project, index) => (
-                <div key={project.slug} className="reel-cell" data-desktop-current={active === index} data-touch-current={mobileActive === index} onFocus={() => {
-                  // Bring an offscreen case into view when reached via the keyboard.
-                  if (rail.current && getComputedStyle(rail.current).overflowX === "clip" && active !== index) select(index)
-                }}>
+                <div key={project.slug} className="reel-cell" data-position={index === active ? "current" : index < active ? "previous" : "next"}>
                   <ProjectSlide index={index} />
                 </div>
               ))}
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

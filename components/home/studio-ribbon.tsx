@@ -5,6 +5,7 @@ import { preloaderSkipped } from "@/components/preloader"
 
 /** Matches the hero's intro delay, so the ribbon unfurls as the curtain lifts. */
 const INTRO = 0.35
+const HERO_CALM = .55
 const COUNT = 84
 const SIDES = 37
 
@@ -28,13 +29,16 @@ const section = Array.from({ length: SIDES }, (_, j) => {
 })
 
 /**
- * Where the ribbon parks while a pinned section scrolls: the ring's centre
- * and size as fractions of the viewport. Sections opt in with
- * data-ribbon-stop, and only while their stage is actually sticky.
+ * The ring's centre and size as fractions of the viewport while a gallery is
+ * pinned. With `anchor`, the centre is instead taken across that element of
+ * the stage, and the ring sits just above its middle, so it keeps clear of the
+ * gallery's content at any width. `arrive` lets the ribbon finish coiling that
+ * far into the pin, so a gallery right after a short section isn't rushed.
  */
-const corners: Record<string, { desktop: [number, number, number], mobile: [number, number, number] }> = {
-  reel: { desktop: [.94, .9, .34], mobile: [.88, .82, .62] },
-  phone: { desktop: [.86, .24, .34], mobile: [.94, .2, .6] },
+type Corner = { desktop: [number, number, number], mobile: [number, number, number], arrive: number, anchor?: string }
+const corners: Record<string, Corner> = {
+  reel: { desktop: [.71, 0, .21], mobile: [.88, .82, .62], arrive: .45, anchor: "header" },
+  phone: { desktop: [.86, .24, .34], mobile: [.94, .2, .6], arrive: 0 },
 }
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value))
@@ -46,8 +50,12 @@ const smooth = (t: number) => {
 
 type Ring = { cx: number, cy: number, radius: number, turn: number, pitch: number }
 type Path = { xs: Float32Array, ys: Float32Array, arc: Float32Array, steps: number, top: number, span: number, length: number, waves: number }
-/** A place the ribbon rests as a ring, held between two scroll positions. */
-type Station = { ring: Ring, entryX: number, entryY: number, exitX: number, exitY: number, from: number, to: number }
+/**
+ * A place the ribbon rests as a ring, held between two scroll positions.
+ * `drift` is how far the ring has stayed put on screen, while its stage is
+ * pinned, before the snake has finished coiling into it.
+ */
+type Station = { ring: Ring, entryX: number, entryY: number, exitX: number, exitY: number, from: number, to: number, drift: number, stop?: string }
 type Layer = { points: Float32Array, key: number, light: number, alpha: number, dark: boolean }
 
 /** Projects ring hoop `i` to the screen; returns its mean depth. */
@@ -70,11 +78,12 @@ function ringHoop(i: number, ring: Ring, out: Float32Array) {
  * A winding line down the page between two rings, sampled with its arc
  * length so the hoops keep an even spacing however steep a bend is.
  */
-function buildPath(x0: number, y0: number, x1: number, y1: number, vw: number, vh: number, mobile: boolean): Path {
+function buildPath(x0: number, y0: number, x1: number, y1: number, vw: number, vh: number, mobile: boolean, calm: number): Path {
   const span = Math.max(1, y1 - y0)
   const steps = Math.max(2, Math.ceil(span / 6))
   const waves = Math.max(1, Math.round(span / (vh * (mobile ? 1.3 : 1.6))))
-  const amp = vw * (mobile ? .24 : .26)
+  // A leg with little scroll to spend winds less, so the snake isn't rushed.
+  const amp = vw * (mobile ? .24 : .26) * calm
   const ease = Math.min(span * .35, vh * .6)
   const xs = new Float32Array(steps + 1)
   const ys = new Float32Array(steps + 1)
@@ -82,7 +91,7 @@ function buildPath(x0: number, y0: number, x1: number, y1: number, vw: number, v
   for (let k = 0; k <= steps; k++) {
     const q = k / steps
     const y = span * q
-    let base = x0 + (vw / 2 - x0) * smooth(y / ease)
+    let base = x0 + (vw / 2 - x0) * smooth(y / ease) * calm
     base += (x1 - base) * smooth((y - span + ease) / ease)
     const envelope = Math.sin(Math.PI * q) ** .35
     const swing = Math.sin(Math.PI * waves * q) + .18 * Math.sin(Math.PI * waves * q * 2.3 + .6)
@@ -136,8 +145,8 @@ export function StudioRibbon() {
     const born = performance.now() + (reduced.matches ? 0 : preloaderSkipped() ? .1 : INTRO) * 1000
     const themed = [...document.querySelectorAll<HTMLElement>("main [data-header], footer[data-header]")]
     const stops = [...document.querySelectorAll<HTMLElement>("[data-ribbon-stop]")]
-    const pointer = { x: 0, y: 0 }
-    const tilt = { x: 0, y: 0 }
+    const pointer = { x: 0, y: 0, on: 0 }
+    const tilt = { x: 0, y: 0, on: 0 }
     const ringBuffer = new Float32Array(SIDES * 2)
     const snakeBuffer = new Float32Array(SIDES * 2)
     const layers: Layer[] = Array.from({ length: COUNT * 2 }, () => ({ points: new Float32Array(SIDES * 2), key: 0, light: 0, alpha: 1, dark: true }))
@@ -154,8 +163,6 @@ export function StudioRibbon() {
     let heroTwist = 0
     let previous = performance.now()
 
-    // A stop only holds the ribbon while its stage is really sticky; the
-    // layouts drop the pin on small or reduced-motion screens.
     function findPinned() {
       pinned = stops.filter((stop) => {
         const stage = stop.firstElementChild
@@ -174,8 +181,10 @@ export function StudioRibbon() {
         phase += dt * .00016
         spin += dt * .00026
       }
-      tilt.x += ((still ? 0 : pointer.x) - tilt.x) * .06
-      tilt.y += ((still ? 0 : pointer.y) - tilt.y) * .06
+      const pointerEase = 1 - Math.exp(-dt / 225)
+      tilt.x += ((still ? 0 : pointer.x) - tilt.x) * pointerEase
+      tilt.y += ((still ? 0 : pointer.y) - tilt.y) * pointerEase
+      tilt.on += ((still ? 0 : pointer.on) - tilt.on) * pointerEase
 
       const vw = width, vh = height
       const sy = scrollY
@@ -185,6 +194,9 @@ export function StudioRibbon() {
       const blend = Math.min(300, body * .36)
       const radius = Math.max(40, Math.min(96, vw * .068))
       const reveal = still ? 1 : easeOut(clamp((time - born) / 2000))
+      // Where the (eased) cursor is, and how far its pull on the snake reaches.
+      const mouseX = (tilt.x + 1) / 2 * vw, mouseY = (tilt.y + 1) / 2 * vh
+      const reach = Math.max(170, Math.min(320, vw * .17))
 
       const a = start!.getBoundingClientRect()
       const b = end!.getBoundingClientRect()
@@ -199,7 +211,7 @@ export function StudioRibbon() {
         return false
       }
 
-      // Stations: the hero ring, a corner ring for each pinned section and
+      // Stations: the hero ring, a corner ring for each stop and
       // the footer ring. Page coordinates for the paths, screen for rings.
       const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2 + sy
       const x1 = b.left + b.width / 2, y1 = b.top + b.height / 2 + sy
@@ -211,36 +223,48 @@ export function StudioRibbon() {
           turn: -.28 + Math.sin(phase) * .32 + tilt.x * .3 + heroTwist * 1.4 + (1 - reveal) * -1.1,
           pitch: -.87 + Math.cos(phase) * .13 + tilt.y * .18 - heroTwist * .5,
         },
-        entryX: x0, entryY: y0, exitX: x0, exitY: y0, from: 0, to: 0,
+        entryX: x0, entryY: y0, exitX: x0, exitY: y0, from: 0, to: 0, drift: 0,
       }]
       if (!still) {
         for (const stop of pinned) {
           const r = stop.getBoundingClientRect()
-          const corner = corners[stop.dataset.ribbonStop ?? ""] ?? corners.reel
+          const name = stop.dataset.ribbonStop ?? "reel"
+          const corner = corners[name] ?? corners.reel
           const [fx, fy, fs] = narrow ? corner.mobile : corner.desktop
           const top = r.top + sy
-          // The pin itself runs from `top` to `top + height - vh`. The ring
-          // is held for the middle of it, so it can finish coiling, and start
-          // uncoiling, while the section is already pinned.
-          const pinFrom = top, pinTo = top + r.height - vh
-          const grace = Math.min(vh * .45, (pinTo - pinFrom) * .3)
-          const from = pinFrom + grace, to = pinTo - grace
-          const cx = vw * fx, cy = vh * fy
+          // Gallery controls scroll through the pin. Hold the ring for that
+          // interval and reserve its travel for the surrounding page; a stop
+          // may let the ring settle into its corner early in the pin.
+          const to = top + r.height - stop.firstElementChild!.getBoundingClientRect().height
+          const from = top + (to - top) * corner.arrive
+          const size = Math.min(vw, vh * 1.4) * fs * .328
+          let cx = vw * fx, cy = vh * fy
+          const anchor = !narrow && corner.anchor ? stop.querySelector<HTMLElement>(corner.anchor) : null
+          if (anchor) {
+            // Where the anchor sits while the stage is pinned to the top.
+            const box = anchor.getBoundingClientRect()
+            const stage = stop.firstElementChild!.getBoundingClientRect()
+            cx = box.left + box.width * fx
+            cy = box.top - stage.top + box.height / 2 - size * .5
+          }
           stations.push({
-            ring: { cx, cy: cy - (sy - Math.max(pinFrom, Math.min(pinTo, sy))), radius: Math.min(vw, vh * 1.4) * fs * .328, turn: 0, pitch: 0 },
-            entryX: cx, entryY: from + cy, exitX: cx, exitY: to + cy, from, to,
+            // The ring stays with the pinned stage for the whole pin; the
+            // path meets it where it sits as the pin begins.
+            ring: { cx, cy: cy - (sy - Math.max(top, Math.min(to, sy))), radius: size, turn: 0, pitch: 0 },
+            entryX: cx, entryY: top + cy, exitX: cx, exitY: to + cy, from, to, drift: Math.max(0, Math.min(sy, from) - top), stop: name,
           })
         }
       }
       stations.push({
         ring: { cx: x1, cy: y1 - sy, radius: b.width * .328, turn: 0, pitch: 0 },
-        entryX: x1, entryY: y1, exitX: x1, exitY: y1, from: maxScroll, to: maxScroll,
+        entryX: x1, entryY: y1, exitX: x1, exitY: y1, from: maxScroll, to: maxScroll, drift: 0,
       })
 
-      const key = stations.map((s) => `${s.entryX | 0},${s.entryY | 0},${s.exitX | 0},${s.exitY | 0}`).join(";") + `;${vw},${vh}`
+      const key = stations.map((s) => `${s.entryX | 0},${s.entryY | 0},${s.exitX | 0},${s.exitY | 0},${s.from | 0},${s.to | 0}`).join(";") + `;${vw},${vh}`
       if (key !== pathKey) {
         pathKey = key
-        paths = stations.slice(1).map((next, k) => buildPath(stations[k].exitX, stations[k].exitY, next.entryX, next.entryY, vw, vh, narrow))
+        // The leg out of the hero has the least scroll to spend, so it winds less.
+        paths = stations.slice(1).map((next, k) => buildPath(stations[k].exitX, stations[k].exitY, next.entryX, next.entryY, vw, vh, narrow, k ? 1 : HERO_CALM))
       }
 
       // The track runs ring, path, ring, path … ring. Each ring holds exactly
@@ -252,13 +276,22 @@ export function StudioRibbon() {
       // path plus one body length (to coil fully) at a near-even pace, so the
       // speed is as low as the stretch allows, easing off at both ends.
       let target = zones[zones.length - 1] + body
+      let omega = 6.5
       for (let k = 0; k < paths.length; k++) {
         const begin = stations[k].to, finish = stations[k + 1].from
         const pathStart = zones[k] + body
         if (sy <= begin) { target = pathStart; break }
         if (sy < finish) {
           const u = clamp((sy - begin) / Math.max(1, finish - begin))
-          target = pathStart + (.5 * u + .5 * smooth(u)) * (paths[k].length + body)
+          const distance = paths[k].length + body
+          target = pathStart + (.5 * u + .5 * smooth(u)) * distance
+          if (stations[k].stop === "phone") {
+            // Lead the viewport as Services enters, then merge back into
+            // the same path without holding or coiling the ribbon again.
+            const exit = (sy - begin) / vh
+            target += Math.min(vh * 1.15, distance * .25) * smooth(exit / .5) * (1 - u)
+            omega += 2.5 * (1 - smooth(exit))
+          }
           break
         }
       }
@@ -269,7 +302,7 @@ export function StudioRibbon() {
         head = target
         velocity = 0
       } else {
-        const omega = 6.5, step = dt / 1000
+        const step = dt / 1000
         velocity += (omega * omega * (target - head) - 2 * omega * velocity) * step
         head += velocity * step
         if (Math.abs(target - head) < .05 && Math.abs(velocity) < .5) {
@@ -334,10 +367,20 @@ export function StudioRibbon() {
         // the body and tapering towards the tail.
         const path = paths[k]
         const p = pointAt(path, sigma)
-        const cx = p.x, cy = p.y - sy
+        const follow = 1 - t * .6
+        let cx = p.x + tilt.x * radius * .5 * follow
+        // While the next ring holds still on a pinned stage, the end of the
+        // path stays with it, so the tail coils in without the ring moving.
+        let cy = p.y - sy + stations[k + 1].drift * p.q + tilt.y * radius * .3 * follow
+        // Near the cursor the body bends towards it and twists, like it is
+        // curious; the pull fades with distance so the path still reads.
+        const dx = mouseX - cx, dy = mouseY - cy
+        const pull = tilt.on * Math.exp(-(dx * dx + dy * dy) / (2 * reach * reach))
+        cx += dx * pull * .42
+        cy += dy * pull * .42
         const lift = .14 * Math.cos(Math.PI * path.waves * p.q)
-        const size = radius * (1 - .5 * Math.pow(t, 1.6)) * (.62 + .38 * smooth(t / .06)) * (1 + lift)
-        const phi = t * Math.PI * 3 + phase * 1.4
+        const size = radius * (1 - .5 * Math.pow(t, 1.6)) * (.62 + .38 * smooth(t / .06)) * (1 + lift + pull * .22)
+        const phi = t * Math.PI * 3 + phase * 1.4 + (tilt.x * .38 - tilt.y * .22) * follow + pull * 1.6
         const cp = Math.cos(phi), sp = Math.sin(phi)
         const nx = -p.ty, ny = p.tx
         section.forEach(([w, th], j) => {
@@ -444,8 +487,9 @@ export function StudioRibbon() {
       if (event.pointerType !== "mouse") return
       pointer.x = 2 * event.clientX / innerWidth - 1
       pointer.y = 2 * event.clientY / innerHeight - 1
+      pointer.on = 1
     }
-    const reset = () => { pointer.x = pointer.y = 0 }
+    const reset = () => { pointer.x = pointer.y = pointer.on = 0 }
     resize.observe(canvas)
     window.addEventListener("pointermove", move, { passive: true })
     document.documentElement.addEventListener("pointerleave", reset)
