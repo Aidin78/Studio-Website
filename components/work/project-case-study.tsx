@@ -1,3 +1,4 @@
+import { BackOffice } from "@/components/work/case-study/back-office"
 import { CaseStudyDecisions } from "@/components/work/case-study/decisions"
 import { ExpandingReel } from "@/components/work/case-study/expanding-reel"
 import { CaseStudyHero } from "@/components/work/case-study/hero"
@@ -35,6 +36,7 @@ export function ProjectCaseStudy({ caseStudy, slug }: ProjectCaseStudyProps) {
         urlLabel={urlLabel}
       />
       <MobileScreens screens={caseStudy.mobileScreens} />
+      {caseStudy.backOffice ? <BackOffice backOffice={caseStudy.backOffice} urlLabel={urlLabel} /> : null}
       <VisualIdentity
         identity={caseStudy.identity}
         palette={caseStudy.palette}

@@ -1,0 +1,110 @@
+[
+  {
+    "file": "pack-dish-washing-liquid.webp",
+    "width": 900,
+    "height": 900,
+    "kind": "pack"
+  },
+  {
+    "file": "pack-dishwasher-gel.webp",
+    "width": 900,
+    "height": 1350,
+    "kind": "pack"
+  },
+  {
+    "file": "pack-glass-cleaner.webp",
+    "width": 900,
+    "height": 1054,
+    "kind": "pack"
+  },
+  {
+    "file": "pack-surface-cleaner-gel.webp",
+    "width": 900,
+    "height": 1350,
+    "kind": "pack"
+  },
+  {
+    "file": "pack-stone-surface-cleaner.webp",
+    "width": 900,
+    "height": 1350,
+    "kind": "pack"
+  },
+  {
+    "file": "pack-pump-hand-wash.webp",
+    "width": 900,
+    "height": 1350,
+    "kind": "pack"
+  },
+  {
+    "file": "pack-hand-wash.webp",
+    "width": 900,
+    "height": 600,
+    "kind": "pack"
+  },
+  {
+    "file": "pack-hair-and-body-shampoo.webp",
+    "width": 900,
+    "height": 1350,
+    "kind": "pack"
+  },
+  {
+    "file": "pack-laundry-liquid.webp",
+    "width": 900,
+    "height": 1350,
+    "kind": "pack"
+  },
+  {
+    "file": "pack-baby-laundry-liquid.webp",
+    "width": 900,
+    "height": 1200,
+    "kind": "pack"
+  },
+  {
+    "file": "scene-dish-washing-liquid.webp",
+    "width": 900,
+    "height": 1350,
+    "kind": "scene"
+  },
+  {
+    "file": "scene-glass-cleaner.webp",
+    "width": 900,
+    "height": 1350,
+    "kind": "scene"
+  },
+  {
+    "file": "scene-laundry-liquid.webp",
+    "width": 900,
+    "height": 1350,
+    "kind": "scene"
+  },
+  {
+    "file": "scene-pump-hand-wash.webp",
+    "width": 900,
+    "height": 1350,
+    "kind": "scene"
+  },
+  {
+    "file": "scene-hair-and-body-shampoo.webp",
+    "width": 900,
+    "height": 1350,
+    "kind": "scene"
+  },
+  {
+    "file": "scene-hand-wash-1.webp",
+    "width": 900,
+    "height": 900,
+    "kind": "scene"
+  },
+  {
+    "file": "scene-hand-wash-3.webp",
+    "width": 900,
+    "height": 822,
+    "kind": "scene"
+  },
+  {
+    "file": "scene-hand-wash-5.webp",
+    "width": 900,
+    "height": 822,
+    "kind": "scene"
+  }
+]

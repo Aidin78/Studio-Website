@@ -1,0 +1,200 @@
+[
+  {
+    "file": "panel-login.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 29114,
+    "route": "/panel/login",
+    "area": "panel",
+    "description": "Persian staff sign-in screen for the Clean Road content panel."
+  },
+  {
+    "file": "panel-dashboard.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 84376,
+    "route": "/panel",
+    "area": "panel",
+    "description": "Staff dashboard summarizing the content and sales sections the signed-in account can open."
+  },
+  {
+    "file": "panel-products.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 99638,
+    "route": "/panel/products",
+    "area": "panel",
+    "description": "Product catalog list in the Persian content panel with search and filters."
+  },
+  {
+    "file": "panel-product-edit.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 69364,
+    "route": "/panel/products/81",
+    "area": "panel",
+    "description": "Product edit form showing localized fields, media and publishing controls."
+  },
+  {
+    "file": "panel-crm.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 72832,
+    "route": "/panel/crm",
+    "area": "panel",
+    "description": "CRM dashboard with weekly lead charts, statuses and follow-ups needing attention."
+  },
+  {
+    "file": "panel-leads.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 73788,
+    "route": "/panel/crm/leads",
+    "area": "panel",
+    "description": "CRM leads list with status tabs, filters and fictional demo inquiries."
+  },
+  {
+    "file": "panel-lead.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 71756,
+    "route": "/panel/crm/leads/1",
+    "area": "panel",
+    "description": "Single CRM lead detail with status controls, follow-up and staff notes."
+  },
+  {
+    "file": "panel-tickets.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 69906,
+    "route": "/panel/tickets",
+    "area": "panel",
+    "description": "Support desk ticket queue for trader conversations waiting on staff."
+  },
+  {
+    "file": "panel-ticket.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 64588,
+    "route": "/panel/tickets/7",
+    "area": "panel",
+    "description": "One trader ticket conversation with staff reply controls in the panel."
+  },
+  {
+    "file": "panel-live-chat.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 47836,
+    "route": "/panel/live-chat",
+    "area": "panel",
+    "description": "Live chat desk queue for visitor conversations with the support team."
+  },
+  {
+    "file": "panel-chatbot-knowledge.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 106142,
+    "route": "/panel/chatbot/knowledge",
+    "area": "panel",
+    "description": "Chatbot knowledge base entries the offline assistant answers from."
+  },
+  {
+    "file": "panel-chatbot-settings.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 86030,
+    "route": "/panel/chatbot/settings",
+    "area": "panel",
+    "description": "Chatbot settings including greeting, suggestions and live-chat switch."
+  },
+  {
+    "file": "panel-media.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 54196,
+    "route": "/panel/media",
+    "area": "panel",
+    "description": "Media library of product and marketing images managed in the panel."
+  },
+  {
+    "file": "panel-users.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 78204,
+    "route": "/panel/users/2",
+    "area": "panel",
+    "description": "Staff account screen with role and section permission checkboxes visible."
+  },
+  {
+    "file": "panel-audit.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 95548,
+    "route": "/panel/audit",
+    "area": "panel",
+    "description": "Immutable audit log of staff sign-ins and content changes."
+  },
+  {
+    "file": "panel-help.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 108392,
+    "route": "/panel/help/crm",
+    "area": "panel",
+    "description": "In-panel help topic explaining how the CRM and leads screens work."
+  },
+  {
+    "file": "trader-login.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 98454,
+    "route": "/en/trader/login",
+    "area": "trader",
+    "description": "English trader portal sign-in split scene with brand panel and account form."
+  },
+  {
+    "file": "trader-dashboard.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 146682,
+    "route": "/en/trader",
+    "area": "trader",
+    "description": "Approved trader dashboard with announcements, files and open ticket summary."
+  },
+  {
+    "file": "trader-tickets.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 79994,
+    "route": "/en/trader/tickets",
+    "area": "trader",
+    "description": "Trader ticket list showing conversations with the company support desk."
+  },
+  {
+    "file": "trader-files.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 56312,
+    "route": "/en/trader/files",
+    "area": "trader",
+    "description": "Downloadable files the company published for approved traders."
+  },
+  {
+    "file": "mobile-panel-dashboard.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 65576,
+    "route": "/panel",
+    "area": "panel",
+    "description": "Mobile layout of the Persian staff panel dashboard."
+  },
+  {
+    "file": "mobile-trader-dashboard.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 89424,
+    "route": "/en/trader",
+    "area": "trader",
+    "description": "Mobile layout of the approved trader portal dashboard."
+  }
+]

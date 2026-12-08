@@ -38,6 +38,14 @@ export type WorkCaseStudy = {
     description: string
     image: CaseStudyImage
   }[]
+  /** A few screens of the staff tools behind the public site, shown after the mobile screens. */
+  backOffice?: {
+    statement: string
+    description: string
+    /** Small print under the screens, e.g. the panel's language. */
+    note: string
+    screens: readonly (CaseStudyImage & { caption: string })[]
+  }
   outcome: string
   implementation: readonly { technology: string; purpose: string }[]
 }
