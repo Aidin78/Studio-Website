@@ -28,6 +28,8 @@ export type WorkCaseStudy = {
   typography: readonly { family: string; role: string; sample: string }[]
   stats: readonly { value: number; suffix?: string; label: string }[]
   reel: { mp4: string; webm?: string; poster: string; width: number; height: number; caption: string }
+  /** Heading over the photo marquee; defaults to the studio-photography line. */
+  photosTitle?: string
   photos: readonly { src: string; alt: string; width: number; height: number }[]
   screens: readonly (CaseStudyImage & { caption: string })[]
   mobileScreens: readonly (CaseStudyImage & { caption: string })[]
@@ -260,6 +262,484 @@ export const workCaseStudies: Readonly<Record<string, WorkCaseStudy | undefined>
         technology: "Next.js Server Actions · Resend",
         purpose:
           "A server action validates booking fields and reference images, then uses Resend to send the request and attachments to the studio.",
+      },
+    ],
+  },
+  cleanroad: {
+    title: "Clean Road",
+    summary:
+      "A bilingual website, trader portal, and staff panel for a Mashhad detergent manufacturer, built so a product enquiry or partnership request reaches the sales team with everything needed to follow up.",
+    statement: "Thirteen products, one plant, and a partnership request that turns into a lead and a trader account.",
+    client: "Clean Road Industrial Group",
+    year: "2026",
+    location: "Mashhad, Iran",
+    industry: "Detergent and personal care manufacturing",
+    services: ["Web design", "Development", "Bilingual content", "Trader portal", "CRM and support desk"],
+    languages: ["Persian", "English"],
+    stack: ["Next.js 16", "TypeScript", "Tailwind CSS", "Payload CMS 3", "PostgreSQL", "next-intl"],
+    domain: "groupofroad.com",
+    launchNote: "Launching soon",
+    brief:
+      "Clean Road Industrial Group (Gostaresh Behdasht Sanat Pars Shargh Co.) has made home cleaning and personal care products in Mashhad since 2011, sold under the CLEAN ROAD brand through distributors in Iran and abroad. The site had to present the range to shoppers and trade buyers, explain how to become a partner, and give the sales team one place to follow every enquiry.",
+    approach:
+      "The public site is built around the product range and the partnership path, in Persian (right to left) and English (left to right) from one set of templates. Behind it, a cooperation application creates a CRM lead, and a new applicant also gets a pending trader account to follow the review. Once approved, traders get their own portal for announcements, sales files, and support tickets, while staff manage the catalog, leads, tickets, and live chats from one panel.",
+    identity:
+      "A fixed plant navy carries the hero, the partnership bands, and the trader portal, with a lighter sky blue for figures and rules on it. Square corners, ruled lines, and bottle cutouts on a moving production line give the pages an industrial feel. Geist sets the English pages and Peyda the Persian ones, so each language has a typeface designed for it.",
+    palette: [
+      { name: "Plant navy", hex: "#04223F" },
+      { name: "Clean Road blue", hex: "#073B70" },
+      { name: "Signal blue", hex: "#2E86C9" },
+      { name: "Sky", hex: "#7AB6EE" },
+      { name: "Steel", hex: "#E3E9F0" },
+    ],
+    typography: [
+      {
+        family: "Geist",
+        role: "English pages",
+        sample: "Made in Mashhad, supplied direct from the plant.",
+      },
+      {
+        family: "Peyda",
+        role: "Persian pages",
+        sample: "محصولات شوینده و بهداشتی کلین رود",
+      },
+    ],
+    stats: [
+      { value: 13, label: "Products" },
+      { value: 4, label: "Product lines" },
+      { value: 9, label: "Cleaning guides" },
+      { value: 2, label: "Languages" },
+      { value: 15, label: "Panel help topics" },
+    ],
+    reel: {
+      mp4: "/work/cleanroad/cleanroad-reel.mp4",
+      webm: "/work/cleanroad/cleanroad-reel.webm",
+      poster: "/work/cleanroad/cleanroad-reel-poster.webp",
+      width: 1920,
+      height: 1200,
+      caption: "From the homepage to the catalog, a product page, and the partnership application.",
+    },
+    photosTitle: "Pack shots and styled scenes for every line.",
+    photos: [
+      { src: "/work/cleanroad/photos/scene-dish-washing-liquid.webp", alt: "CLEAN ROAD dishwashing liquid on a marble counter", width: 900, height: 1350 },
+      { src: "/work/cleanroad/photos/pack-glass-cleaner.webp", alt: "CLEAN ROAD glass cleaner spray bottle", width: 900, height: 1054 },
+      { src: "/work/cleanroad/photos/scene-hand-wash-1.webp", alt: "Turquoise CLEAN ROAD hand wash bottle beside limes and towels", width: 900, height: 900 },
+      { src: "/work/cleanroad/photos/pack-laundry-liquid.webp", alt: "CLEAN ROAD laundry liquid bottle", width: 900, height: 1350 },
+      { src: "/work/cleanroad/photos/scene-glass-cleaner.webp", alt: "CLEAN ROAD glass cleaner by a sunny window", width: 900, height: 1350 },
+      { src: "/work/cleanroad/photos/pack-dishwasher-gel.webp", alt: "CLEAN ROAD dishwasher gel bottle", width: 900, height: 1350 },
+      { src: "/work/cleanroad/photos/scene-hair-and-body-shampoo.webp", alt: "CLEAN ROAD shampoo and body wash with mango and honeycomb", width: 900, height: 1350 },
+      { src: "/work/cleanroad/photos/pack-stone-surface-cleaner.webp", alt: "CLEAN ROAD stone surface cleaner bottle", width: 900, height: 1350 },
+      { src: "/work/cleanroad/photos/scene-hand-wash-3.webp", alt: "Blue CLEAN ROAD hand wash bottle among splashing water", width: 900, height: 822 },
+      { src: "/work/cleanroad/photos/pack-pump-hand-wash.webp", alt: "CLEAN ROAD liquid hand soap pump bottle", width: 900, height: 1350 },
+      { src: "/work/cleanroad/photos/scene-laundry-liquid.webp", alt: "CLEAN ROAD laundry liquid in a laundry room", width: 900, height: 1350 },
+      { src: "/work/cleanroad/photos/pack-baby-laundry-liquid.webp", alt: "CLEAN ROAD baby laundry liquid bottle", width: 900, height: 1200 },
+      { src: "/work/cleanroad/photos/scene-hand-wash-5.webp", alt: "Pink CLEAN ROAD hand wash bottle among rose petals", width: 900, height: 822 },
+      { src: "/work/cleanroad/photos/pack-surface-cleaner-gel.webp", alt: "CLEAN ROAD surface cleaner gel bottle", width: 900, height: 1350 },
+      { src: "/work/cleanroad/photos/scene-pump-hand-wash.webp", alt: "CLEAN ROAD liquid hand soap beside a bathroom basin", width: 900, height: 1350 },
+      { src: "/work/cleanroad/photos/pack-hair-and-body-shampoo.webp", alt: "CLEAN ROAD hair and body shampoo bottle", width: 900, height: 1350 },
+      { src: "/work/cleanroad/photos/pack-dish-washing-liquid.webp", alt: "CLEAN ROAD dishwashing liquid bottle", width: 900, height: 900 },
+      { src: "/work/cleanroad/photos/pack-hand-wash.webp", alt: "CLEAN ROAD hand wash bottles", width: 900, height: 600 },
+    ],
+    screens: [
+      {
+        src: "/work/cleanroad/product.webp",
+        alt: "CLEAN ROAD Hand Wash product page with an image gallery, claims, and packaging details",
+        width: 2400,
+        height: 1500,
+        caption: "Each product page answers what a trade buyer asks",
+      },
+      {
+        src: "/work/cleanroad/about.webp",
+        alt: "About page with the company slogan, a stage of CLEAN ROAD bottles, and factory figures",
+        width: 2400,
+        height: 1500,
+        caption: "The factory introduced through its own figures",
+      },
+      {
+        src: "/work/cleanroad/blog.webp",
+        alt: "Cleaning guides index with category filters and cover images",
+        width: 2400,
+        height: 1500,
+        caption: "Cleaning guides linked to the products they use",
+      },
+    ],
+    mobileScreens: [
+      {
+        src: "/work/cleanroad/mobile-home.webp",
+        alt: "CLEAN ROAD mobile homepage with the navy hero headline and bottles on the production line",
+        width: 1170,
+        height: 2532,
+        caption: "Homepage",
+      },
+      {
+        src: "/work/cleanroad/mobile-products.webp",
+        alt: "Mobile product catalog with category filters and product cards",
+        width: 1170,
+        height: 2532,
+        caption: "Catalog",
+      },
+      {
+        src: "/work/cleanroad/mobile-product.webp",
+        alt: "Hand Wash product page on mobile with its gallery and title",
+        width: 1170,
+        height: 2532,
+        caption: "Product",
+      },
+      {
+        src: "/work/cleanroad/mobile-menu.webp",
+        alt: "Open mobile navigation with the main site links",
+        width: 1170,
+        height: 2532,
+        caption: "Navigation",
+      },
+    ],
+    fullHomepage: {
+      src: "/work/cleanroad/home-full.webp",
+      alt: "Complete CLEAN ROAD English homepage from the hero through plant figures, product lines, partnership, quality, the featured range, cleaning guides, the sales band, and footer",
+      width: 1440,
+      height: 10190,
+    },
+    homepageSections: [
+      {
+        title: "The plant and the range",
+        description:
+          "A navy hero with bottles moving along a production line, followed by the plant’s figures: annual capacity, provinces in the network, export countries, products, and years in production.",
+      },
+      {
+        title: "Product lines",
+        description:
+          "Four lines, from kitchen care to laundry, scroll past a sticky heading while each line’s bottles fan out.",
+      },
+      {
+        title: "Partnership and quality",
+        description:
+          "What distributors get from working with the factory, then an inspection line that checks off the reasons to trust the product and its licences.",
+      },
+      {
+        title: "Featured range and guides",
+        description:
+          "A pinned showroom presents one product at a time, followed by news when there is any, cleaning and personal care guides, and a closing band with the sales line, email, and application.",
+      },
+    ],
+    decisions: [
+      {
+        title: "Let trade buyers browse the whole range",
+        description:
+          "The catalog filters by product line and searches by name, and every product page carries the claims, sizes, and packaging details a distributor needs before calling. Where a guide uses the product, the page links to it.",
+        image: {
+          src: "/work/cleanroad/products.webp",
+          alt: "CLEAN ROAD product catalog with product line filters and a grid of pack shots",
+          width: 2400,
+          height: 1500,
+        },
+      },
+      {
+        title: "Turn a partnership request into an account",
+        description:
+          "The cooperation page explains the partnership models next to the application form. Sending it creates a lead for the sales team. A first-time applicant also gets a pending trader account, activated by email, to follow the review until it is approved.",
+        image: {
+          src: "/work/cleanroad/cooperation.webp",
+          alt: "Business cooperation page introducing partnership models beside product photography",
+          width: 2400,
+          height: 1500,
+        },
+      },
+    ],
+    backOffice: {
+      statement: "Behind the site, one place for traders and one for staff.",
+      description:
+        "Approved traders sign in to a portal for announcements, sales files, and tickets. Staff work in a panel that edits the same catalog the site shows, follows leads from the forms and the chatbot through to a result, and answers tickets and live chats. Each staff account only sees the sections it is given.",
+      note: "The trader portal is available in English and Persian. The staff panel is in Persian. The lead shown is a fictional enquiry.",
+      screens: [
+        {
+          src: "/work/cleanroad/panel/trader-dashboard.webp",
+          alt: "Trader portal dashboard with a welcome banner, counts of announcements, files, and tickets, and the latest announcements and files",
+          width: 2400,
+          height: 1500,
+          caption: "Trader portal dashboard",
+        },
+        {
+          src: "/work/cleanroad/panel/panel-lead.webp",
+          alt: "A sample lead in the Persian staff panel with the submitted message, status buttons, a follow-up date, and staff notes",
+          width: 2400,
+          height: 1500,
+          caption: "A lead with its status, follow-up, and notes",
+        },
+        {
+          src: "/work/cleanroad/panel/panel-product-edit.webp",
+          alt: "Product editor in the Persian staff panel with Persian and English fields side by side",
+          width: 2400,
+          height: 1500,
+          caption: "Products edited in both languages side by side",
+        },
+      ],
+    },
+    outcome:
+      "The finished build serves the catalog, guides, and partnership path in Persian and English from one set of templates. Every contact form, cooperation application, and chatbot hand-off lands in the CRM as a new lead that staff move through statuses and schedule follow-ups for. Approved traders reach announcements, files, and the support desk from their own portal, and staff answer tickets and live chats from the panel.",
+    implementation: [
+      {
+        technology: "Next.js · next-intl",
+        purpose:
+          "Persian and English share the same templates under locale-prefixed URLs, with the layout switching between right-to-left and left-to-right and each language preloading its own fonts, with script fallbacks where needed.",
+      },
+      {
+        technology: "Payload CMS · PostgreSQL",
+        purpose:
+          "Products, guides, pages, and company details live in Payload, edited through a custom staff panel with per-section permissions and an audit log.",
+      },
+      {
+        technology: "Tailwind CSS · Motion",
+        purpose:
+          "Shared design tokens drive light and dark themes, and scroll-linked sections stack and pin across the homepage, with motion reduced for visitors who ask for it.",
+      },
+      {
+        technology: "CRM · Tickets · Live chat",
+        purpose:
+          "Forms and the chatbot create leads tied to contacts. Traders open tickets with attachments, and visitors can reach an online staff member through live chat.",
+      },
+      {
+        technology: "S3-compatible storage · Email",
+        purpose:
+          "Uploads go to object storage, and account activation, approval, and ticket replies can be sent by email.",
+      },
+    ],
+  },
+  hammurabi: {
+    title: "Hamurabi Iraq",
+    summary:
+      "A five-language website and content panel for a Baghdad legal firm that helps foreign companies enter Iraq, from company registration to licences and banking.",
+    statement: "Twelve services, five languages, and a clear path for a foreign company to start working in Iraq.",
+    client: "Hamurabi Iraq",
+    year: "2026",
+    location: "Baghdad, Iraq",
+    industry: "Legal and market-entry services",
+    services: ["Web design", "Development", "Multilingual content", "Content panel"],
+    languages: ["English", "Arabic", "Persian", "German", "French"],
+    stack: ["Laravel 11", "PHP 8.2", "Blade", "MySQL", "GSAP"],
+    domain: "hmriraq.com",
+    launchNote: "Redesign in progress",
+    brief:
+      "Hamurabi Iraq advises companies that want to register, operate, and protect their business in Iraq, often without a local office of their own. The firm needed a site that explains its services to clients in several languages, earns trust before the first call, and turns interest from abroad into a structured enquiry.",
+    approach:
+      "The redesign leads with the firm’s offer and a direct way to get in touch, then explains why a foreign company can work in Iraq without a physical presence. Services, an eight-step path to market entry, and a guide to Iraq answer the questions a client asks before getting in touch. A dedicated page for international companies collects the details the team needs to reply.",
+    identity:
+      "Deep night navy and champagne set a calm, formal tone for a legal practice. A hand-drawn handshake draws itself in as the page loads, while scales, seals, and other legal icons fade into view around it. Fraunces gives the English, German, and French headlines a classic serif voice, Manrope keeps their interface readable, and Morabba sets the Arabic and Persian pages.",
+    palette: [
+      { name: "Night", hex: "#0E1726" },
+      { name: "Navy", hex: "#17233A" },
+      { name: "Champagne", hex: "#D8C39A" },
+      { name: "Ivory", hex: "#F6F2EA" },
+    ],
+    typography: [
+      {
+        family: "Fraunces",
+        role: "Latin-script headlines",
+        sample: "Your trusted legal gateway to Iraq.",
+      },
+      {
+        family: "Manrope",
+        role: "Latin-script interface and body",
+        sample: "Share your goals, sector, and preferred structure for entering Iraq.",
+      },
+      {
+        family: "Morabba",
+        role: "Arabic and Persian",
+        sample: "بوابتك القانونية الموثوقة إلى العراق",
+      },
+    ],
+    stats: [
+      { value: 5, label: "Languages" },
+      { value: 12, label: "Legal services" },
+      { value: 50, label: "English articles" },
+      { value: 8, label: "Market-entry steps" },
+      { value: 14, label: "Homepage FAQs" },
+    ],
+    reel: {
+      mp4: "/work/hammurabi/hammurabi-reel.mp4",
+      webm: "/work/hammurabi/hammurabi-reel.webm",
+      poster: "/work/hammurabi/hammurabi-reel-poster.webp",
+      width: 1920,
+      height: 1200,
+      caption: "From the homepage to the services, the international companies page, and the Arabic site.",
+    },
+    photosTitle: "Editorial covers for the news and the guide to Iraq.",
+    photos: [
+      { src: "/work/hammurabi/photos/legal-meeting.webp", alt: "Lawyers meeting a client at a desk with a Hamurabi Iraq nameplate", width: 900, height: 491 },
+      { src: "/work/hammurabi/photos/france-iraq-trade.webp", alt: "Illustrated cover on the trade balance between France and Iraq", width: 900, height: 507 },
+      { src: "/work/hammurabi/photos/iraqi-flag.webp", alt: "The Iraqi flag against a blue sky", width: 900, height: 675 },
+      { src: "/work/hammurabi/photos/trademark.webp", alt: "A trademark register beside a gavel and the Iraqi flag", width: 900, height: 600 },
+      { src: "/work/hammurabi/photos/solar-investment.webp", alt: "Business people reviewing plans beside solar panels on a rooftop in Iraq", width: 900, height: 507 },
+      { src: "/work/hammurabi/photos/oil-trade.webp", alt: "Illustrated cover on Iraq’s oil trade with a handshake and an oil field", width: 900, height: 600 },
+      { src: "/work/hammurabi/photos/company-law-scales.webp", alt: "Scales weighing a company building against a globe and the Iraqi flag", width: 900, height: 600 },
+      { src: "/work/hammurabi/photos/iraq-syria-corridors.webp", alt: "Map of trade corridors between Iraq and Syria", width: 900, height: 507 },
+      { src: "/work/hammurabi/photos/energy-markets.webp", alt: "Illustrated cover on Iraq’s energy markets for Asian companies", width: 900, height: 600 },
+      { src: "/work/hammurabi/photos/people-of-iraq.webp", alt: "A crowd in a Baghdad square holding a large Iraqi flag", width: 900, height: 577 },
+      { src: "/work/hammurabi/photos/economy.webp", alt: "A compass with the Iraqi flag beside rising stacks of coins", width: 900, height: 508 },
+      { src: "/work/hammurabi/photos/climate.webp", alt: "A thermometer against a bright orange sky", width: 665, height: 383 },
+    ],
+    screens: [
+      {
+        src: "/work/hammurabi/services.webp",
+        alt: "Hamurabi Iraq services page with numbered cards for insurance, company registration, banking, trademark, and contract services",
+        width: 2400,
+        height: 1500,
+        caption: "Each service has its own page",
+      },
+      {
+        src: "/work/hammurabi/service.webp",
+        alt: "Company Registration in Iraq service page with a cover image, a list of other services, and a contact prompt",
+        width: 2400,
+        height: 1500,
+        caption: "Service pages keep the next step in view",
+      },
+      {
+        src: "/work/hammurabi/explore.webp",
+        alt: "Explore Iraq guide with a chapter list beside an introduction and a photo of the Iraqi flag",
+        width: 2400,
+        height: 1500,
+        caption: "A guide to Iraq, organised in chapters",
+      },
+      {
+        src: "/work/hammurabi/news.webp",
+        alt: "News and Insights page with a featured article on France–Iraq trade above more article covers",
+        width: 2400,
+        height: 1500,
+        caption: "News and insights on doing business in Iraq",
+      },
+    ],
+    mobileScreens: [
+      {
+        src: "/work/hammurabi/mobile-home.webp",
+        alt: "Hamurabi Iraq mobile homepage with the headline, contact buttons, and handshake line art",
+        width: 1170,
+        height: 2532,
+        caption: "Homepage",
+      },
+      {
+        src: "/work/hammurabi/mobile-international.webp",
+        alt: "For International Companies page on mobile with its headline and contact buttons",
+        width: 1170,
+        height: 2532,
+        caption: "International companies",
+      },
+      {
+        src: "/work/hammurabi/mobile-contact.webp",
+        alt: "Contact page on mobile with the office address and phone number",
+        width: 1170,
+        height: 2532,
+        caption: "Contact",
+      },
+      {
+        src: "/work/hammurabi/mobile-menu.webp",
+        alt: "Open mobile navigation with the main sections and the five language links",
+        width: 1170,
+        height: 2532,
+        caption: "Navigation",
+      },
+    ],
+    fullHomepage: {
+      src: "/work/hammurabi/home-full.webp",
+      alt: "Complete Hamurabi Iraq English homepage from the hero through the firm’s figures, the case for working without a local office, services, a practice-areas marquee, the market-entry path, news, FAQs, and the closing call to action",
+      width: 1440,
+      height: 10840,
+    },
+    homepageSections: [
+      {
+        title: "The offer",
+        description:
+          "A night-navy hero with the firm’s promise, a direct contact button, WhatsApp, and line art of a handshake that draws itself in.",
+      },
+      {
+        title: "Why Hamurabi",
+        description:
+          "A short introduction and the firm’s figures, then why a foreign company can enter Iraq without a physical presence there.",
+      },
+      {
+        title: "Services and the path to market",
+        description:
+          "The services as cards and a marquee of practice areas, then eight numbered steps from the first consultation to ongoing legal support.",
+      },
+      {
+        title: "Insights and answers",
+        description:
+          "The latest articles, fourteen frequently asked questions, and a closing invitation to contact the international desk.",
+      },
+    ],
+    decisions: [
+      {
+        title: "Give foreign companies one place to start",
+        description:
+          "The international companies page explains what the firm handles for clients abroad and sets out the same eight steps to entering the market as the homepage. Its enquiry form asks for the company, home country, sector, and current stage, so the team can reply with a concrete next step. Each enquiry is saved to the team’s inbox and emailed to the configured recipient.",
+        image: {
+          src: "/work/hammurabi/international-steps.webp",
+          alt: "The first six market-entry steps, from the initial consultation through banking and tax setup",
+          width: 2400,
+          height: 1500,
+        },
+      },
+      {
+        title: "Five languages, two reading directions",
+        description:
+          "English, German, and French read left to right, while Arabic and Persian switch the whole layout to right to left and use a typeface designed for Arabic script. Each language has its own content, so the firm can write for each audience rather than translate word for word.",
+        image: {
+          src: "/work/hammurabi/ar-home.webp",
+          alt: "The Arabic homepage with a right-to-left layout and the handshake line art on the left",
+          width: 2400,
+          height: 1500,
+        },
+      },
+    ],
+    backOffice: {
+      statement: "Pages, texts, and steps are editable, one language at a time.",
+      description:
+        "The firm’s team manages articles, services, the international companies page, and the site’s interface labels from a single panel. A language switch at the top sets which version of the site they are editing, and enquiries and contact messages arrive in their own inboxes.",
+      note: "The content panel is in Persian. Screens show the English content being edited.",
+      screens: [
+        {
+          src: "/work/hammurabi/admin/admin-steps.webp",
+          alt: "The market-entry steps listed in the Persian content panel, with edit and delete actions",
+          width: 2400,
+          height: 1500,
+          caption: "Market-entry steps, ordered and editable",
+        },
+        {
+          src: "/work/hammurabi/admin/admin-site-texts.webp",
+          alt: "Site texts editor in the Persian content panel with fields for the English labels",
+          width: 2400,
+          height: 1500,
+          caption: "Interface labels, per language",
+        },
+        {
+          src: "/work/hammurabi/admin/admin-international.webp",
+          alt: "International companies page editor with the hero title, subtitle, and WhatsApp number",
+          width: 2400,
+          height: 1500,
+          caption: "The international companies page editor",
+        },
+      ],
+    },
+    outcome:
+      "The redesign gives Hamurabi Iraq one site for clients in five languages, with Arabic and Persian laid out right to left. Visitors can move from the firm’s offer to a service, the market-entry steps, and an enquiry form shaped for foreign companies. The team edits page content, services, articles, steps, and interface labels in each language from one panel.",
+    implementation: [
+      {
+        technology: "Laravel · Blade",
+        purpose:
+          "Server-rendered pages under a language prefix for each of the five languages, with the layout switching direction for Arabic and Persian.",
+      },
+      {
+        technology: "MySQL · Content panel",
+        purpose:
+          "Pages, services, articles, the international companies page, and the interface labels are stored per language and edited from the panel, with permissions and an activity log.",
+      },
+      {
+        technology: "GSAP · ScrollTrigger",
+        purpose:
+          "Line art draws in on load, headings reveal word by word, and on wide screens the homepage steps scroll sideways. All of it stays still for visitors who prefer reduced motion.",
+      },
+      {
+        technology: "Forms · Email",
+        purpose:
+          "Contact messages and international enquiries are validated and saved, and enquiries are emailed to the configured recipient.",
       },
     ],
   },

@@ -1,0 +1,156 @@
+[
+  {
+    "file": "home-hero.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 130274,
+    "page": "/en",
+    "description": "The English homepage hero sets a large Fraunces headline on ink navy with champagne accents and a stele handshake mark."
+  },
+  {
+    "file": "services.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 74324,
+    "page": "/en/services",
+    "description": "The services index lists ten Iraq legal and business offerings under a navy page hero."
+  },
+  {
+    "file": "service.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 110044,
+    "page": "/en/services/Company-Registration-in-Iraq",
+    "description": "The Company Registration service page opens with the title, intro, and the start of the body guidance."
+  },
+  {
+    "file": "about.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 94238,
+    "page": "/en/about-us",
+    "description": "The about page introduces Hamurabi Iraq with mission, vision, and supporting copy on the v2 sheet layout."
+  },
+  {
+    "file": "international.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 66894,
+    "page": "/en/for-international-companies",
+    "description": "The international companies page shows the market-entry path, cards, and the consultation inquiry form."
+  },
+  {
+    "file": "explore.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 62964,
+    "page": "/en/explore-iraq",
+    "description": "The Explore Iraq guide hub introduces country context pages for companies entering the market."
+  },
+  {
+    "file": "why-iraq.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 100696,
+    "page": "/en/Why-Iraq",
+    "description": "The Why Iraq guide page opens with its title and the start of the country briefing."
+  },
+  {
+    "file": "news.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 127462,
+    "page": "/en/news",
+    "description": "The English news and insights index lists recent legal articles with cover thumbnails."
+  },
+  {
+    "file": "post.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 124426,
+    "page": "/en/news/Company-Formation-in-Iraq:-General-Framework-and-Steps",
+    "description": "A news article on company formation opens with its title, lead, and the start of the body."
+  },
+  {
+    "file": "contact.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 69714,
+    "page": "/en/contact-us",
+    "description": "The contact page shows Baghdad office details and the visitor message form."
+  },
+  {
+    "file": "ar-home.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 117624,
+    "page": "/ar",
+    "description": "The Arabic homepage mirrors the redesigned layout in RTL with Morabba type and the Arabic hero headline."
+  },
+  {
+    "file": "home-full.webp",
+    "width": 1440,
+    "height": 12340,
+    "bytes": 564240,
+    "page": "/en",
+    "description": "The complete English homepage scrolls through hero, statement, presence, services, practice areas, market-entry steps, news, FAQs, CTA and footer."
+  },
+  {
+    "file": "mobile-home.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 120006,
+    "page": "/en",
+    "description": "The mobile English homepage shows the navy hero headline and the opening supporting line."
+  },
+  {
+    "file": "mobile-international.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 74590,
+    "page": "/en/for-international-companies",
+    "description": "The mobile international companies page opens with the market-entry hero and the first content block."
+  },
+  {
+    "file": "mobile-contact.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 70162,
+    "page": "/en/contact-us",
+    "description": "The mobile contact page shows the form access links and the start of the Baghdad contact details."
+  },
+  {
+    "file": "mobile-menu.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 40118,
+    "page": "/en",
+    "description": "The open mobile navigation lists the main English site groups over a sheet from the trailing edge."
+  },
+  {
+    "file": "hammurabi-reel-poster.webp",
+    "width": 1920,
+    "height": 1200,
+    "bytes": 78586,
+    "page": "/en",
+    "description": "Poster frame from the Hamurabi Iraq showreel: the English homepage hero with Get in Touch and WhatsApp."
+  },
+  {
+    "file": "hammurabi-reel.mp4",
+    "width": 1920,
+    "height": 1200,
+    "bytes": 7735553,
+    "duration": 29.066016,
+    "page": "/en",
+    "description": "Interactive showreel: English homepage hero with Get in Touch and WhatsApp hovers; eased scroll through presence, services, and the market-entry path; services index with Company Registration and Trademark hovers; international companies inquiry form filled (company, country, website, activity, name, email) without submit; Arabic homepage hold and scroll."
+  },
+  {
+    "file": "hammurabi-reel.webm",
+    "width": 1920,
+    "height": 1200,
+    "bytes": 4789918,
+    "duration": 29.066016,
+    "page": "/en",
+    "description": "Interactive showreel: English homepage hero with Get in Touch and WhatsApp hovers; eased scroll through presence, services, and the market-entry path; services index with Company Registration and Trademark hovers; international companies inquiry form filled (company, country, website, activity, name, email) without submit; Arabic homepage hold and scroll."
+  }
+]

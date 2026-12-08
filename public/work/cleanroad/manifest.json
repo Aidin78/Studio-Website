@@ -1,0 +1,156 @@
+[
+  {
+    "file": "home-hero.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 139410,
+    "page": "/en",
+    "description": "The CLEAN ROAD English homepage hero fills a plant-navy band with a large headline, partnership CTAs, and a production-line of bottle cutouts."
+  },
+  {
+    "file": "products.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 92990,
+    "page": "/en/products",
+    "description": "The English product catalog opens with category filters and a grid of CLEAN ROAD pack shots."
+  },
+  {
+    "file": "product.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 140734,
+    "page": "/en/products/hand-wash",
+    "description": "The Hand Wash product page shows a multi-image gallery, claims, and packaging specifications."
+  },
+  {
+    "file": "category.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 82226,
+    "page": "/en/products/category/kitchen-care",
+    "description": "The Kitchen Care product line page lists dishwashing products under a plant-navy header."
+  },
+  {
+    "file": "blog.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 207014,
+    "page": "/en/blog",
+    "description": "The English guides index lists cleaning articles with category filters and cover thumbnails."
+  },
+  {
+    "file": "post.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 147516,
+    "page": "/en/blog/handwashing-done-right",
+    "description": "A cleaning guide article opens with its title, intro, and the start of the body content."
+  },
+  {
+    "file": "cooperation.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 171676,
+    "page": "/en/cooperation",
+    "description": "The business cooperation page introduces partnership models beside product photography."
+  },
+  {
+    "file": "contact.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 69924,
+    "page": "/en/contact",
+    "description": "The contact page shows the sales desk details and the visitor message form."
+  },
+  {
+    "file": "about.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 110806,
+    "page": "/en/about",
+    "description": "The about page opens with the company slogan, bottle stage, and floating factory figures."
+  },
+  {
+    "file": "search.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 85434,
+    "page": "/en/products",
+    "description": "The product catalog search field is filled with a query and the filtered results update below."
+  },
+  {
+    "file": "chatbot.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 149210,
+    "page": "/en",
+    "description": "The visitor chatbot panel is open over the English homepage with greeting text and suggestions."
+  },
+  {
+    "file": "home-full.webp",
+    "width": 1440,
+    "height": 15733,
+    "bytes": 510826,
+    "page": "/en",
+    "description": "The complete English homepage scrolls through hero, plant figures, product lines, partnership, quality, featured range, guides, sales band and footer."
+  },
+  {
+    "file": "mobile-home.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 133462,
+    "page": "/en",
+    "description": "The mobile English homepage shows the plant-navy hero headline and the start of the production line."
+  },
+  {
+    "file": "mobile-products.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 93080,
+    "page": "/en/products",
+    "description": "The mobile product catalog shows category chips and the first rows of product cards."
+  },
+  {
+    "file": "mobile-product.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 143136,
+    "page": "/en/products/hand-wash",
+    "description": "The Hand Wash product page on mobile opens with the gallery and product title."
+  },
+  {
+    "file": "mobile-menu.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 47112,
+    "page": "/en",
+    "description": "The open mobile navigation lists the main English site links over a sheet from the trailing edge."
+  },
+  {
+    "file": "cleanroad-reel-poster.webp",
+    "width": 1920,
+    "height": 1200,
+    "bytes": 105808,
+    "page": "/en",
+    "description": "Poster frame from the Clean Road showreel: the English homepage hero with partnership and product-range calls to action."
+  },
+  {
+    "file": "cleanroad-reel.mp4",
+    "width": 1920,
+    "height": 1200,
+    "bytes": 5332463,
+    "duration": 24.733008,
+    "page": "/en",
+    "description": "Interactive showreel: homepage hero with partnership and range CTA hovers; eased scroll across product lines and featured packs; catalog Kitchen Care hover plus dish/hand-wash search; Hand Wash gallery image switches and enquiry hover; partnership form filled (type, company, name, phone) without submit."
+  },
+  {
+    "file": "cleanroad-reel.webm",
+    "width": 1920,
+    "height": 1200,
+    "bytes": 3747169,
+    "duration": 24.733008,
+    "page": "/en",
+    "description": "Interactive showreel: homepage hero with partnership and range CTA hovers; eased scroll across product lines and featured packs; catalog Kitchen Care hover plus dish/hand-wash search; Hand Wash gallery image switches and enquiry hover; partnership form filled (type, company, name, phone) without submit."
+  }
+]

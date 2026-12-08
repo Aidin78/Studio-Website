@@ -7,6 +7,7 @@ import type { WorkCaseStudy } from "@/content/work-case-studies"
 
 type PhotoMarqueeProps = {
   photos: WorkCaseStudy["photos"]
+  title?: string
 }
 
 function MarqueeRow({
@@ -44,7 +45,7 @@ function MarqueeRow({
   )
 }
 
-export function PhotoMarquee({ photos }: PhotoMarqueeProps) {
+export function PhotoMarquee({ photos, title = "The studio’s own photography carries the site." }: PhotoMarqueeProps) {
   const section = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
   const mid = Math.ceil(photos.length / 2)
@@ -70,7 +71,7 @@ export function PhotoMarquee({ photos }: PhotoMarqueeProps) {
           id="case-photos-title"
           className="max-w-[18ch] font-serif text-[clamp(1.8rem,3.5vw,3rem)] leading-[1.1] font-light tracking-[-0.035em]"
         >
-          The studio&apos;s own photography carries the site.
+          {title}
         </h2>
       </div>
 

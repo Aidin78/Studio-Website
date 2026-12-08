@@ -26,7 +26,8 @@ function DecisionRow({
     target: ref,
     offset: ["start end", "end start"],
   })
-  const imageY = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"])
+  // The whole frame drifts, so the screenshot is never cropped.
+  const frameY = useTransform(scrollYProgress, [0, 1], [36, -36])
   const reverse = index % 2 === 1
 
   return (
@@ -34,25 +35,23 @@ function DecisionRow({
       ref={ref}
       className={`grid items-center gap-8 md:grid-cols-12 md:gap-10 ${reverse ? "md:[&>*:first-child]:order-2" : ""}`}
     >
-      <div className="overflow-hidden rounded-2xl md:col-span-7 md:rounded-3xl">
+      <motion.div
+        className="overflow-hidden rounded-2xl will-change-transform md:col-span-7 md:rounded-3xl"
+        style={reduce ? undefined : { y: frameY }}
+      >
         <BrowserFrame url={urlLabel} className="rounded-2xl md:rounded-3xl">
           <div className="relative aspect-[16/10] overflow-hidden">
-            <motion.div
-              className="absolute inset-[-8%] will-change-transform"
-              style={reduce ? undefined : { y: imageY }}
-            >
-              <SmoothImage
-                src={decision.image.src}
-                alt={decision.image.alt}
-                width={decision.image.width}
-                height={decision.image.height}
-                sizes="(min-width: 1344px) 700px, (min-width: 768px) 55vw, 92vw"
-                className="h-full w-full object-cover"
-              />
-            </motion.div>
+            <SmoothImage
+              src={decision.image.src}
+              alt={decision.image.alt}
+              width={decision.image.width}
+              height={decision.image.height}
+              sizes="(min-width: 1344px) 700px, (min-width: 768px) 55vw, 92vw"
+              className="h-full w-full object-cover"
+            />
           </div>
         </BrowserFrame>
-      </div>
+      </motion.div>
       <div className="md:col-span-5">
         <p className="font-mono text-xs tracking-[0.18em] text-muted uppercase">
           {String(index + 1).padStart(2, "0")}
