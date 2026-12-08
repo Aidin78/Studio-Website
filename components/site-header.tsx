@@ -187,7 +187,7 @@ export function SiteHeader() {
         >
           <motion.a
             variants={motionItem}
-            href="#top"
+            href={onHome ? "#top" : "/"}
             aria-label={site.name}
             className="relative z-10 inline-flex focus-visible:outline-2 focus-visible:outline-offset-4"
             onClick={() => setOpen(false)}

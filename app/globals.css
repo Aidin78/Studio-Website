@@ -493,7 +493,7 @@ html[data-preloaded] .preloader {
   display: block;
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: 0.5rem;
   box-shadow: 0 30px 60px -20px rgba(8, 20, 22, 0.45);

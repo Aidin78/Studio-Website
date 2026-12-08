@@ -18,7 +18,7 @@ function ProjectSlide({ index }: { index: number }) {
     <article className="reel-slide">
       <Link href={`/work/${project.slug}`} data-cursor="View" className="reel-picture" style={{ backgroundColor: stages[index] }}>
         <span className="reel-print">
-          <Image src={project.image} alt={project.imageAlt} fill sizes="(min-width: 900px) 57vw, 85vw" className="object-cover object-top" />
+          <Image src={project.full} alt={project.imageAlt} fill sizes="(min-width: 900px) 57vw, 85vw" className="object-cover object-top" />
         </span>
       </Link>
       <div className="reel-caption">
