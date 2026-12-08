@@ -1,0 +1,356 @@
+[
+  {
+    "file": "home-hero.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 63708,
+    "page": "/home.html",
+    "description": "Bellboy homepage hero with villa hospitality headline and service tiles."
+  },
+  {
+    "file": "shop.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 174238,
+    "page": "/bel-shop.html",
+    "description": "Bell Shop catalog with banners, category icons, and the first product row."
+  },
+  {
+    "file": "product.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 131294,
+    "page": "/bel-shop_14.html",
+    "description": "Bell Shop product detail page for a grocery item."
+  },
+  {
+    "file": "clean-packages.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 64764,
+    "page": "/bel-clean_13.html",
+    "description": "Cleaning booking packages with the step bar and the first checklist card in frame."
+  },
+  {
+    "file": "taste-pyramid.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 36624,
+    "page": "/bel-taste_2.html",
+    "description": "Taste pyramid tier-1 tray choices with product photography."
+  },
+  {
+    "file": "guide-chat.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 42720,
+    "page": "/bel-guide_2.html",
+    "description": "Bell Guide chat thread with the support conversation visible."
+  },
+  {
+    "file": "service-area.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 65446,
+    "page": "/bel-clean_4.html",
+    "description": "Cleaning map view with the out-of-area warning over the service map."
+  },
+  {
+    "file": "order-status.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 52264,
+    "page": "/bel-shop_8.html",
+    "description": "Order live-status screen with the yellow status bar."
+  },
+  {
+    "file": "checkout-time.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 38912,
+    "page": "/bel-shop_7.html",
+    "description": "Checkout delivery-time picker for a shop order."
+  },
+  {
+    "file": "invoice.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 43990,
+    "page": "/bel-shop_9.html",
+    "description": "Shared invoice summary for a taste or shop order."
+  },
+  {
+    "file": "panel/orders.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 70232,
+    "page": "/my-account_3.html",
+    "description": "Staff panel orders list."
+  },
+  {
+    "file": "panel/products.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 69152,
+    "page": "/my-account_2.html",
+    "description": "Staff panel SKU / products inventory."
+  },
+  {
+    "file": "panel/messages.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 51184,
+    "page": "/my-account-4.html",
+    "description": "Staff panel messages inbox."
+  },
+  {
+    "file": "home-full.webp",
+    "width": 1440,
+    "height": 4322,
+    "bytes": 154678,
+    "page": "/home.html",
+    "description": "Complete Bellboy homepage from hero through services, map, and footer."
+  },
+  {
+    "file": "mobile-home.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 79116,
+    "page": "/home.html",
+    "description": "Mobile homepage hero and opening service tiles."
+  },
+  {
+    "file": "mobile-shop.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 180838,
+    "page": "/bel-shop.html",
+    "description": "Mobile Bell Shop catalog with banners and categories."
+  },
+  {
+    "file": "mobile-clean.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 107776,
+    "page": "/bel-clean_13.html",
+    "description": "Mobile cleaning packages checklist."
+  },
+  {
+    "file": "mobile-chat.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 54832,
+    "page": "/bel-guide_2.html",
+    "description": "Mobile Bell Guide chat thread."
+  },
+  {
+    "file": "mobile-menu.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 33336,
+    "page": "/home.html",
+    "description": "Open mobile phone-menu over the Bellboy homepage."
+  },
+  {
+    "file": "../bellboy.jpg",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 138001,
+    "page": "/home.html",
+    "description": "Work-grid hero JPEG from the Bellboy homepage."
+  },
+  {
+    "file": "../thumbs/bellboy.webp",
+    "width": 480,
+    "height": 360,
+    "bytes": 9560,
+    "page": "/home.html",
+    "description": "Work-grid thumbnail from the Bellboy homepage."
+  },
+  {
+    "file": "photos/banner-1.webp",
+    "width": 707,
+    "height": 398,
+    "bytes": 84380,
+    "page": null,
+    "description": "Photo asset banner-1.jpg"
+  },
+  {
+    "file": "photos/banner-2.webp",
+    "width": 598,
+    "height": 342,
+    "bytes": 27532,
+    "page": null,
+    "description": "Photo asset banner-2.jpg"
+  },
+  {
+    "file": "photos/intor.webp",
+    "width": 720,
+    "height": 767,
+    "bytes": 1044,
+    "page": null,
+    "description": "Photo asset intor.jpg"
+  },
+  {
+    "file": "photos/product-big.webp",
+    "width": 900,
+    "height": 675,
+    "bytes": 80622,
+    "page": null,
+    "description": "Photo asset product-big.jpg"
+  },
+  {
+    "file": "photos/product-bread.webp",
+    "width": 900,
+    "height": 900,
+    "bytes": 46550,
+    "page": null,
+    "description": "Photo asset product-bread.jpg"
+  },
+  {
+    "file": "photos/product-clean.webp",
+    "width": 900,
+    "height": 900,
+    "bytes": 16238,
+    "page": null,
+    "description": "Photo asset product-clean.jpg"
+  },
+  {
+    "file": "photos/product-disposable.webp",
+    "width": 900,
+    "height": 900,
+    "bytes": 24186,
+    "page": null,
+    "description": "Photo asset product-disposable.jpg"
+  },
+  {
+    "file": "photos/product-drinks.webp",
+    "width": 900,
+    "height": 900,
+    "bytes": 109648,
+    "page": null,
+    "description": "Photo asset product-drinks.jpg"
+  },
+  {
+    "file": "photos/product-fruit.webp",
+    "width": 900,
+    "height": 900,
+    "bytes": 102020,
+    "page": null,
+    "description": "Photo asset product-fruit.jpg"
+  },
+  {
+    "file": "photos/product-heram-1.webp",
+    "width": 900,
+    "height": 900,
+    "bytes": 165788,
+    "page": null,
+    "description": "Photo asset product-heram-1.jpg"
+  },
+  {
+    "file": "photos/product-heram-2.webp",
+    "width": 900,
+    "height": 900,
+    "bytes": 78438,
+    "page": null,
+    "description": "Photo asset product-heram-2.jpg"
+  },
+  {
+    "file": "photos/product-heram-3.webp",
+    "width": 900,
+    "height": 900,
+    "bytes": 85828,
+    "page": null,
+    "description": "Photo asset product-heram-3.jpg"
+  },
+  {
+    "file": "photos/product-milk.webp",
+    "width": 900,
+    "height": 900,
+    "bytes": 7024,
+    "page": null,
+    "description": "Photo asset product-milk.jpg"
+  },
+  {
+    "file": "photos/product-pet.webp",
+    "width": 900,
+    "height": 900,
+    "bytes": 36168,
+    "page": null,
+    "description": "Photo asset product-pet.jpg"
+  },
+  {
+    "file": "photos/product-stew.webp",
+    "width": 900,
+    "height": 900,
+    "bytes": 88396,
+    "page": null,
+    "description": "Photo asset product-stew.jpg"
+  },
+  {
+    "file": "photos/product-tea.webp",
+    "width": 900,
+    "height": 900,
+    "bytes": 34258,
+    "page": null,
+    "description": "Photo asset product-tea.jpg"
+  },
+  {
+    "file": "photos/product-water.webp",
+    "width": 900,
+    "height": 900,
+    "bytes": 17154,
+    "page": null,
+    "description": "Photo asset product-water.jpg"
+  },
+  {
+    "file": "photos/service-1.webp",
+    "width": 656,
+    "height": 246,
+    "bytes": 10740,
+    "page": null,
+    "description": "Photo asset service-1.jpg"
+  },
+  {
+    "file": "photos/service-2.webp",
+    "width": 636,
+    "height": 246,
+    "bytes": 21224,
+    "page": null,
+    "description": "Photo asset service-2.jpg"
+  },
+  {
+    "file": "photos/service-3.webp",
+    "width": 636,
+    "height": 246,
+    "bytes": 22642,
+    "page": null,
+    "description": "Photo asset service-3.jpg"
+  },
+  {
+    "file": "bellboy-reel-poster.webp",
+    "width": 1920,
+    "height": 1200,
+    "bytes": 51258,
+    "page": "/home.html",
+    "description": "Poster frame from the Bellboy showreel: the Persian homepage hero with villa hospitality intro and Bell Shop call to action."
+  },
+  {
+    "file": "bellboy-reel.mp4",
+    "width": 1920,
+    "height": 1200,
+    "bytes": 4424857,
+    "duration": 34.733333,
+    "page": "/home.html",
+    "description": "Interactive showreel of the Persian Bellboy prototype: homepage hero and services; Bell Shop with items added; product page; choosing a delivery day and time; invoice and payment; order success; a cleaning package and the map step; the taste pyramid; and support chat."
+  },
+  {
+    "file": "bellboy-reel.webm",
+    "width": 1920,
+    "height": 1200,
+    "bytes": 2831971,
+    "duration": 34.733333,
+    "page": "/home.html",
+    "description": "Interactive showreel of the Persian Bellboy prototype: homepage hero and services; Bell Shop with items added; product page; choosing a delivery day and time; invoice and payment; order success; a cleaning package and the map step; the taste pyramid; and support chat."
+  }
+]

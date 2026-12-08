@@ -7,7 +7,7 @@ export const archive = [
   { title: "Krets", businessType: "Tattoo studio, Stockholm", service: "Website development", thumb: "/work/thumbs/krets.webp", image: "/work/krets.jpg" },
   { title: "Clean Road", businessType: "Industrial manufacturer", service: "Website development and launch", thumb: "/work/thumbs/cleanroad.webp", image: "/work/cleanroad.jpg" },
   { title: "Hamurabi Iraq", businessType: "Legal studio", service: "Website development", thumb: "/work/thumbs/hammurabi.webp", image: "/work/hammurabi.jpg" },
-  { title: "Bellboy", businessType: "Villa services", service: "Website and product development", thumb: "/work/thumbs/bellboy.webp", image: "/work/bellboy.png" },
+  { title: "Bellboy", businessType: "Villa services", service: "Website and product development", thumb: "/work/thumbs/bellboy.webp", image: "/work/bellboy.jpg" },
   { title: "Daneshbonyan", businessType: "Knowledge enterprises", service: "Portal development", thumb: "/work/thumbs/daneshbonyan.webp", image: "/work/daneshbonyan.png" },
   { title: "Eitta", businessType: "Support desk", service: "Admin panel", thumb: "/work/thumbs/eitta.webp", image: "/work/eitta.png" },
   { title: "Sanjabak", businessType: "Publisher dashboard", service: "Product design and development", thumb: "/work/thumbs/sanjabak.webp", image: "/work/sanjabak.png" },

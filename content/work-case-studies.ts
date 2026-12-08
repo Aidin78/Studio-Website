@@ -743,4 +743,254 @@ export const workCaseStudies: Readonly<Record<string, WorkCaseStudy | undefined>
       },
     ],
   },
+  bellboy: {
+    title: "Bellboy",
+    summary:
+      "A mobile-first ordering interface for a villa concierge service, bringing groceries, food trays, cleaning, on-site services, and support into one app-like site.",
+    statement: "Six services for villa hosts and guests, one bottom bar, and a checkout that fits on a phone.",
+    client: "Bellboy",
+    year: "2026",
+    location: "Kordan, Iran",
+    industry: "Villa concierge services",
+    services: ["Interface build", "Responsive front end", "Checkout flows", "Staff panel"],
+    languages: ["Persian"],
+    stack: ["HTML", "SCSS", "Bootstrap", "jQuery", "Flickity", "Plyr"],
+    domain: "bellboy.app",
+    launchNote: "Interface build",
+    brief:
+      "Bellboy serves the villa areas around Kordan, where hosts and their guests need groceries, ready meals, cleaning before arrival, and help on site. The brand splits this into separate services, each with its own name, from Bell Shop to Bell Clean and Bell Guide. The interface had to make many services feel like one product and keep every order short enough to place on a phone.",
+    approach:
+      "Every service shares one header, one cart, and one checkout pattern: a numbered step bar takes an order from the items to the location, a delivery time, the invoice, and payment. The location is picked on a map that warns when an address is outside the service area. Visitors sign in with a mobile number and a one-time code, and the team works in a separate panel for orders, products, users, and messages.",
+    identity:
+      "Mint green on white, heavy black rules, and outlined cards give the interface a confident, graphic look. Each service pairs its Persian name with an English wordmark in Lobster, and Yekan Bakh carries the Persian interface. Yellow is kept for live order status and red for cancellations and errors.",
+    palette: [
+      { name: "Mint", hex: "#48FDBC" },
+      { name: "Mint wash", hex: "#E6FFF6" },
+      { name: "Ink", hex: "#1F2024" },
+      { name: "Slate", hex: "#97A0A8" },
+      { name: "Signal yellow", hex: "#FFFF00" },
+      { name: "Alert red", hex: "#EE283B" },
+    ],
+    typography: [
+      {
+        family: "Yekan Bakh",
+        role: "Persian interface",
+        sample: "تجربه‌ای شگفت‌انگیز در اقامت ویلا",
+      },
+      {
+        family: "Lobster",
+        role: "Service wordmarks",
+        sample: "Bell Shop · Bell Clean · Bell Guide",
+      },
+    ],
+    stats: [
+      { value: 55, label: "Screens" },
+      { value: 6, label: "Services" },
+      { value: 14, label: "Shop and checkout screens" },
+      { value: 13, label: "Cleaning screens" },
+      { value: 4, label: "Staff panel tables" },
+    ],
+    reel: {
+      mp4: "/work/bellboy/bellboy-reel.mp4",
+      webm: "/work/bellboy/bellboy-reel.webm",
+      poster: "/work/bellboy/bellboy-reel-poster.webp",
+      width: 1920,
+      height: 1200,
+      caption: "From the homepage to the shop, checkout, a cleaning booking, the taste pyramid, and support chat.",
+    },
+    photosTitle: "Food, supplies, and services across the catalog.",
+    photos: [
+      { src: "/work/bellboy/photos/banner-1.webp", alt: "Autumn snack tray with pastries and sushi", width: 707, height: 398 },
+      { src: "/work/bellboy/photos/product-stew.webp", alt: "Ready-to-heat gheymeh stew", width: 900, height: 900 },
+      { src: "/work/bellboy/photos/service-1.webp", alt: "A cleaner in yellow gloves cleaning a floor", width: 656, height: 246 },
+      { src: "/work/bellboy/photos/product-heram-1.webp", alt: "Round tray of nuts and dried fruit", width: 900, height: 900 },
+      { src: "/work/bellboy/photos/product-bread.webp", alt: "Fresh breakfast pastries", width: 900, height: 900 },
+      { src: "/work/bellboy/photos/banner-2.webp", alt: "Fruit and charcuterie platter", width: 598, height: 342 },
+      { src: "/work/bellboy/photos/product-drinks.webp", alt: "Cold drinks on ice", width: 900, height: 900 },
+      { src: "/work/bellboy/photos/service-3.webp", alt: "Pool cleaning at a villa", width: 636, height: 246 },
+      { src: "/work/bellboy/photos/product-heram-2.webp", alt: "Snack box with compartments of nuts and sweets", width: 900, height: 900 },
+      { src: "/work/bellboy/photos/product-clean.webp", alt: "Cleaning spray and sponge", width: 900, height: 900 },
+      { src: "/work/bellboy/photos/product-fruit.webp", alt: "Basket of seasonal fruit", width: 900, height: 900 },
+      { src: "/work/bellboy/photos/service-2.webp", alt: "Towels being loaded into a washing machine", width: 636, height: 246 },
+      { src: "/work/bellboy/photos/product-heram-3.webp", alt: "Wooden tray of fruit and nuts", width: 900, height: 900 },
+      { src: "/work/bellboy/photos/product-tea.webp", alt: "Tea and coffee for guests", width: 900, height: 900 },
+      { src: "/work/bellboy/photos/product-big.webp", alt: "A ready meal in a takeaway container", width: 900, height: 675 },
+      { src: "/work/bellboy/photos/product-milk.webp", alt: "Bottle of fresh milk", width: 900, height: 900 },
+      { src: "/work/bellboy/photos/product-disposable.webp", alt: "Disposable cups, plates, and napkins", width: 900, height: 900 },
+      { src: "/work/bellboy/photos/product-water.webp", alt: "Bottle of mineral water", width: 900, height: 900 },
+    ],
+    screens: [
+      {
+        src: "/work/bellboy/shop.webp",
+        alt: "Bell Shop with banner carousels, category icons, and product cards with add buttons",
+        width: 2400,
+        height: 1500,
+        caption: "Bell Shop: banners, categories, and quick add",
+      },
+      {
+        src: "/work/bellboy/product.webp",
+        alt: "Product page for a ready-to-heat stew with its photo, description, discounted price, and order button",
+        width: 2400,
+        height: 1500,
+        caption: "A product page with a single next step",
+      },
+      {
+        src: "/work/bellboy/taste-pyramid.webp",
+        alt: "The first tier of the build-your-own taste pyramid with three trays to choose from",
+        width: 2400,
+        height: 1500,
+        caption: "Bell Mazeh: build a taste pyramid tier by tier",
+      },
+      {
+        src: "/work/bellboy/guide-chat.webp",
+        alt: "Bell Guide support chat with a voice message and text replies",
+        width: 2400,
+        height: 1500,
+        caption: "Bell Guide: support chat with voice messages",
+      },
+    ],
+    mobileScreens: [
+      {
+        src: "/work/bellboy/mobile-home.webp",
+        alt: "Bellboy mobile homepage with the hero and the black bottom navigation bar",
+        width: 1170,
+        height: 2532,
+        caption: "Homepage",
+      },
+      {
+        src: "/work/bellboy/mobile-shop.webp",
+        alt: "Bell Shop on mobile with a banner, category icons, and products",
+        width: 1170,
+        height: 2532,
+        caption: "Shop",
+      },
+      {
+        src: "/work/bellboy/mobile-clean.webp",
+        alt: "Cleaning packages on mobile with a step bar and a ticked package",
+        width: 1170,
+        height: 2532,
+        caption: "Cleaning packages",
+      },
+      {
+        src: "/work/bellboy/mobile-chat.webp",
+        alt: "Support chat on mobile with a voice message and replies",
+        width: 1170,
+        height: 2532,
+        caption: "Support chat",
+      },
+    ],
+    fullHomepage: {
+      src: "/work/bellboy/home-full.webp",
+      alt: "Complete Bellboy homepage from the hero through the services, benefits, testimonials, branches, and footer",
+      width: 1440,
+      height: 4322,
+    },
+    homepageSections: [
+      {
+        title: "The promise",
+        description:
+          "A short hero promising a better villa stay for hosts and guests, with the brand mascot in a Bellboy cap.",
+      },
+      {
+        title: "The services",
+        description:
+          "Bell Shop, Bell Mazeh, Bell Cafe, and Bell Service, each with its categories as icons and a button into the service, and Bell Rent marked as coming soon.",
+      },
+      {
+        title: "Why Bellboy",
+        description:
+          "Three benefits, then a villa owner and a guest describing how they used the services.",
+      },
+      {
+        title: "Branches",
+        description: "Three offices with their addresses and phone numbers beside a map.",
+      },
+    ],
+    decisions: [
+      {
+        title: "One checkout for every service",
+        description:
+          "Shopping, taste trays, and cleaning all use the same numbered step bar: items, location, delivery time, invoice, and payment. Once a visitor has ordered from one service, every other service already feels familiar.",
+        image: {
+          src: "/work/bellboy/checkout-time.webp",
+          alt: "Checkout step for choosing a delivery day, with the step bar above a list of days",
+          width: 2400,
+          height: 1500,
+        },
+      },
+      {
+        title: "Check the address before the order",
+        description:
+          "The location step opens a map, and an address outside the area Bellboy covers is flagged right there, before the visitor fills in a time or pays.",
+        image: {
+          src: "/work/bellboy/service-area.webp",
+          alt: "Map picker with a pinned location and a red warning that it is outside the service area",
+          width: 2400,
+          height: 1500,
+        },
+      },
+      {
+        title: "Keep the order in view after paying",
+        description:
+          "After payment the order shows its live status in yellow with a delivery countdown, above the items and the invoice, so the guest knows what is on the way and when.",
+        image: {
+          src: "/work/bellboy/order-status.webp",
+          alt: "Order page with a yellow live-status bar and countdown above the ordered trays and the invoice",
+          width: 2400,
+          height: 1500,
+        },
+      },
+    ],
+    backOffice: {
+      statement: "Behind the app, one panel for the team.",
+      description:
+        "Staff follow orders and their delivery status, keep products, prices, and stock up to date for each service, manage users, and answer the messages that come in through Bell Guide.",
+      note: "The staff panel is in Persian. All rows shown are sample data.",
+      screens: [
+        {
+          src: "/work/bellboy/panel/orders.webp",
+          alt: "Orders table in the staff panel with customers, times, amounts, and statuses",
+          width: 2400,
+          height: 1500,
+          caption: "Orders and their status",
+        },
+        {
+          src: "/work/bellboy/panel/products.webp",
+          alt: "Products table with prices, stock status, service, and category",
+          width: 2400,
+          height: 1500,
+          caption: "Products by service, with stock",
+        },
+        {
+          src: "/work/bellboy/panel/messages.webp",
+          alt: "Messages table with senders, last reply, and reply status",
+          width: 2400,
+          height: 1500,
+          caption: "Support messages and replies",
+        },
+      ],
+    },
+    outcome:
+      "The result is a complete, clickable front end: 55 screens across six services, the shared checkout, sign-in and account pages, and the staff panel, all right to left and built mobile-first, with a bottom bar on phones.",
+    implementation: [
+      {
+        technology: "HTML · SCSS",
+        purpose:
+          "Static, right-to-left pages with styles split into shared, inner-page, and staff-panel stylesheets built from common variables and components.",
+      },
+      {
+        technology: "Bootstrap · jQuery",
+        purpose:
+          "The responsive grid, the mobile menu, and the modals for picking a location, editing addresses, and cancelling an order.",
+      },
+      {
+        technology: "Flickity · Plyr",
+        purpose: "Banner carousels in the shop and playable voice messages in the support chat.",
+      },
+      {
+        technology: "OverlayScrollbars",
+        purpose: "Consistent scrolling for long panel tables and chat threads.",
+      },
+    ],
+  },
 }
