@@ -13,6 +13,34 @@ import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { site } from "@/content/site"
 import { workCaseStudies } from "@/content/work-case-studies"
+import { pageMetadata, studioSocialImage } from "./seo"
+
+export const metadata = pageMetadata({
+  path: "/",
+  title: `Website Design and Development Studio | ${site.name}`,
+  description: site.description,
+  image: studioSocialImage,
+})
+
+const homeStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${site.url}/#organization`,
+      name: site.name,
+      url: `${site.url}/`,
+      logo: `${site.url}/icon.svg`,
+      email: site.email,
+    },
+    {
+      "@type": "WebSite",
+      name: site.name,
+      url: `${site.url}/`,
+      publisher: { "@id": `${site.url}/#organization` },
+    },
+  ],
+}
 
 const reels: ProjectReels = Object.fromEntries(site.featured.projects.map(({ slug }) => {
   const study = workCaseStudies[slug]
@@ -24,6 +52,10 @@ const reels: ProjectReels = Object.fromEntries(site.featured.projects.map(({ slu
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c") }}
+      />
       <SiteHeader />
       <main id="top">
         <Hero />

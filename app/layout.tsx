@@ -23,8 +23,7 @@ const outfit = Outfit({
 })
 
 export const metadata: Metadata = {
-  title: `${site.name} — Websites for growing businesses`,
-  description: site.description,
+  metadataBase: new URL(site.url),
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

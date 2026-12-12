@@ -9,8 +9,10 @@ import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { NextProject } from "@/components/work/case-study/next-project"
 import { ProjectCaseStudy } from "@/components/work/project-case-study"
+import { ProjectCTA } from "@/components/work/project-cta"
 import { archive, getWorkEntry, getWorkSlug, site } from "@/content/site"
 import { workCaseStudies } from "@/content/work-case-studies"
+import { pageMetadata } from "../../seo"
 
 type WorkPageProps = {
   params: Promise<{ slug: string }>
@@ -26,15 +28,18 @@ export async function generateMetadata({ params }: WorkPageProps): Promise<Metad
   if (!project) return { title: `Project not found | ${site.name}` }
 
   const caseStudy = workCaseStudies[slug]
-  const ogImage = caseStudy?.reel.poster ?? caseStudy?.screens[0]?.src ?? project.image
-
-  return {
+  // Archive-only projects have a portrait Persian poster as their main image;
+  // the landscape screenshot thumbnail previews better in shared links.
+  const thumb = caseStudy ? undefined : archive.find((item) => getWorkSlug(item.title) === slug)?.thumb
+  return pageMetadata({
+    path: `/work/${slug}`,
     title: `${caseStudy?.title ?? project.title} | Work | ${site.name}`,
     description: caseStudy?.summary ?? project.outcome ?? `${project.service} for ${project.businessType}.`,
-    openGraph: {
-      images: [{ url: ogImage }],
-    },
-  }
+    type: "article",
+    image: thumb
+      ? { url: thumb, alt: project.imageAlt, width: 480, height: 360 }
+      : { url: project.image, alt: project.imageAlt, ...project.imageSize },
+  })
 }
 
 export default function ProjectPage({ params }: WorkPageProps) {
@@ -52,26 +57,34 @@ async function ProjectContent({ params }: WorkPageProps) {
 
   const isFeatured = site.featured.projects.some((item) => item.slug === slug)
   const caseStudy = workCaseStudies[slug]
+  const breadcrumbList = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+      { "@type": "ListItem", position: 2, name: "Work", item: `${site.url}/work` },
+      { "@type": "ListItem", position: 3, name: caseStudy?.title ?? project.title, item: `${site.url}/work/${slug}` },
+    ],
+  }
+  const breadcrumbs = (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbList).replace(/</g, "\\u003c") }}
+    />
+  )
+  const contactPrompt = isFeatured
+    ? "Have a similar project in mind?"
+    : "Looking for a website or product for your business?"
 
   if (caseStudy) {
     return (
       <>
+        {breadcrumbs}
         <SiteHeader />
         <main id="top">
-          <ProjectCaseStudy caseStudy={caseStudy} slug={slug} />
-          <div className="border-t border-line bg-paper">
-            <Container className="flex flex-wrap items-center justify-between gap-6 py-10 md:py-12">
-              <p className="max-w-lg text-base leading-7 text-muted">
-                {isFeatured ? "Have a similar project in mind?" : "Looking for a website or product for your business?"}
-              </p>
-              <Link
-                href="/#start"
-                className="inline-flex min-h-12 items-center rounded-full bg-ink px-6 text-sm font-medium text-paper transition-colors hover:bg-accent hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-              >
-                Start a project
-              </Link>
-            </Container>
-          </div>
+          <ProjectCaseStudy caseStudy={caseStudy} />
+          <ProjectCTA prompt={contactPrompt} />
+          <NextProject currentSlug={slug} />
         </main>
         <SiteFooter />
         <BackToTop />
@@ -81,6 +94,7 @@ async function ProjectContent({ params }: WorkPageProps) {
 
   return (
     <>
+      {breadcrumbs}
       <SiteHeader />
       <main id="top" className="bg-paper">
         <article className="pt-32 pb-24 md:pt-44 md:pb-32">
@@ -144,20 +158,8 @@ async function ProjectContent({ params }: WorkPageProps) {
 
           </Container>
         </article>
+        <ProjectCTA prompt="Looking for a website or product for your business?" />
         <NextProject currentSlug={slug} />
-        <div className="border-t border-line bg-paper">
-          <Container className="flex flex-wrap items-center justify-between gap-6 py-10 md:py-12">
-            <p className="max-w-lg text-base leading-7 text-muted">
-              Looking for a website or product for your business?
-            </p>
-            <Link
-              href="/#start"
-              className="inline-flex min-h-12 items-center rounded-full bg-ink px-6 text-sm font-medium text-paper transition-colors hover:bg-accent hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-            >
-              Start a project
-            </Link>
-          </Container>
-        </div>
       </main>
       <SiteFooter />
       <BackToTop />

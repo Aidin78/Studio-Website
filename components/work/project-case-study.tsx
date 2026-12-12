@@ -3,7 +3,6 @@ import { CaseStudyDecisions } from "@/components/work/case-study/decisions"
 import { ExpandingReel } from "@/components/work/case-study/expanding-reel"
 import { CaseStudyHero } from "@/components/work/case-study/hero"
 import { MobileScreens } from "@/components/work/case-study/mobile-screens"
-import { NextProject } from "@/components/work/case-study/next-project"
 import { CaseStudyOverview } from "@/components/work/case-study/overview"
 import { PhotoMarquee } from "@/components/work/case-study/photo-marquee"
 import { PinnedHomepage } from "@/components/work/case-study/pinned-homepage"
@@ -15,10 +14,9 @@ import type { WorkCaseStudy } from "@/content/work-case-studies"
 
 type ProjectCaseStudyProps = {
   caseStudy: WorkCaseStudy
-  slug: string
 }
 
-export function ProjectCaseStudy({ caseStudy, slug }: ProjectCaseStudyProps) {
+export function ProjectCaseStudy({ caseStudy }: ProjectCaseStudyProps) {
   const urlLabel = caseStudy.live?.label ?? caseStudy.domain
 
   return (
@@ -43,7 +41,6 @@ export function ProjectCaseStudy({ caseStudy, slug }: ProjectCaseStudyProps) {
         typography={caseStudy.typography}
       />
       <ResultTech outcome={caseStudy.outcome} implementation={caseStudy.implementation} />
-      <NextProject currentSlug={slug} />
     </article>
   )
 }

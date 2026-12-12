@@ -1,6 +1,6 @@
 "use client"
 
-import { type FormEvent, useState } from "react"
+import { type FormEvent, useEffect, useRef, useState } from "react"
 import { Magnetic } from "@/components/ui/magnetic"
 import { RollText } from "@/components/ui/roll-text"
 import { site } from "@/content/site"
@@ -48,6 +48,11 @@ type FormStatus = "idle" | "sending" | "sent" | "error"
 export function ProjectForm() {
   const [status, setStatus] = useState<FormStatus>("idle")
   const [fallbackHref, setFallbackHref] = useState(`mailto:${site.email}`)
+  const startedAt = useRef(0)
+
+  useEffect(() => {
+    startedAt.current = Date.now()
+  }, [])
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -66,7 +71,10 @@ export function ProjectForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(formData.entries())),
+        body: JSON.stringify({
+          ...Object.fromEntries(formData.entries()),
+          started_at: startedAt.current,
+        }),
       })
       if (!response.ok) throw new Error("Contact request failed")
       form.reset()
@@ -90,6 +98,18 @@ export function ProjectForm() {
       <Field name="business" label="Business name" autoComplete="organization" />
       <Field name="website" label="Current website" type="url" autoComplete="url" />
       <Field name="details" label="Tell us about the project" required multiline className="md:col-span-2" />
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label>
+          Company URL
+          <input
+            type="text"
+            name="company_url"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
+        </label>
+      </div>
       <div className="mt-4 flex flex-wrap items-center gap-6 md:col-span-2">
         <Magnetic strength={0.15}>
           <button

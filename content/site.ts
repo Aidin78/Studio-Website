@@ -3,33 +3,36 @@
  * The display name, sample projects, and contact path are provisional.
  */
 
+const landscapeImageSize = { width: 2880, height: 1800 } as const
+const portraitImageSize = { width: 1080, height: 1350 } as const
+
 export const archive = [
-  { title: "Krets", businessType: "Tattoo studio, Stockholm", service: "Website development", thumb: "/work/thumbs/krets.webp", image: "/work/krets.jpg" },
-  { title: "Clean Road", businessType: "Industrial manufacturer", service: "Website development and launch", thumb: "/work/thumbs/cleanroad.webp", image: "/work/cleanroad.jpg" },
-  { title: "Hamurabi Iraq", businessType: "Legal studio", service: "Website development", thumb: "/work/thumbs/hammurabi.webp", image: "/work/hammurabi.jpg" },
-  { title: "Bellboy", businessType: "Villa services", service: "Website and product development", thumb: "/work/thumbs/bellboy.webp", image: "/work/bellboy.jpg" },
-  { title: "Daneshbonyan", businessType: "Knowledge enterprises", service: "Portal development", thumb: "/work/thumbs/daneshbonyan.webp", image: "/work/daneshbonyan.png" },
-  { title: "Eitta", businessType: "Support desk", service: "Admin panel", thumb: "/work/thumbs/eitta.webp", image: "/work/eitta.png" },
-  { title: "Sanjabak", businessType: "Publisher dashboard", service: "Product design and development", thumb: "/work/thumbs/sanjabak.webp", image: "/work/sanjabak.png" },
-  { title: "VOD", businessType: "Video platform", service: "Product design and development", thumb: "/work/thumbs/vod.webp", image: "/work/vod.png" },
-  { title: "Baqiyat", businessType: "Charity", service: "Website and member panel", thumb: "/work/thumbs/baqiyat.webp", image: "/work/baqiyat.png" },
-  { title: "SEP", businessType: "Payments", service: "Website development", thumb: "/work/thumbs/sep.webp", image: "/work/sep.png" },
-  { title: "Shahrekord", businessType: "Municipality", service: "Website development", thumb: "/work/thumbs/shahrekord.webp", image: "/work/shahrekord.png" },
-  { title: "GSI", businessType: "Geological survey", service: "Editorial redesign", thumb: "/work/thumbs/gsi.webp", image: "/work/gsi.png" },
-  { title: "Tootack", businessType: "Kindergarten", service: "Website development", thumb: "/work/thumbs/tootack.webp", image: "/work/tootack.png" },
-  { title: "Tahrirweb", businessType: "Document studio", service: "Product design and development", thumb: "/work/thumbs/tahrirweb.webp", image: "/work/tahrirweb.png" },
-  { title: "IDRO", businessType: "Industrial organization", service: "Website development", thumb: "/work/thumbs/idro.webp", image: "/work/idro.png" },
-  { title: "Parliament", businessType: "Parliament", service: "Portal development", thumb: "/work/thumbs/parliran.webp", image: "/work/parliran.png" },
-  { title: "ICOFC", businessType: "Oil company", service: "Website development", thumb: "/work/thumbs/icofc.webp", image: "/work/icofc.png" },
-  { title: "IPO", businessType: "Privatization", service: "Website development", thumb: "/work/thumbs/ipo.webp", image: "/work/ipo.png" },
-  { title: "Lavan", businessType: "Refinery", service: "Website development", thumb: "/work/thumbs/lavan.webp", image: "/work/lavan.png" },
-  { title: "Mehr", businessType: "University media", service: "Website development", thumb: "/work/thumbs/mediatums.webp", image: "/work/mediatums.png" },
-  { title: "Alumni", businessType: "Alumni office", service: "Website development", thumb: "/work/thumbs/alumni.webp", image: "/work/alumni.png" },
-  { title: "Pezeshki", businessType: "Medical school", service: "Website development", thumb: "/work/thumbs/pezeshki.webp", image: "/work/pezeshki.png" },
-  { title: "Lorestan Power", businessType: "Power distribution", service: "Website development", thumb: "/work/thumbs/ledc.webp", image: "/work/ledc.png" },
-  { title: "Yazd Power", businessType: "Power distribution", service: "Website development", thumb: "/work/thumbs/yed.webp", image: "/work/yed.png" },
-  { title: "Rasht Council", businessType: "City council", service: "Website development", thumb: "/work/thumbs/shorarasht.webp", image: "/work/shorarasht.png" },
-  { title: "Shahrekord News", businessType: "Newsroom", service: "Website development", thumb: "/work/thumbs/shahrekord-news.webp", image: "/work/shahrekord-news.png" },
+  { title: "Krets", businessType: "Tattoo studio, Stockholm", service: "Website development", thumb: "/work/thumbs/krets.webp", image: "/work/krets.jpg", imageSize: landscapeImageSize },
+  { title: "Clean Road", businessType: "Industrial manufacturer", service: "Website development and launch", thumb: "/work/thumbs/cleanroad.webp", image: "/work/cleanroad.jpg", imageSize: landscapeImageSize },
+  { title: "Hamurabi Iraq", businessType: "Legal studio", service: "Website development", thumb: "/work/thumbs/hammurabi.webp", image: "/work/hammurabi.jpg", imageSize: landscapeImageSize },
+  { title: "Bellboy", businessType: "Villa services", service: "Website and product development", thumb: "/work/thumbs/bellboy.webp", image: "/work/bellboy.jpg", imageSize: landscapeImageSize },
+  { title: "Daneshbonyan", businessType: "Knowledge enterprises", service: "Portal development", thumb: "/work/thumbs/daneshbonyan.webp", image: "/work/daneshbonyan.png", imageSize: portraitImageSize },
+  { title: "Eitta", businessType: "Support desk", service: "Admin panel", thumb: "/work/thumbs/eitta.webp", image: "/work/eitta.png", imageSize: portraitImageSize },
+  { title: "Sanjabak", businessType: "Publisher dashboard", service: "Product design and development", thumb: "/work/thumbs/sanjabak.webp", image: "/work/sanjabak.png", imageSize: portraitImageSize },
+  { title: "VOD", businessType: "Video platform", service: "Product design and development", thumb: "/work/thumbs/vod.webp", image: "/work/vod.png", imageSize: portraitImageSize },
+  { title: "Baqiyat", businessType: "Charity", service: "Website and member panel", thumb: "/work/thumbs/baqiyat.webp", image: "/work/baqiyat.png", imageSize: portraitImageSize },
+  { title: "SEP", businessType: "Payments", service: "Website development", thumb: "/work/thumbs/sep.webp", image: "/work/sep.png", imageSize: portraitImageSize },
+  { title: "Shahrekord", businessType: "Municipality", service: "Website development", thumb: "/work/thumbs/shahrekord.webp", image: "/work/shahrekord.png", imageSize: portraitImageSize },
+  { title: "GSI", businessType: "Geological survey", service: "Editorial redesign", thumb: "/work/thumbs/gsi.webp", image: "/work/gsi.png", imageSize: portraitImageSize },
+  { title: "Tootack", businessType: "Kindergarten", service: "Website development", thumb: "/work/thumbs/tootack.webp", image: "/work/tootack.png", imageSize: portraitImageSize },
+  { title: "Tahrirweb", businessType: "Document studio", service: "Product design and development", thumb: "/work/thumbs/tahrirweb.webp", image: "/work/tahrirweb.png", imageSize: portraitImageSize },
+  { title: "IDRO", businessType: "Industrial organization", service: "Website development", thumb: "/work/thumbs/idro.webp", image: "/work/idro.png", imageSize: portraitImageSize },
+  { title: "Parliament", businessType: "Parliament", service: "Portal development", thumb: "/work/thumbs/parliran.webp", image: "/work/parliran.png", imageSize: portraitImageSize },
+  { title: "ICOFC", businessType: "Oil company", service: "Website development", thumb: "/work/thumbs/icofc.webp", image: "/work/icofc.png", imageSize: portraitImageSize },
+  { title: "IPO", businessType: "Privatization", service: "Website development", thumb: "/work/thumbs/ipo.webp", image: "/work/ipo.png", imageSize: portraitImageSize },
+  { title: "Lavan", businessType: "Refinery", service: "Website development", thumb: "/work/thumbs/lavan.webp", image: "/work/lavan.png", imageSize: portraitImageSize },
+  { title: "Mehr", businessType: "University media", service: "Website development", thumb: "/work/thumbs/mediatums.webp", image: "/work/mediatums.png", imageSize: portraitImageSize },
+  { title: "Alumni", businessType: "Alumni office", service: "Website development", thumb: "/work/thumbs/alumni.webp", image: "/work/alumni.png", imageSize: portraitImageSize },
+  { title: "Pezeshki", businessType: "Medical school", service: "Website development", thumb: "/work/thumbs/pezeshki.webp", image: "/work/pezeshki.png", imageSize: portraitImageSize },
+  { title: "Lorestan Power", businessType: "Power distribution", service: "Website development", thumb: "/work/thumbs/ledc.webp", image: "/work/ledc.png", imageSize: portraitImageSize },
+  { title: "Yazd Power", businessType: "Power distribution", service: "Website development", thumb: "/work/thumbs/yed.webp", image: "/work/yed.png", imageSize: portraitImageSize },
+  { title: "Rasht Council", businessType: "City council", service: "Website development", thumb: "/work/thumbs/shorarasht.webp", image: "/work/shorarasht.png", imageSize: portraitImageSize },
+  { title: "Shahrekord News", businessType: "Newsroom", service: "Website development", thumb: "/work/thumbs/shahrekord-news.webp", image: "/work/shahrekord-news.png", imageSize: portraitImageSize },
 ] as const
 
 export function archiveSlug(title: string) {
@@ -41,10 +44,11 @@ export function archiveSlug(title: string) {
 }
 
 export const site = {
-  name: "AStudio",
-  email: "hello@astudio.dev",
+  name: "Aidin Studio",
+  url: process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") || "http://localhost:3000",
+  email: "hello@aidinstudio.com",
   description:
-    "We design, build, launch, and train teams to run websites that help businesses grow.",
+    "We design and build custom websites, launch them, train your team to run them, and provide support after launch.",
   cta: {
     label: "Start a project",
     href: "#start",
@@ -59,7 +63,7 @@ export const site = {
   hero: {
     eyebrow: "Web design and development studio",
     title: "Custom websites your team can run.",
-    lede: "For founders and small teams who need a professional website, a clear handoff, and support after launch.",
+    lede: "We design and build your website, launch it, train your team to run it, and support you after launch.",
     secondaryCta: {
       label: "See the work",
       href: "#work",
@@ -68,16 +72,16 @@ export const site = {
   },
   intro: {
     id: "studio",
-    kicker: ["Clear ideas,", "built to last."],
+    kicker: ["Clear websites,", "built for your team."],
     statement:
-      "We are a small web studio that designs, builds, launches, and supports websites for growing businesses. Every project ends the same way: a fast site that explains the offer, and a team that knows how to keep it current.",
+      "We design and build websites for businesses and organizations, from local studios to manufacturers and public institutions. We plan each site around its audience and teach your team how to keep it current.",
     link: { label: "How we work", href: "#process" },
   },
   featured: {
     id: "work",
     eyebrow: "Featured work",
-    title: "Real businesses. Sites they can run.",
-    lede: "A few recent websites and products, each shaped around what the business needed to explain.",
+    title: "Websites for different kinds of work.",
+    lede: "From a Stockholm tattoo studio to an industrial manufacturer and a legal firm, each project starts with its own needs.",
     more: { label: "Browse all projects", href: "/work" },
     projects: [
       {
@@ -85,7 +89,7 @@ export const site = {
         title: "Krets",
         businessType: "Tattoo studio, Stockholm",
         tags: ["web", "design", "development", "booking"],
-        outcome: "Artists, prices, and a booking path sit on the first screen.",
+        outcome: "Artist portfolios, studio information, and a booking form bring the work and the next step together.",
         image: "/work/cards/krets.webp",
         mobileImage: "/work/krets-phone.jpg",
         full: "/work/krets.jpg",
@@ -96,7 +100,7 @@ export const site = {
         title: "Clean Road",
         businessType: "Industrial manufacturer",
         tags: ["web", "development", "launch"],
-        outcome: "The factory, the product line, and a dealer enquiry share one homepage.",
+        outcome: "A bilingual product catalog and partnership path connect visitors with the sales team.",
         image: "/work/cards/cleanroad.webp",
         mobileImage: "/work/cleanroad-phone.jpg",
         full: "/work/cleanroad.jpg",
@@ -107,7 +111,7 @@ export const site = {
         title: "Hamurabi Iraq",
         businessType: "Legal studio",
         tags: ["strategy", "web", "development"],
-        outcome: "Companies entering Iraq see the offer, the steps, and a direct contact.",
+        outcome: "A five-language site explains services and market-entry steps for companies entering Iraq.",
         image: "/work/cards/hammurabi.webp",
         mobileImage: "/work/hammurabi-phone.jpg",
         full: "/work/hammurabi.jpg",
@@ -118,54 +122,28 @@ export const site = {
   services: {
     id: "services",
     eyebrow: "Services",
-    title: "The whole path, from the first pages to life after launch.",
-    note: "Discovery and strategy are part of every website project, before design begins.",
-    items: [
-      {
-        number: "01",
-        title: "Website Development",
-        text: "Design and build a custom website around how the business actually works.",
-        points: ["Discovery", "Design", "Build"],
-      },
-      {
-        number: "02",
-        title: "Website Training",
-        text: "Show the team how to edit content, use the site, and publish updates.",
-        points: ["Editing", "Publishing", "Handoff"],
-      },
-      {
-        number: "03",
-        title: "Launch and Setup",
-        text: "Prepare the domain, hosting, and technical setup, then hand over a live site.",
-        points: ["Domain", "Hosting", "Go live"],
-      },
-      {
-        number: "04",
-        title: "Ongoing Support",
-        text: "Fix issues, publish updates, and improve the site after it is live.",
-        points: ["Fixes", "Updates", "Growth"],
-      },
-    ],
+    title: "From website design to support after launch.",
+    note: "We plan the site with you, prepare your team to use it, and help after it goes live.",
   },
   process: {
     id: "process",
     eyebrow: "Process",
-    title: "A clear route from first conversation to launch.",
+    title: "A clear path from planning to launch.",
     steps: [
       {
         number: "01",
         title: "Plan",
-        text: "Understand the business and audience, then agree on the content and structure the first version needs.",
+        text: "We learn about your organization and audience, then agree on the content and structure your site needs.",
       },
       {
         number: "02",
         title: "Design and build",
-        text: "Shape the pages around the offer, develop the site, and prepare it for launch.",
+        text: "We design the pages, build the website, and prepare it for launch.",
       },
       {
         number: "03",
         title: "Launch and support",
-        text: "Connect the domain, prepare the team to run the site, and stay available for fixes and improvements.",
+        text: "We connect the domain, train your team to run the site, and help with fixes and improvements after launch.",
       },
     ],
   },
@@ -175,15 +153,15 @@ export const site = {
     title: "The website is ready when the team can run it.",
     marquee: ["Design", "Build", "Train", "Launch", "Support"],
     paragraphs: [
-      "Training is part of the work. The team learns how to edit, publish, and use the site before it is treated as finished.",
-      "Support stays after launch, for fixes, updates, and the next improvement, so the business is not left alone with a new website.",
+      "We show your team how to edit content, publish updates, and use the website before handoff.",
+      "After launch, we can help with fixes, updates, and improvements as your needs change.",
     ],
   },
   closing: {
     id: "start",
     eyebrow: "A new project",
     title: "Let's start a conversation.",
-    text: "Tell us about the business, the current website, and when you want to launch.",
+    text: "Tell us about your organization, your website, and what you need next.",
   },
 } as const
 
@@ -201,6 +179,7 @@ export function getWorkEntry(slug: string) {
       businessType: featured.businessType,
       service: archiveProject?.service ?? featured.tags.join(" · "),
       image: featured.full,
+      imageSize: landscapeImageSize,
       imageAlt: featured.imageAlt,
       outcome: featured.outcome,
       tags: featured.tags,
@@ -216,6 +195,7 @@ export function getWorkEntry(slug: string) {
     businessType: project.businessType,
     service: project.service,
     image: project.image,
+    imageSize: project.imageSize,
     imageAlt: `${project.title} project preview`,
     outcome: null,
     tags: [],

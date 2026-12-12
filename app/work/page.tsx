@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import { BackToTop } from "@/components/back-to-top"
 import { Container } from "@/components/container"
@@ -6,13 +5,17 @@ import { Reveal } from "@/components/home/reveal"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { LineReveal } from "@/components/ui/line-reveal"
+import { ProjectCTA } from "@/components/work/project-cta"
 import { WorkGrid } from "@/components/work/work-grid"
 import { archive, getWorkSlug, site } from "@/content/site"
+import { pageMetadata, studioSocialImage } from "../seo"
 
-export const metadata: Metadata = {
-  title: `Selected work | ${site.name}`,
-  description: "Websites and digital products designed and developed for real businesses.",
-}
+export const metadata = pageMetadata({
+  path: "/work",
+  title: `Website design portfolio | ${site.name}`,
+  description: "Explore website design and development work for businesses, public organizations, and teams across a range of industries.",
+  image: studioSocialImage,
+})
 
 const projects = archive.map((project) => {
   const featured = site.featured.projects.find((item) => item.title === project.title)
@@ -43,12 +46,12 @@ export default function WorkPage() {
               <LineReveal
                 as="h1"
                 id="work-title"
-                text="Work built around real businesses."
+                text="Website design and development portfolio."
                 className="font-serif text-[clamp(3rem,8vw,7rem)] leading-[0.9] font-light tracking-[-0.05em] md:col-span-8"
               />
               <Reveal className="md:col-span-4" delay={0.15} y={24}>
                 <p className="max-w-md text-base leading-7 text-muted">
-                  A selection of websites and digital products across different industries. Open a project to see its scope and available details.
+                  Explore websites and digital products for studios, manufacturers, public organizations, and more. Open a project to see its scope and available details.
                 </p>
               </Reveal>
             </div>
@@ -56,6 +59,7 @@ export default function WorkPage() {
             <WorkGrid projects={projects} />
           </Container>
         </section>
+        <ProjectCTA prompt="Have a website project in mind?" label="Discuss a website project" />
       </main>
       <SiteFooter />
       <BackToTop />

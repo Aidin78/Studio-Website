@@ -16,7 +16,7 @@ export function StudioLogo({
     <svg
       viewBox="240 190 1695 365"
       role="img"
-      aria-label="AStudio"
+      aria-label="Aidin Studio"
       className={`${draw ? "logo-draw" : ""} ${className}`}
     >
       <g
