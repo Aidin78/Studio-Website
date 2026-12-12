@@ -7,7 +7,7 @@ import { ease } from "@/components/home/reveal"
 import { preloaderSkipped } from "@/components/preloader"
 import { ButtonLink, TextLink } from "@/components/ui/button"
 import { LineReveal } from "@/components/ui/line-reveal"
-import { archive, site } from "@/content/site"
+import { archive, archiveBacklog, site } from "@/content/site"
 
 /** Matches the CSS preloader, so the headline rises as the curtain lifts. */
 const INTRO = 0.35
@@ -102,7 +102,7 @@ export function Hero() {
               </span>
               {hero.scrollHint}
             </a>
-            <span className="hidden sm:inline">{archive.length} projects launched</span>
+            <span className="hidden sm:inline">{archive.length + archiveBacklog.length} projects launched</span>
             <span className="hidden md:inline">Design · Build · Train · Support</span>
           </motion.div>
         </Container>

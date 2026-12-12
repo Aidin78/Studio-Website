@@ -12,7 +12,11 @@ export const archive = [
   { title: "Hamurabi Iraq", businessType: "Legal studio", service: "Website development", thumb: "/work/thumbs/hammurabi.webp", image: "/work/hammurabi.jpg", imageSize: landscapeImageSize },
   { title: "Bellboy", businessType: "Villa services", service: "Website and product development", thumb: "/work/thumbs/bellboy.webp", image: "/work/bellboy.jpg", imageSize: landscapeImageSize },
   { title: "Daneshbonyan", businessType: "Government innovation programme", service: "Portal design and development", thumb: "/work/thumbs/daneshbonyan.webp", image: "/work/daneshbonyan.jpg", imageSize: landscapeImageSize },
-  { title: "Eitta", businessType: "Support desk", service: "Admin panel", thumb: "/work/thumbs/eitta.webp", image: "/work/eitta.png", imageSize: portraitImageSize },
+  { title: "Eitaa", businessType: "Messaging app", service: "Help centre and support desk", thumb: "/work/thumbs/eitaa.webp", image: "/work/eitaa.jpg", imageSize: landscapeImageSize },
+] as const
+
+/** Projects without a case study yet. Hidden from the site (no page, link or sitemap entry) until each one is ready; move an entry into `archive` to publish it. */
+export const archiveBacklog = [
   { title: "Sanjabak", businessType: "Publisher dashboard", service: "Product design and development", thumb: "/work/thumbs/sanjabak.webp", image: "/work/sanjabak.png", imageSize: portraitImageSize },
   { title: "VOD", businessType: "Video platform", service: "Product design and development", thumb: "/work/thumbs/vod.webp", image: "/work/vod.png", imageSize: portraitImageSize },
   { title: "Baqiyat", businessType: "Charity", service: "Website and member panel", thumb: "/work/thumbs/baqiyat.webp", image: "/work/baqiyat.png", imageSize: portraitImageSize },

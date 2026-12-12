@@ -63,6 +63,7 @@ export function MoreWork() {
             )
           })}
         </div>
+        {remaining.length > 0 ? (
         <details className="disclosure group/d mt-16 border-y border-line">
           <summary className="flex cursor-pointer items-center justify-between gap-4 py-6 font-serif text-[clamp(1.5rem,2.4vw,2.1rem)] tracking-[-0.03em] transition-colors hover:text-ink/70">
             <span>More studio projects <span className="font-sans text-base text-muted tabular-nums">({remaining.length})</span></span>
@@ -79,6 +80,7 @@ export function MoreWork() {
             ))}
           </ul>
         </details>
+        ) : null}
       </Container>
     </section>
   )
