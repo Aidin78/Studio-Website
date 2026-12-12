@@ -1,6 +1,7 @@
 "use client"
 
 import { Manrope } from "next/font/google"
+import { useEffect, useRef, useState } from "react"
 import { Reveal } from "@/components/home/reveal"
 import type { WorkCaseStudy } from "@/content/work-case-studies"
 
@@ -16,6 +17,26 @@ type VisualIdentityProps = {
 }
 
 export function VisualIdentity({ identity, palette, typography }: VisualIdentityProps) {
+  const [copied, setCopied] = useState<string | null>(null)
+  const [status, setStatus] = useState("")
+  const timer = useRef(0)
+
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  async function copySwatch(swatch: WorkCaseStudy["palette"][number]) {
+    const ok = await writeClipboard(swatch.hex)
+    if (!ok) {
+      setCopied(null)
+      setStatus(`Could not copy ${swatch.name}, ${swatch.hex}`)
+      return
+    }
+    setCopied(swatch.hex)
+    const message = `Copied ${swatch.name}, ${swatch.hex}`
+    setStatus((current) => (current === message ? `${message}\u00a0` : message))
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setCopied(null), 1600)
+  }
+
   return (
     <section
       data-header="light"
@@ -33,22 +54,32 @@ export function VisualIdentity({ identity, palette, typography }: VisualIdentity
           <p className="mt-6 max-w-3xl text-base leading-7 text-muted md:text-lg">{identity}</p>
         </Reveal>
 
+        <p className="sr-only" role="status">
+          {status}
+        </p>
         <ul className="case-study-palette mt-12 flex h-[min(52vw,22rem)] gap-2 md:mt-16 md:gap-3">
-          {palette.map((swatch) => (
-            <li key={swatch.hex} className="case-study-swatch group relative min-w-0 flex-1 overflow-hidden rounded-2xl border border-black/10 md:rounded-3xl">
-              <button
-                type="button"
-                className="absolute inset-0 flex h-full w-full flex-col justify-end p-4 text-left transition-[flex-grow] duration-500 ease-out-expo focus-visible:outline-2 focus-visible:outline-offset-[-6px] md:p-5"
-                style={{ backgroundColor: swatch.hex, color: isLight(swatch.hex) ? "#0d0f11" : "#f2f0eb" }}
-                aria-label={`${swatch.name} ${swatch.hex}`}
-              >
-                <span className="case-study-swatch-label translate-y-2 opacity-0 transition-all duration-500 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-                  <span className="block text-sm font-medium">{swatch.name}</span>
-                  <span className="mt-1 block font-mono text-xs tracking-wide opacity-80">{swatch.hex}</span>
-                </span>
-              </button>
-            </li>
-          ))}
+          {palette.map((swatch) => {
+            const isCopied = copied === swatch.hex
+            return (
+              <li key={swatch.hex} className="case-study-swatch group relative min-w-0 flex-1 overflow-hidden rounded-2xl border border-black/10 md:rounded-3xl">
+                <button
+                  type="button"
+                  data-cursor="Copy"
+                  className="absolute inset-0 flex h-full w-full flex-col justify-end p-4 text-left transition-[flex-grow] duration-500 ease-out-expo focus-visible:outline-2 focus-visible:outline-offset-[-6px] md:p-5"
+                  style={{ backgroundColor: swatch.hex, color: isLight(swatch.hex) ? "#0d0f11" : "#f2f0eb" }}
+                  aria-label={isCopied ? `Copied ${swatch.name} ${swatch.hex}` : `Copy ${swatch.name} ${swatch.hex}`}
+                  onClick={() => void copySwatch(swatch)}
+                >
+                  <span className="case-study-swatch-label translate-y-2 opacity-0 transition-all duration-500 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                    <span className="block text-sm font-medium">{swatch.name}</span>
+                    <span className="mt-1 block font-mono text-xs tracking-wide opacity-80">
+                      {isCopied ? "Copied" : swatch.hex}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            )
+          })}
         </ul>
 
         <ul className="mt-14 grid gap-10 md:mt-20 md:grid-cols-2 md:gap-12">
@@ -78,6 +109,28 @@ export function VisualIdentity({ identity, palette, typography }: VisualIdentity
       </div>
     </section>
   )
+}
+
+async function writeClipboard(value: string) {
+  try {
+    await navigator.clipboard.writeText(value)
+    return true
+  } catch {
+    try {
+      const area = document.createElement("textarea")
+      area.value = value
+      area.setAttribute("readonly", "")
+      area.style.position = "fixed"
+      area.style.left = "-9999px"
+      document.body.appendChild(area)
+      area.select()
+      const ok = document.execCommand("copy")
+      area.remove()
+      return ok
+    } catch {
+      return false
+    }
+  }
 }
 
 function isLight(hex: string) {

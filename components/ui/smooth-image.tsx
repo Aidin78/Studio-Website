@@ -3,24 +3,51 @@
 import Image, { type ImageProps } from "next/image"
 import { useState } from "react"
 
+function imageSrc(src: ImageProps["src"]) {
+  if (!src) return ""
+  if (typeof src === "string") return src
+  return "src" in src ? src.src : src.default.src
+}
+
+function frameClass(fill: ImageProps["fill"], className: string) {
+  if (fill) return "image-frame absolute inset-0 block"
+  if (/(?:^|\s)(?:h-full|size-full)(?:\s|$)/.test(className)) return "image-frame relative block h-full w-full"
+  return "image-frame relative block"
+}
+
+type SmoothImageProps = ImageProps & {
+  /** "ink" keeps the plate dark on full-bleed black sections. */
+  tone?: "paper" | "ink"
+}
+
 /**
- * next/image that eases in once its bytes arrive: it fades up from a soft
- * blur and a slight zoom, so nothing pops onto the page.
+ * next/image with a visible shimmer until the file has decoded, then a short fade.
+ * The plate sits on top of the photo, so callers can keep their own opacity and scale.
  */
-export function SmoothImage({ className = "", alt, onLoad, ...props }: ImageProps) {
-  const [loaded, setLoaded] = useState(false)
+export function SmoothImage({ className = "", alt, src, onLoad, onError, tone = "paper", ...props }: SmoothImageProps) {
+  const srcKey = imageSrc(src)
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null)
+  const loaded = loadedSrc === srcKey
 
   return (
-    <Image
-      {...props}
-      alt={alt}
-      onLoad={(event) => {
-        setLoaded(true)
-        onLoad?.(event)
-      }}
-      className={`transition-[opacity,filter,scale] duration-[1200ms] ease-out-expo motion-reduce:transition-none ${
-        loaded ? "scale-100 opacity-100 blur-0" : "scale-[1.04] opacity-0 blur-md"
-      } ${className}`}
-    />
+    <span data-loaded={loaded ? "true" : "false"} data-tone={tone} className={frameClass(props.fill, className)}>
+      <span className="image-shimmer" aria-hidden="true">
+        <span className="image-spinner" />
+      </span>
+      <Image
+        {...props}
+        src={src}
+        alt={alt}
+        onLoad={(event) => {
+          setLoadedSrc(srcKey)
+          onLoad?.(event)
+        }}
+        onError={(event) => {
+          setLoadedSrc(srcKey)
+          onError?.(event)
+        }}
+        className={className}
+      />
+    </span>
   )
 }

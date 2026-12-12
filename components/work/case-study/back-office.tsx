@@ -1,7 +1,10 @@
+"use client"
+
 import { Reveal } from "@/components/home/reveal"
 import { LineReveal } from "@/components/ui/line-reveal"
 import { SmoothImage } from "@/components/ui/smooth-image"
 import { BrowserFrame } from "@/components/work/case-study/browser-frame"
+import { ImageLightbox, useImageLightbox } from "@/components/work/case-study/image-lightbox"
 import type { WorkCaseStudy } from "@/content/work-case-studies"
 
 type BackOfficeProps = {
@@ -11,8 +14,10 @@ type BackOfficeProps = {
 
 /** A short look behind the public site: one large screen and up to two beside it. */
 export function BackOffice({ backOffice, urlLabel }: BackOfficeProps) {
+  const lightbox = useImageLightbox()
   const { statement, description, note, screens } = backOffice
-  const [lead, ...rest] = screens.slice(0, 3)
+  const shown = screens.slice(0, 3)
+  const [lead, ...rest] = shown
   if (!lead) return null
 
   return (
@@ -41,17 +46,33 @@ export function BackOffice({ backOffice, urlLabel }: BackOfficeProps) {
 
         <ul className={`mt-12 grid gap-5 md:mt-16 md:gap-6 ${rest.length ? "lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]" : ""}`}>
           <li className={rest.length > 1 ? "lg:row-span-2" : undefined}>
-            <BackOfficeScreen screen={lead} urlLabel={urlLabel} sizes="(min-width: 1344px) 740px, (min-width: 1024px) 58vw, 92vw" />
+            <BackOfficeScreen
+              screen={lead}
+              urlLabel={urlLabel}
+              sizes="(min-width: 1344px) 740px, (min-width: 1024px) 58vw, 92vw"
+              onOpen={() => lightbox.open(0)}
+            />
           </li>
-          {rest.map((screen) => (
+          {rest.map((screen, index) => (
             <li key={screen.src}>
-              <BackOfficeScreen screen={screen} urlLabel={urlLabel} sizes="(min-width: 1344px) 460px, (min-width: 1024px) 36vw, 92vw" />
+              <BackOfficeScreen
+                screen={screen}
+                urlLabel={urlLabel}
+                sizes="(min-width: 1344px) 460px, (min-width: 1024px) 36vw, 92vw"
+                onOpen={() => lightbox.open(index + 1)}
+              />
             </li>
           ))}
         </ul>
 
         <p className="mt-8 text-sm text-paper/45">{note}</p>
       </div>
+      <ImageLightbox
+        images={shown}
+        index={lightbox.index}
+        onClose={lightbox.close}
+        onIndexChange={lightbox.open}
+      />
     </section>
   )
 }
@@ -60,43 +81,44 @@ function BackOfficeScreen({
   screen,
   urlLabel,
   sizes,
+  onOpen,
 }: {
   screen: NonNullable<WorkCaseStudy["backOffice"]>["screens"][number]
   urlLabel: string
   sizes: string
+  onOpen: () => void
 }) {
   return (
     <Reveal y={32}>
-      <a
-        href={screen.src}
-        target="_blank"
-        rel="noopener"
-        data-cursor="View"
-        className="group block focus-visible:outline-2 focus-visible:outline-offset-4"
-      >
-        <figure>
-          <BrowserFrame
-            url={urlLabel}
-            className="rounded-2xl transition-transform duration-700 ease-out-expo group-hover:-translate-y-1 md:rounded-3xl"
-          >
-            <SmoothImage
-              src={screen.src}
-              alt={screen.alt}
-              width={screen.width}
-              height={screen.height}
-              sizes={sizes}
-              className="h-auto w-full"
-            />
-          </BrowserFrame>
-          <figcaption className="mt-3 flex items-baseline justify-between gap-4 text-sm text-paper/55">
-            <span>{screen.caption}</span>
-            <span aria-hidden="true" className="shrink-0">
-              ↗
-            </span>
-          </figcaption>
-        </figure>
-        <span className="sr-only"> (opens in a new tab)</span>
-      </a>
+      <figure className="group relative">
+        <BrowserFrame
+          url={urlLabel}
+          className="rounded-2xl transition-transform duration-700 ease-out-expo group-hover:-translate-y-1 md:rounded-3xl"
+        >
+          <SmoothImage
+            tone="ink"
+            src={screen.src}
+            alt={screen.alt}
+            width={screen.width}
+            height={screen.height}
+            sizes={sizes}
+            className="h-auto w-full"
+          />
+        </BrowserFrame>
+        <figcaption className="mt-3 flex items-baseline justify-between gap-4 text-sm text-paper/55">
+          <span>{screen.caption}</span>
+          <span aria-hidden="true" className="shrink-0">
+            View
+          </span>
+        </figcaption>
+        <button
+          type="button"
+          data-cursor="View"
+          aria-label={`View ${screen.caption}`}
+          onClick={onOpen}
+          className="absolute inset-0 rounded-3xl"
+        />
+      </figure>
     </Reveal>
   )
 }

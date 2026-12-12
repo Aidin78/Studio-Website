@@ -3,6 +3,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { useRef } from "react"
 import { SmoothImage } from "@/components/ui/smooth-image"
+import { ImageLightbox, useImageLightbox } from "@/components/work/case-study/image-lightbox"
 import type { WorkCaseStudy } from "@/content/work-case-studies"
 
 type MobileScreensProps = {
@@ -19,9 +20,11 @@ const parallaxRanges = [
 function PhoneFrame({
   screen,
   index,
+  onOpen,
 }: {
   screen: WorkCaseStudy["mobileScreens"][number]
   index: number
+  onOpen: () => void
 }) {
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
@@ -51,7 +54,14 @@ function PhoneFrame({
             sizes="(min-width: 900px) 15rem, 55vw"
             className="h-full w-full object-cover object-top"
           />
-          <span className="phone-island" />
+          <button
+            type="button"
+            data-cursor="View"
+            aria-label={`View ${screen.caption}`}
+            onClick={onOpen}
+            className="absolute inset-0 z-[4] focus-visible:outline-offset-[-6px]"
+          />
+          <span className="phone-island pointer-events-none" style={{ zIndex: 5 }} />
         </div>
       </motion.div>
       <figcaption className="mt-5 text-center text-sm text-ink/65">{screen.caption}</figcaption>
@@ -60,6 +70,7 @@ function PhoneFrame({
 }
 
 export function MobileScreens({ screens }: MobileScreensProps) {
+  const lightbox = useImageLightbox()
   if (screens.length === 0) return null
   const items = screens.slice(0, 4)
 
@@ -84,9 +95,15 @@ export function MobileScreens({ screens }: MobileScreensProps) {
 
       <div className="case-study-phone-row mt-12 md:mt-16">
         {items.map((screen, index) => (
-          <PhoneFrame key={screen.src} screen={screen} index={index} />
+          <PhoneFrame key={screen.src} screen={screen} index={index} onOpen={() => lightbox.open(index)} />
         ))}
       </div>
+      <ImageLightbox
+        images={items}
+        index={lightbox.index}
+        onClose={lightbox.close}
+        onIndexChange={lightbox.open}
+      />
     </section>
   )
 }

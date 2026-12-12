@@ -1,9 +1,9 @@
 "use client"
 
-import Image from "next/image"
 import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react"
 import { type PointerEvent, useRef, useState } from "react"
 import { LineReveal } from "@/components/ui/line-reveal"
+import { SmoothImage } from "@/components/ui/smooth-image"
 import { site } from "@/content/site"
 
 const screens = [
@@ -86,7 +86,7 @@ export function PhoneGallery() {
                 <motion.div className="phone-strip" style={{ y: reduce ? `${-active * 100}%` : screenY }}>
                   {screens.map(({ project }) => (
                     <div key={project.slug} className="phone-slide">
-                      <Image src={project.mobileImage} alt="" fill sizes="(min-width: 900px) 20rem, 60vw" className="object-cover object-top" />
+                      <SmoothImage src={project.mobileImage} alt="" fill sizes="(min-width: 900px) 20rem, 60vw" className="object-cover object-top" />
                     </div>
                   ))}
                 </motion.div>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
@@ -11,6 +10,7 @@ import { SiteHeader } from "@/components/site-header"
 import { ButtonLink } from "@/components/ui/button"
 import { LineReveal } from "@/components/ui/line-reveal"
 import { RollText } from "@/components/ui/roll-text"
+import { SmoothImage } from "@/components/ui/smooth-image"
 import { getService, services } from "@/content/services"
 import { archive, archiveSlug, getWorkSlug, site } from "@/content/site"
 import { pageMetadata, studioSocialImage } from "../../seo"
@@ -181,7 +181,7 @@ async function ServiceContent({ params }: ServicePageProps) {
                         className="roll-trigger group block focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-ink"
                       >
                         <div className="relative aspect-[1.42] overflow-hidden rounded-[1.1rem] bg-paper-2 [clip-path:inset(0%_round_1.1rem)] transition-[clip-path] duration-[900ms] ease-out-expo group-hover:[clip-path:inset(3%_round_1.6rem)]">
-                          <Image
+                          <SmoothImage
                             src={project.thumb}
                             alt={`${project.title} project preview`}
                             fill

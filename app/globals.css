@@ -1206,3 +1206,111 @@ html[data-preloaded] .preloader {
     transition: none;
   }
 }
+
+/* ---------- Image loading ---------- */
+
+.image-frame {
+  line-height: 0;
+}
+
+.image-frame > img {
+  display: block;
+}
+
+.image-shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: color-mix(in srgb, var(--ink) 16%, var(--paper-2));
+  opacity: 1;
+  transition: opacity 0.7s var(--ease-out);
+}
+
+.image-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    color-mix(in srgb, var(--paper) 80%, transparent) 50%,
+    transparent 68%
+  );
+  transform: translateX(-100%);
+  animation: image-shimmer 1.4s var(--ease-in-out) infinite;
+}
+
+.image-frame[data-tone="ink"] .image-shimmer {
+  background-color: color-mix(in srgb, var(--paper) 14%, var(--ink));
+}
+
+/* A softer sweep on dark plates, so it reads as a glint rather than a flash. */
+.image-frame[data-tone="ink"] .image-shimmer::after {
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    color-mix(in srgb, var(--paper) 10%, transparent) 50%,
+    transparent 68%
+  );
+}
+
+.image-frame[data-loaded="true"] .image-shimmer {
+  opacity: 0;
+}
+
+.image-frame[data-loaded="true"] .image-shimmer::after {
+  animation: none;
+}
+
+/* A small accent ring in the middle of the plate, so a slow image clearly reads as loading. */
+.image-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: clamp(1.25rem, 8%, 2rem);
+  aspect-ratio: 1;
+  margin: 0;
+  translate: -50% -50%;
+  border: 2px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-top-color: var(--accent);
+  border-radius: 999px;
+  animation: image-spin 0.8s linear infinite;
+}
+
+.image-frame[data-tone="ink"] .image-spinner {
+  border-color: color-mix(in srgb, var(--paper) 16%, transparent);
+  border-top-color: var(--accent);
+}
+
+.image-frame[data-loaded="true"] .image-spinner {
+  animation: none;
+}
+
+@keyframes image-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes image-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-shimmer,
+  .image-shimmer::after {
+    animation: none;
+    transition: none;
+  }
+
+  /* Keep a slow spin: it is the only sign that something is still loading. */
+  .image-spinner {
+    animation-duration: 2s;
+    transition: none;
+  }
+}

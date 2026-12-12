@@ -1,4 +1,7 @@
+"use client"
+
 import { SmoothImage } from "@/components/ui/smooth-image"
+import { ImageLightbox, useImageLightbox } from "@/components/work/case-study/image-lightbox"
 import type { WorkCaseStudy } from "@/content/work-case-studies"
 
 type ScreensGalleryProps = {
@@ -6,6 +9,7 @@ type ScreensGalleryProps = {
 }
 
 export function ScreensGallery({ screens }: ScreensGalleryProps) {
+  const lightbox = useImageLightbox()
   if (screens.length === 0) return null
 
   return (
@@ -24,41 +28,45 @@ export function ScreensGallery({ screens }: ScreensGalleryProps) {
               key={`${screen.src}-${screen.caption}`}
               className={index === 0 && screens.length > 1 ? "sm:col-span-2" : undefined}
             >
-              <a
-                href={screen.src}
-                target="_blank"
-                rel="noopener"
-                data-cursor="View"
-                className="group block focus-visible:outline-2 focus-visible:outline-offset-4"
-              >
-                <figure>
-                  <div className="overflow-hidden rounded-2xl bg-ink-2 transition-transform duration-700 ease-out-expo group-hover:-translate-y-1 group-hover:scale-[1.015] md:rounded-3xl">
-                    <SmoothImage
-                      src={screen.src}
-                      alt={screen.alt}
-                      width={screen.width}
-                      height={screen.height}
-                      sizes={
-                        index === 0 && screens.length > 1
-                          ? "(min-width: 1344px) 1184px, 92vw"
-                          : "(min-width: 1344px) 580px, (min-width: 640px) 46vw, 92vw"
-                      }
-                      className="h-auto w-full"
-                    />
-                  </div>
-                  <figcaption className="mt-3 flex items-baseline justify-between gap-4 text-sm text-muted">
-                    <span>{screen.caption}</span>
-                    <span aria-hidden="true" className="shrink-0">
-                      ↗
-                    </span>
-                  </figcaption>
-                </figure>
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
+              <figure className="group relative">
+                <div className="overflow-hidden rounded-2xl bg-ink-2 transition-transform duration-700 ease-out-expo group-hover:-translate-y-1 group-hover:scale-[1.015] md:rounded-3xl">
+                  <SmoothImage
+                    src={screen.src}
+                    alt={screen.alt}
+                    width={screen.width}
+                    height={screen.height}
+                    sizes={
+                      index === 0 && screens.length > 1
+                        ? "(min-width: 1344px) 1184px, 92vw"
+                        : "(min-width: 1344px) 580px, (min-width: 640px) 46vw, 92vw"
+                    }
+                    className="h-auto w-full"
+                  />
+                </div>
+                <figcaption className="mt-3 flex items-baseline justify-between gap-4 text-sm text-muted">
+                  <span>{screen.caption}</span>
+                  <span aria-hidden="true" className="shrink-0">
+                    View
+                  </span>
+                </figcaption>
+                <button
+                  type="button"
+                  data-cursor="View"
+                  aria-label={`View ${screen.caption}`}
+                  onClick={() => lightbox.open(index)}
+                  className="absolute inset-0 rounded-3xl"
+                />
+              </figure>
             </li>
           ))}
         </ul>
       </div>
+      <ImageLightbox
+        images={screens}
+        index={lightbox.index}
+        onClose={lightbox.close}
+        onIndexChange={lightbox.open}
+      />
     </section>
   )
 }

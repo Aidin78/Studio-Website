@@ -62,7 +62,7 @@ export const workCaseStudies: Readonly<Record<string, WorkCaseStudy | undefined>
     year: "2026",
     location: "Midsommarkransen, Stockholm",
     industry: "Tattoo studio",
-    services: ["Web design", "Development", "Bilingual content", "Booking flow"],
+    services: ["Web design", "Development", "Back end and admin panel", "Launch and support", "Bilingual content", "Booking flow"],
     languages: ["Swedish", "English"],
     stack: ["Next.js 16", "TypeScript", "Tailwind CSS", "Embla Carousel", "Resend"],
     domain: "kretsdesign.se",
@@ -274,7 +274,7 @@ export const workCaseStudies: Readonly<Record<string, WorkCaseStudy | undefined>
     year: "2026",
     location: "Mashhad, Iran",
     industry: "Detergent and personal care manufacturing",
-    services: ["Web design", "Development", "Bilingual content", "Trader portal", "CRM and support desk"],
+    services: ["Web design", "Development", "Back end and staff panel", "Launch and support", "Bilingual content", "Trader portal, CRM and support desk"],
     languages: ["Persian", "English"],
     stack: ["Next.js 16", "TypeScript", "Tailwind CSS", "Payload CMS 3", "PostgreSQL", "next-intl"],
     domain: "groupofroad.com",
@@ -513,7 +513,7 @@ export const workCaseStudies: Readonly<Record<string, WorkCaseStudy | undefined>
     year: "2026",
     location: "Baghdad, Iraq",
     industry: "Legal and market-entry services",
-    services: ["Web design", "Development", "Multilingual content", "Content panel"],
+    services: ["Web design", "Development", "Back end and content panel", "Launch and support", "Multilingual content"],
     languages: ["English", "Arabic", "Persian", "German", "French"],
     stack: ["Laravel 11", "PHP 8.2", "Blade", "MySQL", "GSAP"],
     domain: "hmriraq.com",
@@ -746,17 +746,17 @@ export const workCaseStudies: Readonly<Record<string, WorkCaseStudy | undefined>
   bellboy: {
     title: "Bellboy",
     summary:
-      "A mobile-first ordering interface for a villa concierge service, bringing groceries, food trays, cleaning, on-site services, and support into one app-like site.",
+      "A mobile-first ordering app and staff panel for a villa concierge service, bringing groceries, food trays, cleaning, on-site services, and support into one place.",
     statement: "Six services for villa hosts and guests, one bottom bar, and a checkout that fits on a phone.",
     client: "Bellboy",
     year: "2026",
     location: "Kordan, Iran",
     industry: "Villa concierge services",
-    services: ["Interface build", "Responsive front end", "Checkout flows", "Staff panel"],
+    services: ["Web design", "Development", "Back end and staff panel", "Launch and support", "Checkout flows"],
     languages: ["Persian"],
-    stack: ["HTML", "SCSS", "Bootstrap", "jQuery", "Flickity", "Plyr"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     domain: "bellboy.app",
-    launchNote: "Interface build",
+    launchNote: "Ordering app and staff panel",
     brief:
       "Bellboy serves the villa areas around Kordan, where hosts and their guests need groceries, ready meals, cleaning before arrival, and help on site. The brand splits this into separate services, each with its own name, from Bell Shop to Bell Clean and Bell Guide. The interface had to make many services feel like one product and keep every order short enough to place on a phone.",
     approach:
@@ -971,25 +971,29 @@ export const workCaseStudies: Readonly<Record<string, WorkCaseStudy | undefined>
       ],
     },
     outcome:
-      "The result is a complete, clickable front end: 55 screens across six services, the shared checkout, sign-in and account pages, and the staff panel, all right to left and built mobile-first, with a bottom bar on phones.",
+      "The app and staff panel cover 55 screens across six services, a shared checkout, sign-in and account pages, and tools for the staff. The layouts read right to left, with a bottom navigation bar on phones.",
     implementation: [
       {
-        technology: "HTML · SCSS",
+        technology: "Next.js · TypeScript",
         purpose:
-          "Static, right-to-left pages with styles split into shared, inner-page, and staff-panel stylesheets built from common variables and components.",
+          "The ordering app brings six services into a shared checkout for items, location, delivery time, invoice, and payment.",
       },
       {
-        technology: "Bootstrap · jQuery",
+        technology: "React · Tailwind CSS",
         purpose:
-          "The responsive grid, the mobile menu, and the modals for picking a location, editing addresses, and cancelling an order.",
+          "Shared components support right-to-left layouts, mobile navigation, and dialogs for picking a location, editing addresses, and cancelling an order.",
       },
       {
-        technology: "Flickity · Plyr",
+        technology: "Carousels and audio playback",
         purpose: "Banner carousels in the shop and playable voice messages in the support chat.",
       },
       {
-        technology: "OverlayScrollbars",
-        purpose: "Consistent scrolling for long panel tables and chat threads.",
+        technology: "Scrollable tables and chat threads",
+        purpose: "Staff can browse long order and product tables, and guests can follow longer support conversations.",
+      },
+      {
+        technology: "Back end and staff panel",
+        purpose: "Phone sign-in with a one-time code, live order status, and staff tools for orders, products, users, and support messages.",
       },
     ],
   },
@@ -1002,9 +1006,9 @@ export const workCaseStudies: Readonly<Record<string, WorkCaseStudy | undefined>
     year: "2021",
     location: "Tehran, Iran",
     industry: "Government innovation programme",
-    services: ["UI design", "Front-end development", "Responsive pages", "Data tables and charts"],
+    services: ["Web design", "Development", "Back end and admin panel", "Launch and support", "Responsive pages", "Data tables and charts"],
     languages: ["Persian"],
-    stack: ["HTML", "SCSS", "Bootstrap", "jQuery", "DataTables", "Highcharts", "Flickity", "AOS"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     domain: "daneshbonyan.isti.ir",
     launchNote: "Live · accessible in Iran only",
     brief:
@@ -1029,7 +1033,7 @@ export const workCaseStudies: Readonly<Record<string, WorkCaseStudy | undefined>
       },
     ],
     stats: [
-      { value: 26, label: "Page templates" },
+      { value: 26, label: "Page types" },
       { value: 4, label: "Searchable directories" },
       { value: 4, label: "Stages on the homepage" },
       { value: 8, label: "Technology fields" },
@@ -1172,27 +1176,31 @@ export const workCaseStudies: Readonly<Record<string, WorkCaseStudy | undefined>
       },
     ],
     outcome:
-      "The result is a complete, responsive front end of 26 right-to-left page templates: the homepage, support programmes and regulations, registration and evaluation, four directories, events, the magazine, news, the data dashboard, and contact. The portal is live at daneshbonyan.isti.ir and can be opened from inside Iran.",
+      "The portal has 26 responsive, right-to-left page types, from the homepage and programme information to registration and evaluation, four directories, events, the magazine, news, the data dashboard, and contact. The portal is live at daneshbonyan.isti.ir and can be opened from inside Iran.",
     implementation: [
       {
-        technology: "HTML · SCSS",
-        purpose: "Static right-to-left templates with shared styles for the homepage and inner pages, a mega menu, and a responsive layer for phones.",
+        technology: "Next.js · TypeScript",
+        purpose: "The Persian portal shares right-to-left layouts across programme pages, directories, events, and the data dashboard.",
       },
       {
-        technology: "Bootstrap · jQuery",
-        purpose: "The grid, accordions, tabs, modals, and the mobile menu.",
+        technology: "React · Tailwind CSS",
+        purpose: "Responsive layouts and shared components for accordions, tabs, dialogs, and navigation, including the mega menu and mobile menu.",
       },
       {
-        technology: "DataTables · Select2",
+        technology: "Sortable tables",
         purpose: "Sortable, searchable tables for the directories, with searchable drop-down filters.",
       },
       {
-        technology: "Highcharts",
+        technology: "Charts",
         purpose: "Pie and bar charts of approved companies by type and technology field.",
       },
       {
-        technology: "Flickity · AOS · countdowns",
-        purpose: "Sliders, scroll-in animations, animated counters, and live event countdowns.",
+        technology: "Carousels and countdowns",
+        purpose: "Carousels, scroll-in animations, animated counters, and live countdowns for upcoming events.",
+      },
+      {
+        technology: "Back end and admin panel",
+        purpose: "The back end supports programme content, directory data, and event registration, with an admin panel for staff.",
       },
     ],
   },
@@ -1205,9 +1213,9 @@ export const workCaseStudies: Readonly<Record<string, WorkCaseStudy | undefined>
     year: "2022",
     location: "Iran",
     industry: "Messaging app",
-    services: ["UI design", "Front-end development", "Support dashboard", "Responsive help pages"],
+    services: ["Web design", "Development", "Back end and staff panel", "Launch and support", "Support dashboard", "Responsive help pages"],
     languages: ["Persian"],
-    stack: ["HTML", "SCSS", "Bootstrap grid", "jQuery", "Chart.js", "OverlayScrollbars", "IcoMoon icons"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     domain: "eitaa.com",
     launchNote: "Internal tool · not public",
     brief:
@@ -1391,23 +1399,27 @@ export const workCaseStudies: Readonly<Record<string, WorkCaseStudy | undefined>
       ],
     },
     outcome:
-      "The result is a complete right-to-left front end of 38 screens and states: the public help centre, sign-in, and tickets, and the support desk with its dashboard, inbox, ticket view, user profile, and moderation dialogs. It was built for Eitaa's internal support team and is not public.",
+      "The right-to-left app covers 38 screens and states across the public help centre, sign-in, user tickets, and the internal support desk. Agents have a dashboard, inbox, ticket view, user profiles, and moderation tools. It was built for Eitaa's internal support team and is not public.",
     implementation: [
       {
-        technology: "HTML · SCSS",
-        purpose: "Static right-to-left templates with separate style sheets for the help centre, sign-in, tickets, dashboard, and user profile.",
+        technology: "Next.js · TypeScript",
+        purpose: "One app brings together the help centre, phone sign-in, user tickets, and the staff support desk.",
       },
       {
-        technology: "Bootstrap grid · jQuery",
-        purpose: "Layout, dialogs, filters, tags, and the mobile menu.",
+        technology: "React · Tailwind CSS",
+        purpose: "Shared right-to-left components use Persian numerals and cover dialogs, filters, tags, the mobile menu, and the three-column ticket view.",
       },
       {
-        technology: "Chart.js",
-        purpose: "The daily ticket chart on the agent dashboard, with a custom right-to-left tooltip.",
+        technology: "Charts",
+        purpose: "The agent dashboard shows daily ticket activity with a right-to-left tooltip.",
       },
       {
-        technology: "OverlayScrollbars · IcoMoon",
-        purpose: "Slim scrolling panels inside the three-column ticket view, and a custom IcoMoon icon font for the interface.",
+        technology: "Ticket view",
+        purpose: "Independently scrolling panels keep the ticket details, conversation, and user profile side by side, with shared icons across the interface.",
+      },
+      {
+        technology: "Back end and staff panel",
+        purpose: "The back end supports phone sign-in, ticket replies and attachments, and staff actions on accounts and channels.",
       },
     ],
   },

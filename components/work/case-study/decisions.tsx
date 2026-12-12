@@ -4,6 +4,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { useRef } from "react"
 import { SmoothImage } from "@/components/ui/smooth-image"
 import { BrowserFrame } from "@/components/work/case-study/browser-frame"
+import { ImageLightbox, useImageLightbox } from "@/components/work/case-study/image-lightbox"
 import type { WorkCaseStudy } from "@/content/work-case-studies"
 
 type DecisionsProps = {
@@ -15,10 +16,12 @@ function DecisionRow({
   decision,
   index,
   urlLabel,
+  onOpen,
 }: {
   decision: WorkCaseStudy["decisions"][number]
   index: number
   urlLabel: string
+  onOpen: () => void
 }) {
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
@@ -36,7 +39,7 @@ function DecisionRow({
       className={`grid items-center gap-8 md:grid-cols-12 md:gap-10 ${reverse ? "md:[&>*:first-child]:order-2" : ""}`}
     >
       <motion.div
-        className="overflow-hidden rounded-2xl will-change-transform md:col-span-7 md:rounded-3xl"
+        className="relative overflow-hidden rounded-2xl will-change-transform md:col-span-7 md:rounded-3xl"
         style={reduce ? undefined : { y: frameY }}
       >
         <BrowserFrame url={urlLabel} className="rounded-2xl md:rounded-3xl">
@@ -51,6 +54,13 @@ function DecisionRow({
             />
           </div>
         </BrowserFrame>
+        <button
+          type="button"
+          data-cursor="View"
+          aria-label={`View ${decision.title}`}
+          onClick={onOpen}
+          className="absolute inset-0 rounded-3xl focus-visible:outline-offset-[-6px]"
+        />
       </motion.div>
       <div className="md:col-span-5">
         <p className="font-mono text-xs tracking-[0.18em] text-muted uppercase">
@@ -66,6 +76,9 @@ function DecisionRow({
 }
 
 export function CaseStudyDecisions({ decisions, urlLabel }: DecisionsProps) {
+  const lightbox = useImageLightbox()
+  const images = decisions.map((decision) => ({ ...decision.image, caption: decision.title }))
+
   return (
     <section
       data-header="light"
@@ -81,10 +94,22 @@ export function CaseStudyDecisions({ decisions, urlLabel }: DecisionsProps) {
         </h2>
         <div className="mt-12 space-y-20 md:mt-16 md:space-y-28">
           {decisions.map((decision, index) => (
-            <DecisionRow key={decision.title} decision={decision} index={index} urlLabel={urlLabel} />
+            <DecisionRow
+              key={decision.title}
+              decision={decision}
+              index={index}
+              urlLabel={urlLabel}
+              onOpen={() => lightbox.open(index)}
+            />
           ))}
         </div>
       </div>
+      <ImageLightbox
+        images={images}
+        index={lightbox.index}
+        onClose={lightbox.close}
+        onIndexChange={lightbox.open}
+      />
     </section>
   )
 }

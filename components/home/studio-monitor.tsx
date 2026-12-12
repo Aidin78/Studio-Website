@@ -1,9 +1,9 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react"
 import { type PointerEvent, type ReactNode, type RefObject, useEffect, useRef, useState } from "react"
+import { SmoothImage } from "@/components/ui/smooth-image"
 import { site } from "@/content/site"
 
 type ReelMedia = { mp4: string; webm?: string; poster: string; domain: string }
@@ -33,7 +33,7 @@ export function CompactMonitor({ project, reel }: { project: Project; reel: Reel
   return (
     <div className="reel-monitor-compact">
       <MonitorFrame project={project} domain={reel.domain}>
-        <Image src={reel.poster} alt="" fill sizes="(min-width: 768px) calc(100vw - 5rem), calc(100vw - 2.5rem)" className="object-cover object-top" />
+        <SmoothImage src={reel.poster} alt="" fill sizes="(min-width: 768px) calc(100vw - 5rem), calc(100vw - 2.5rem)" className="object-cover object-top" />
       </MonitorFrame>
     </div>
   )
@@ -162,7 +162,7 @@ export function StudioMonitor({ active, reels, section }: { active: number; reel
               <div key={slug} className="reel-monitor-layer"
                 data-position={index === active ? "current" : index === change.previous ? "outgoing" : "idle"}
                 data-wipe={index === active && change.previous !== -1}>
-                <Image src={reels[slug].poster} alt="" fill sizes="60vw" className="object-cover object-top" />
+                <SmoothImage src={reels[slug].poster} alt="" fill sizes="60vw" className="object-cover object-top" />
                 {ready && <ReelVideo reel={reels[slug]} play={visible && index === active} />}
               </div>
             ))}
@@ -171,7 +171,7 @@ export function StudioMonitor({ active, reels, section }: { active: number; reel
           <div className="reel-monitor-phones" aria-hidden="true">
             {projects.map(({ slug, mobileImage }, index) => (
               <div key={slug} className="reel-monitor-phone" data-current={index === active}>
-                <div><Image src={mobileImage} alt="" fill sizes="(min-width: 1344px) 140px, 11vw" className="object-cover object-top" /></div>
+                <div><SmoothImage src={mobileImage} alt="" fill sizes="(min-width: 1344px) 140px, 11vw" className="object-cover object-top" /></div>
               </div>
             ))}
           </div>

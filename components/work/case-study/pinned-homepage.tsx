@@ -11,6 +11,7 @@ import {
 import { useEffect, useRef, useState } from "react"
 import { SmoothImage } from "@/components/ui/smooth-image"
 import { BrowserFrame } from "@/components/work/case-study/browser-frame"
+import { ImageLightbox, useImageLightbox } from "@/components/work/case-study/image-lightbox"
 import type { WorkCaseStudy } from "@/content/work-case-studies"
 
 type PinnedHomepageProps = {
@@ -25,7 +26,9 @@ export function PinnedHomepage({ fullHomepage, homepageSections, urlLabel }: Pin
   const reduce = useReducedMotion()
   const [active, setActive] = useState(0)
   const [travel, setTravel] = useState(0)
+  const [imageHeight, setImageHeight] = useState<number>()
   const [wide, setWide] = useState(false)
+  const lightbox = useImageLightbox()
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 900px)")
@@ -43,6 +46,8 @@ export function PinnedHomepage({ fullHomepage, homepageSections, urlLabel }: Pin
       const width = node.clientWidth
       if (!width) return
       const renderedHeight = (width / fullHomepage.width) * fullHomepage.height
+      // A page shorter than the frame would leave an empty band below it: shrink the frame to fit.
+      setImageHeight(renderedHeight)
       setTravel(Math.max(0, renderedHeight - node.clientHeight))
     }
 
@@ -52,7 +57,8 @@ export function PinnedHomepage({ fullHomepage, homepageSections, urlLabel }: Pin
     return () => observer.disconnect()
   }, [fullHomepage.height, fullHomepage.width])
 
-  const scrub = wide && !reduce
+  // Pin and scrub only when the page is taller than its frame; a short page has nothing to scroll.
+  const scrub = wide && !reduce && travel > 24
   const { scrollYProgress } = useScroll({
     target: section,
     offset: ["start start", "end end"],
@@ -113,21 +119,20 @@ export function PinnedHomepage({ fullHomepage, homepageSections, urlLabel }: Pin
                 )
               })}
             </ol>
-            <a
-              href={fullHomepage.src}
-              target="_blank"
-              rel="noopener"
-              className="draw-line mt-6 inline-block text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4"
+            <button
+              type="button"
+              onClick={() => lightbox.open(0)}
+              className="draw-line mt-6 inline-block text-left text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4"
             >
-              Open the full-size homepage <span aria-hidden="true">↗</span>
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+              Open the full-size homepage
+            </button>
           </div>
 
           <div className="min-[900px]:col-span-7">
             <BrowserFrame url={urlLabel} className="rounded-2xl md:rounded-3xl">
               <div
                 ref={frame}
+                style={imageHeight ? { maxHeight: imageHeight } : undefined}
                 className={
                   scrub
                     ? "relative h-[75svh] overflow-hidden"
@@ -160,6 +165,13 @@ export function PinnedHomepage({ fullHomepage, homepageSections, urlLabel }: Pin
           </div>
         </div>
       </div>
+      <ImageLightbox
+        images={[{ ...fullHomepage, caption: "The complete homepage" }]}
+        index={lightbox.index}
+        onClose={lightbox.close}
+        onIndexChange={lightbox.open}
+        variant="page"
+      />
     </section>
   )
 }

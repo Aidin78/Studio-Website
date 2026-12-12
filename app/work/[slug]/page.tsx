@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
@@ -10,6 +9,7 @@ import { SiteHeader } from "@/components/site-header"
 import { NextProject } from "@/components/work/case-study/next-project"
 import { ProjectCaseStudy } from "@/components/work/project-case-study"
 import { ProjectCTA } from "@/components/work/project-cta"
+import { SmoothImage } from "@/components/ui/smooth-image"
 import { archive, getWorkEntry, getWorkSlug, site } from "@/content/site"
 import { workCaseStudies } from "@/content/work-case-studies"
 import { pageMetadata } from "../../seo"
@@ -120,7 +120,7 @@ async function ProjectContent({ params }: WorkPageProps) {
             </header>
 
             <div className="relative mt-12 aspect-[4/3] overflow-hidden rounded-2xl bg-ink-2 md:mt-16 md:aspect-[16/9]">
-              <Image
+              <SmoothImage
                 src={project.image}
                 alt={project.imageAlt}
                 fill

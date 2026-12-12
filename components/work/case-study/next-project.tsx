@@ -1,8 +1,8 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { RollText } from "@/components/ui/roll-text"
+import { SmoothImage } from "@/components/ui/smooth-image"
 import { archive, getWorkEntry, getWorkSlug } from "@/content/site"
 
 type NextProjectProps = {
@@ -25,11 +25,12 @@ export function NextProject({ currentSlug }: NextProjectProps) {
         className="case-study-next group relative flex min-h-[80svh] items-end overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-[-8px]"
       >
         <div className="absolute inset-0">
-          <Image
+          <SmoothImage
             src={next.image}
             alt=""
             fill
             sizes="100vw"
+            tone="ink"
             className="object-cover opacity-45 transition-[scale,opacity] duration-1000 ease-out-expo group-hover:scale-105 group-hover:opacity-70"
           />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/20" />
