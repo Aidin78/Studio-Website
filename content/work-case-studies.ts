@@ -1196,4 +1196,219 @@ export const workCaseStudies: Readonly<Record<string, WorkCaseStudy | undefined>
       },
     ],
   },
+  eitaa: {
+    title: "Eitaa",
+    summary:
+      "A help centre and support desk for Eitaa, an Iranian messaging app: self-service answers and tickets for users, and an inbox, ticket view, and moderation tools for the support team.",
+    statement: "One place where a user asks for help, and one desk where the team answers, resolves, and moderates.",
+    client: "Eitaa",
+    year: "2022",
+    location: "Iran",
+    industry: "Messaging app",
+    services: ["UI design", "Front-end development", "Support dashboard", "Responsive help pages"],
+    languages: ["Persian"],
+    stack: ["HTML", "SCSS", "Bootstrap grid", "jQuery", "Chart.js", "OverlayScrollbars", "IcoMoon icons"],
+    domain: "eitaa.com",
+    launchNote: "Internal tool · not public",
+    brief:
+      "Eitaa's users come to support with the same few problems: a login code that never arrives, a blocked channel, an ad they want to run, a payment that failed, or an account they want to report. The app needed a help centre that answers the common questions before a ticket is opened, a simple way to open and follow a ticket, and a desk where support agents can work through the queue and act on accounts and channels without leaving the ticket.",
+    approach:
+      "The public side starts with one search field and four topics: advertising, services, support, and reporting. Anything the answers do not solve becomes a ticket after a phone-number sign-in, and the user follows it as a conversation. The agent side is a three-column desk: the ticket's details and tags, the conversation, and the user's profile side by side. From the profile, an agent can open the user's channels and apply warnings, blocks, and account restrictions in dialogs that keep the ticket in view.",
+    identity:
+      "Eitaa's orange leads the calls to action, active menu items, and alerts, and a deep teal carries headings and confirmations. Everything else is quiet: white cards on a light grey ground, slate labels, and a single Persian typeface, Yekan Bakh, with Persian numerals throughout.",
+    palette: [
+      { name: "Eitaa orange", hex: "#FF8100" },
+      { name: "Apricot", hex: "#FFAC58" },
+      { name: "Teal", hex: "#0A9B94" },
+      { name: "Charcoal", hex: "#30373D" },
+      { name: "Slate", hex: "#6B7885" },
+      { name: "Mist", hex: "#DBE8F2" },
+    ],
+    typography: [
+      {
+        family: "Yekan Bakh",
+        role: "Persian interface with Persian numerals",
+        sample: "پشتیبانی ایتا پاسخگوی شماست",
+      },
+    ],
+    stats: [
+      { value: 38, label: "Screens and states" },
+      { value: 2, label: "Sides: users and agents" },
+      { value: 17, label: "Dialog states" },
+      { value: 6, label: "Ticket topics" },
+    ],
+    reel: {
+      mp4: "/work/eitaa/eitaa-reel.mp4",
+      webm: "/work/eitaa/eitaa-reel.webm",
+      poster: "/work/eitaa/eitaa-reel-poster.webp",
+      width: 1920,
+      height: 1200,
+      caption: "From the help centre and a user's ticket to the agent dashboard, the inbox, and a moderation dialog.",
+    },
+    photos: [],
+    screens: [
+      {
+        src: "/work/eitaa/help-search.webp",
+        alt: "Help centre search results with the first answer expanded",
+        width: 2400,
+        height: 1500,
+        caption: "Search answers before opening a ticket",
+      },
+      {
+        src: "/work/eitaa/sign-in.webp",
+        alt: "Sign-in screen asking for a phone number",
+        width: 2400,
+        height: 1500,
+        caption: "Sign in with a phone number",
+      },
+      {
+        src: "/work/eitaa/my-tickets.webp",
+        alt: "A user's ticket list with ticket numbers, dates, topics, and statuses",
+        width: 2400,
+        height: 1500,
+        caption: "A user's tickets and their status",
+      },
+      {
+        src: "/work/eitaa/ticket-conversation.webp",
+        alt: "A ticket conversation between a user and a support agent with an attached file",
+        width: 2400,
+        height: 1500,
+        caption: "The ticket as a conversation",
+      },
+    ],
+    mobileScreens: [
+      {
+        src: "/work/eitaa/mobile-help.webp",
+        alt: "Mobile help centre with search and stacked topic cards",
+        width: 1170,
+        height: 2532,
+        caption: "Help centre",
+      },
+      {
+        src: "/work/eitaa/mobile-menu.webp",
+        alt: "Open mobile menu of the help centre",
+        width: 1170,
+        height: 2532,
+        caption: "Menu",
+      },
+      {
+        src: "/work/eitaa/mobile-sign-in.webp",
+        alt: "Mobile sign-in with a phone number field",
+        width: 1170,
+        height: 2532,
+        caption: "Sign in",
+      },
+      {
+        src: "/work/eitaa/mobile-tickets.webp",
+        alt: "Mobile ticket list with statuses",
+        width: 1170,
+        height: 2532,
+        caption: "Tickets",
+      },
+    ],
+    fullHomepage: {
+      src: "/work/eitaa/help-full.webp",
+      alt: "Complete Eitaa help centre home from the search field through the four topics to the support call to action",
+      width: 1440,
+      height: 914,
+    },
+    homepageSections: [
+      {
+        title: "Ask first",
+        description: "A single search field at the top, so a user can type the problem in their own words before choosing a category.",
+      },
+      {
+        title: "Four topics",
+        description: "Advertising, services, support, and reporting, each with the three questions people ask most.",
+      },
+      {
+        title: "Then a person",
+        description: "If the answers are not enough, one button opens a ticket, next to a running count of questions answered so far.",
+      },
+    ],
+    decisions: [
+      {
+        title: "An inbox that filters itself",
+        description:
+          "Agents sort the queue by date or activity and filter by topic, status, and their own replies. Active filters stay on screen as chips, and each row shows the last person who replied and the next action: reply, close, or reopen.",
+        image: {
+          src: "/work/eitaa/ticket-inbox.webp",
+          alt: "Agent ticket inbox with filter chips and rows of tickets with responders, statuses, and actions",
+          width: 2400,
+          height: 1500,
+        },
+      },
+      {
+        title: "The ticket and the user side by side",
+        description:
+          "The ticket view has three columns: the ticket's number, topic, status, and tags; the conversation with files; and the user's profile and sessions. The agent never has to look the user up somewhere else.",
+        image: {
+          src: "/work/eitaa/agent-ticket-detail.webp",
+          alt: "Agent ticket view with ticket details, the conversation, and the user's profile in three columns",
+          width: 2400,
+          height: 1500,
+        },
+      },
+      {
+        title: "Moderation in one dialog",
+        description:
+          "Restrictions are a checklist, from blocking messages to non-contacts to removing an account, with a duration, a message to the user, and an optional SMS. The same pattern covers warnings, channel blocks, and removals.",
+        image: {
+          src: "/work/eitaa/account-restriction.webp",
+          alt: "Account restriction dialog with a checklist of restrictions, a duration field, and a message to the user",
+          width: 2400,
+          height: 1500,
+        },
+      },
+    ],
+    backOffice: {
+      statement: "Behind the help centre, a desk for the support team.",
+      description:
+        "Each agent starts from a dashboard with their own figures and a daily ticket chart, then opens a user's profile to see their channels, past blocks, warnings, and restrictions, and acts on a channel from its own details.",
+      note: "The support desk is in Persian. All names, tickets, and channels shown are sample data.",
+      screens: [
+        {
+          src: "/work/eitaa/dashboard.webp",
+          alt: "Agent dashboard with a greeting, three counters, and a daily ticket chart",
+          width: 2400,
+          height: 1500,
+          caption: "The agent's dashboard",
+        },
+        {
+          src: "/work/eitaa/user-profile.webp",
+          alt: "User profile with account details, tags, active channels, removed channels, warnings, and restrictions",
+          width: 2400,
+          height: 1500,
+          caption: "A user's profile and channels",
+        },
+        {
+          src: "/work/eitaa/channel-details.webp",
+          alt: "Channel details dialog with moderation options",
+          width: 2400,
+          height: 1500,
+          caption: "Channel details and actions",
+        },
+      ],
+    },
+    outcome:
+      "The result is a complete right-to-left front end of 38 screens and states: the public help centre, sign-in, and tickets, and the support desk with its dashboard, inbox, ticket view, user profile, and moderation dialogs. It was built for Eitaa's internal support team and is not public.",
+    implementation: [
+      {
+        technology: "HTML · SCSS",
+        purpose: "Static right-to-left templates with separate style sheets for the help centre, sign-in, tickets, dashboard, and user profile.",
+      },
+      {
+        technology: "Bootstrap grid · jQuery",
+        purpose: "Layout, dialogs, filters, tags, and the mobile menu.",
+      },
+      {
+        technology: "Chart.js",
+        purpose: "The daily ticket chart on the agent dashboard, with a custom right-to-left tooltip.",
+      },
+      {
+        technology: "OverlayScrollbars · IcoMoon",
+        purpose: "Slim scrolling panels inside the three-column ticket view, and a custom IcoMoon icon font for the interface.",
+      },
+    ],
+  },
 }

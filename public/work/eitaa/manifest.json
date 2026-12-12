@@ -1,0 +1,180 @@
+[
+  {
+    "file": "help-home.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 68032,
+    "page": "/home-2.html",
+    "description": "The Persian help centre shows the hamburger menu, search, four service categories, and a support entry point."
+  },
+  {
+    "file": "help-search.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 61502,
+    "page": "/home--full.html",
+    "description": "The Persian help centre shows the hamburger menu and a list of search results with the first answer expanded."
+  },
+  {
+    "file": "sign-in.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 20658,
+    "page": "/sign-in-1.html",
+    "description": "The public sign-in page shows the hamburger header and the form for requesting a login code by phone."
+  },
+  {
+    "file": "my-tickets.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 53874,
+    "page": "/ticket.html",
+    "description": "The customer ticket list shows subjects, dates, tracking codes, and status badges under the hamburger header."
+  },
+  {
+    "file": "ticket-conversation.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 53138,
+    "page": "/ticket-info.html",
+    "description": "The customer ticket shows the conversation about a missing login code and replies from آرش نوبهار."
+  },
+  {
+    "file": "dashboard.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 46312,
+    "page": "/dashboard-main.html",
+    "description": "The dashboard greets آرش نوبهار above the activity counters and ticket trend chart, with the full agent sidebar visible."
+  },
+  {
+    "file": "ticket-inbox.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 88608,
+    "page": "/dashboard-ticket.html",
+    "description": "The agent inbox shows the ticket queue with responder names, status badges, and search filters."
+  },
+  {
+    "file": "agent-ticket-detail.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 76204,
+    "page": "/dahboard-ticketInfo.html",
+    "description": "The agent ticket view shows the login code conversation, customer initials, topic tags, and ticket actions."
+  },
+  {
+    "file": "user-profile.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 98142,
+    "page": "/user-1.html",
+    "description": "The agent user profile shows the customer’s initials, account details, tags, and channel list."
+  },
+  {
+    "file": "channel-details.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 81810,
+    "page": "/user-3.html",
+    "description": "A channel information and moderation dialog overlays the customer’s channel list and account tags."
+  },
+  {
+    "file": "account-restriction.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 73718,
+    "page": "/user-18.html",
+    "description": "The account restriction dialog shows checkboxes for individual permissions, a duration field, and a notes area."
+  },
+  {
+    "file": "mobile-help.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 66488,
+    "page": "/home-2.html",
+    "description": "The mobile help centre keeps the original hamburger and shows search above stacked service cards."
+  },
+  {
+    "file": "mobile-sign-in.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 25432,
+    "page": "/sign-in-1.html",
+    "description": "The mobile sign-in screen shows the phone-number field and the button to request a login code."
+  },
+  {
+    "file": "mobile-tickets.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 59310,
+    "page": "/ticket.html",
+    "description": "The mobile customer ticket list stacks request details alongside open and closed status labels."
+  },
+  {
+    "file": "mobile-menu.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 67450,
+    "page": "/home-2.html",
+    "description": "The mobile hamburger opens a list of links to Home, FAQ, Support, and the Eitta website."
+  },
+  {
+    "file": "help-full.webp",
+    "width": 1440,
+    "height": 914,
+    "bytes": 37722,
+    "page": "/home-2.html",
+    "description": "The complete help centre home includes the hamburger header, search, service cards, and support section."
+  },
+  {
+    "file": "dashboard-full.webp",
+    "width": 1440,
+    "height": 959,
+    "bytes": 25674,
+    "page": "/dashboard-main.html",
+    "description": "The complete agent overview includes the greeting for آرش نوبهار, activity counters, date filters, and ticket trend chart."
+  },
+  {
+    "file": "../eitaa.jpg",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 189968,
+    "page": "/dashboard-main.html",
+    "description": "The archive JPEG shows the desktop dashboard greeting for آرش نوبهار, activity counters, ticket chart, and full sidebar."
+  },
+  {
+    "file": "../thumbs/eitaa.webp",
+    "width": 1440,
+    "height": 1080,
+    "bytes": 32394,
+    "page": "/dashboard-main.html",
+    "description": "The 4:3 dashboard crop retains the greeting for آرش نوبهار, activity counters, ticket trend, and sidebar."
+  },
+  {
+    "file": "eitaa-reel-poster.webp",
+    "width": 1920,
+    "height": 1200,
+    "bytes": 55508,
+    "page": "/home-2.html",
+    "description": "The opening reel frame shows the Persian help centre’s original hamburger header, search field, and category cards."
+  },
+  {
+    "file": "eitaa-reel.mp4",
+    "width": 1920,
+    "height": 1200,
+    "bytes": 3182765,
+    "duration": 36.233333,
+    "page": "/home-2.html",
+    "description": "The reel follows the Persian help centre, phone sign-in, and customer conversation before showing the dashboard for آرش نوبهار, agent inbox, ticket detail, user profile, and channel dialog."
+  },
+  {
+    "file": "eitaa-reel.webm",
+    "width": 1920,
+    "height": 1200,
+    "bytes": 2563307,
+    "duration": 36.233,
+    "page": "/home-2.html",
+    "description": "The reel follows the Persian help centre, phone sign-in, and customer conversation before showing the dashboard for آرش نوبهار, agent inbox, ticket detail, user profile, and channel dialog."
+  }
+]
