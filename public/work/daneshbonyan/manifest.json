@@ -1,0 +1,156 @@
+[
+  {
+    "file": "home-hero.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 87646,
+    "page": "/index.html",
+    "description": "The homepage hero, complete desktop navigation, Persian headline, and search field."
+  },
+  {
+    "file": "company-directory.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 187594,
+    "page": "/inpage – 4.html",
+    "description": "The company directory title and introduction above its search filters and first results."
+  },
+  {
+    "file": "dashboard.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 95520,
+    "page": "/inpage – 25.html",
+    "description": "The national data dashboard with company counts, technology breakdowns, and full desktop navigation."
+  },
+  {
+    "file": "events.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 236812,
+    "page": "/inpage – 21.html",
+    "description": "The events directory with its featured health technology event, search controls, and first event cards."
+  },
+  {
+    "file": "event-detail.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 198608,
+    "page": "/inpage – 22.html",
+    "description": "The full health technology event headline, conference photograph, organizer, and ticket controls."
+  },
+  {
+    "file": "technology-needs.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 199094,
+    "page": "/inpage – 19.html",
+    "description": "The technology needs directory with desktop navigation, search, categories, and challenge cards."
+  },
+  {
+    "file": "products-directory.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 108904,
+    "page": "/inpage – 6.html",
+    "description": "The full desktop navigation above the searchable taxonomy for approved products and services."
+  },
+  {
+    "file": "registration.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 146040,
+    "page": "/inpage – 14.html",
+    "description": "The desktop registration and evaluation hub with its featured guide and company resources."
+  },
+  {
+    "file": "magazine.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 233300,
+    "page": "/inpage – 23.html",
+    "description": "The desktop magazine’s featured editorial story and first row of illustrated news cards."
+  },
+  {
+    "file": "mobile-home.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 89484,
+    "page": "/index.html",
+    "description": "The mobile homepage with its compact navigation, hero, and search."
+  },
+  {
+    "file": "mobile-menu.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 28994,
+    "page": "/index.html",
+    "description": "The open mobile navigation drawer with Persian portal section links."
+  },
+  {
+    "file": "mobile-dashboard.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 78952,
+    "page": "/inpage – 25.html",
+    "description": "The mobile data dashboard with its national company total and category breakdown."
+  },
+  {
+    "file": "mobile-events.webp",
+    "width": 1170,
+    "height": 2532,
+    "bytes": 144130,
+    "page": "/inpage – 21.html",
+    "description": "The mobile events directory with the featured event photograph and registration button."
+  },
+  {
+    "file": "home-full.webp",
+    "width": 1440,
+    "height": 3334,
+    "bytes": 270110,
+    "page": "/index.html",
+    "description": "The complete homepage, including its hero, service pathways, featured event, news, company figures, and footer."
+  },
+  {
+    "file": "../daneshbonyan.jpg",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 248946,
+    "page": "/index.html",
+    "description": "The homepage hero and site navigation at the wide desktop breakpoint."
+  },
+  {
+    "file": "../thumbs/daneshbonyan.webp",
+    "width": 1440,
+    "height": 1080,
+    "bytes": 57874,
+    "page": "/index.html",
+    "description": "A 4:3 crop of the homepage hero, logo, headline, and menu."
+  },
+  {
+    "file": "daneshbonyan-reel-poster.webp",
+    "width": 1920,
+    "height": 1200,
+    "bytes": 74296,
+    "page": "/index.html",
+    "description": "The reel’s opening frame showing the homepage hero and the complete desktop navigation."
+  },
+  {
+    "file": "daneshbonyan-reel.mp4",
+    "width": 1920,
+    "height": 1200,
+    "bytes": 5808131,
+    "duration": 37.0,
+    "page": "/index.html",
+    "description": "The desktop Persian portal tour scrolls through the homepage, company directory, data dashboard, events directory, and event registration page."
+  },
+  {
+    "file": "daneshbonyan-reel.webm",
+    "width": 1920,
+    "height": 1200,
+    "bytes": 3957003,
+    "duration": 37.0,
+    "page": "/index.html",
+    "description": "The desktop Persian portal tour scrolls through the homepage, company directory, data dashboard, events directory, and event registration page."
+  }
+]

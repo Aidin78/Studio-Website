@@ -11,7 +11,7 @@ export const archive = [
   { title: "Clean Road", businessType: "Industrial manufacturer", service: "Website development and launch", thumb: "/work/thumbs/cleanroad.webp", image: "/work/cleanroad.jpg", imageSize: landscapeImageSize },
   { title: "Hamurabi Iraq", businessType: "Legal studio", service: "Website development", thumb: "/work/thumbs/hammurabi.webp", image: "/work/hammurabi.jpg", imageSize: landscapeImageSize },
   { title: "Bellboy", businessType: "Villa services", service: "Website and product development", thumb: "/work/thumbs/bellboy.webp", image: "/work/bellboy.jpg", imageSize: landscapeImageSize },
-  { title: "Daneshbonyan", businessType: "Knowledge enterprises", service: "Portal development", thumb: "/work/thumbs/daneshbonyan.webp", image: "/work/daneshbonyan.png", imageSize: portraitImageSize },
+  { title: "Daneshbonyan", businessType: "Government innovation programme", service: "Portal design and development", thumb: "/work/thumbs/daneshbonyan.webp", image: "/work/daneshbonyan.jpg", imageSize: landscapeImageSize },
   { title: "Eitta", businessType: "Support desk", service: "Admin panel", thumb: "/work/thumbs/eitta.webp", image: "/work/eitta.png", imageSize: portraitImageSize },
   { title: "Sanjabak", businessType: "Publisher dashboard", service: "Product design and development", thumb: "/work/thumbs/sanjabak.webp", image: "/work/sanjabak.png", imageSize: portraitImageSize },
   { title: "VOD", businessType: "Video platform", service: "Product design and development", thumb: "/work/thumbs/vod.webp", image: "/work/vod.png", imageSize: portraitImageSize },

@@ -993,4 +993,207 @@ export const workCaseStudies: Readonly<Record<string, WorkCaseStudy | undefined>
       },
     ],
   },
+  daneshbonyan: {
+    title: "Daneshbonyan",
+    summary:
+      "The public portal of Iran's knowledge-based companies programme: support programmes, company evaluation, searchable directories, events, and national figures in one Persian website.",
+    statement: "Thousands of companies, more than a hundred support programmes, and one portal that shows each company where to start.",
+    client: "Vice Presidency for Science and Technology",
+    year: "2021",
+    location: "Tehran, Iran",
+    industry: "Government innovation programme",
+    services: ["UI design", "Front-end development", "Responsive pages", "Data tables and charts"],
+    languages: ["Persian"],
+    stack: ["HTML", "SCSS", "Bootstrap", "jQuery", "DataTables", "Highcharts", "Flickity", "AOS"],
+    domain: "daneshbonyan.isti.ir",
+    launchNote: "Live · accessible in Iran only",
+    brief:
+      "The knowledge-based companies programme certifies technology companies and gives them access to tax exemptions, loans, insurance support, military-service placements, and export help. Its information was spread across circulars, regulations, and separate systems. The portal had to explain the programme to a company that has never applied, guide applicants through evaluation, and give approved companies, evaluators, and investors a place to look things up.",
+    approach:
+      "The homepage sorts everything into four stages a company moves through: getting started, capacity building, support, and market. Each stage leads to its own pages. The reference content became searchable directories with filters: approved companies, evaluators and brokerages, products and services, and technology needs. Long rules and support programmes are split into accordions, and events run from a filterable list to a detail page with a schedule and ticket registration.",
+    identity:
+      "A bright cyan header and navy type give a government programme an open, modern face. Peach marks calls to action, counters, and highlights, and light washes of both colours separate the sections. Yekan Bakh carries the whole interface, from its heavy weight in headlines to the regular weight in long tables.",
+    palette: [
+      { name: "Navy", hex: "#063C8F" },
+      { name: "Cyan", hex: "#2CCDEA" },
+      { name: "Peach", hex: "#FEAF89" },
+      { name: "Peach wash", hex: "#FFF3ED" },
+      { name: "Ice", hex: "#DEFAFF" },
+      { name: "Grey", hex: "#666666" },
+    ],
+    typography: [
+      {
+        family: "Yekan Bakh",
+        role: "Persian interface, from Hairline to Fat",
+        sample: "سامانه اطلاع‌رسانی رویدادهای دانش‌بنیان",
+      },
+    ],
+    stats: [
+      { value: 26, label: "Page templates" },
+      { value: 4, label: "Searchable directories" },
+      { value: 4, label: "Stages on the homepage" },
+      { value: 8, label: "Technology fields" },
+    ],
+    reel: {
+      mp4: "/work/daneshbonyan/daneshbonyan-reel.mp4",
+      webm: "/work/daneshbonyan/daneshbonyan-reel.webm",
+      poster: "/work/daneshbonyan/daneshbonyan-reel-poster.webp",
+      width: 1920,
+      height: 1200,
+      caption: "From the homepage to the company directory, the data dashboard, events, and technology needs.",
+    },
+    photos: [],
+    screens: [
+      {
+        src: "/work/daneshbonyan/technology-needs.webp",
+        alt: "Technology needs directory with search, field filters, technology categories, and need cards",
+        width: 2400,
+        height: 1500,
+        caption: "Technology needs from industry, by field and province",
+      },
+      {
+        src: "/work/daneshbonyan/products-directory.webp",
+        alt: "Products and services directory with a downloadable list and a searchable tree of technology fields",
+        width: 2400,
+        height: 1500,
+        caption: "Approved products and services as a searchable tree",
+      },
+      {
+        src: "/work/daneshbonyan/events.webp",
+        alt: "Events directory with a featured health technology event and filters for city and topic",
+        width: 2400,
+        height: 1500,
+        caption: "Events with a featured pick and filters",
+      },
+      {
+        src: "/work/daneshbonyan/registration.webp",
+        alt: "Registration and evaluation hub with a slider, evaluation guides, and a downloadable handbook",
+        width: 2400,
+        height: 1500,
+        caption: "Registration and evaluation, step by step",
+      },
+      {
+        src: "/work/daneshbonyan/magazine.webp",
+        alt: "Daneshbonyan magazine with a featured story and rows of news cards",
+        width: 2400,
+        height: 1500,
+        caption: "The magazine: news, events, videos, and podcasts",
+      },
+    ],
+    mobileScreens: [
+      {
+        src: "/work/daneshbonyan/mobile-home.webp",
+        alt: "Mobile homepage with the hero illustration, search, and the first stage card",
+        width: 1170,
+        height: 2532,
+        caption: "Homepage",
+      },
+      {
+        src: "/work/daneshbonyan/mobile-menu.webp",
+        alt: "Open mobile menu with the portal's main sections",
+        width: 1170,
+        height: 2532,
+        caption: "Menu",
+      },
+      {
+        src: "/work/daneshbonyan/mobile-dashboard.webp",
+        alt: "Mobile data dashboard with the national company total and counts by type",
+        width: 1170,
+        height: 2532,
+        caption: "Data dashboard",
+      },
+      {
+        src: "/work/daneshbonyan/mobile-events.webp",
+        alt: "Mobile events page with a featured event photo, its date, price, and a register button",
+        width: 1170,
+        height: 2532,
+        caption: "Events",
+      },
+    ],
+    fullHomepage: {
+      src: "/work/daneshbonyan/home-full.webp",
+      alt: "Complete Daneshbonyan homepage from the hero and search through the four stages, featured event, news, figures, and footer",
+      width: 1440,
+      height: 3334,
+    },
+    homepageSections: [
+      {
+        title: "Ask or search",
+        description: "An illustrated hero with one search field, so a visitor can type a question before learning the structure of the site.",
+      },
+      {
+        title: "Four stages",
+        description:
+          "Getting started, capacity building, support, and market: four cards that send a company to the pages for where it is now.",
+      },
+      {
+        title: "What's next",
+        description:
+          "The next big event with a live countdown beside the latest technology need from industry, then the newest programme news.",
+      },
+      {
+        title: "The programme in numbers",
+        description: "A short introduction to the evaluation working group beside counters for approved companies by type.",
+      },
+    ],
+    decisions: [
+      {
+        title: "Directories you can filter",
+        description:
+          "Approved companies are a searchable table with filters for name, type, field, and province, and charts below it show how the companies split by type and technology field. Evaluators, products, and technology needs follow the same pattern.",
+        image: {
+          src: "/work/daneshbonyan/company-directory.webp",
+          alt: "Approved companies directory with a filter bar above a right-to-left table of companies",
+          width: 2400,
+          height: 1500,
+        },
+      },
+      {
+        title: "National figures on one page",
+        description:
+          "The data dashboard gathers the programme's numbers: approved companies by type and technology field, the same figures for each province, and the support granted. Each figure is large, with a dotted breakdown under it.",
+        image: {
+          src: "/work/daneshbonyan/dashboard.webp",
+          alt: "Data dashboard with large company totals and breakdowns by type and technology field",
+          width: 2400,
+          height: 1500,
+        },
+      },
+      {
+        title: "From event to ticket on one page",
+        description:
+          "An event page keeps the date, price, discount code, and register button in a sticky sidebar, while the visitor reads the introduction, speakers, the day-by-day schedule, and the questions below.",
+        image: {
+          src: "/work/daneshbonyan/event-detail.webp",
+          alt: "Event detail page with the event photo, details, and a registration panel with a discount code field",
+          width: 2400,
+          height: 1500,
+        },
+      },
+    ],
+    outcome:
+      "The result is a complete, responsive front end of 26 right-to-left page templates: the homepage, support programmes and regulations, registration and evaluation, four directories, events, the magazine, news, the data dashboard, and contact. The portal is live at daneshbonyan.isti.ir and can be opened from inside Iran.",
+    implementation: [
+      {
+        technology: "HTML · SCSS",
+        purpose: "Static right-to-left templates with shared styles for the homepage and inner pages, a mega menu, and a responsive layer for phones.",
+      },
+      {
+        technology: "Bootstrap · jQuery",
+        purpose: "The grid, accordions, tabs, modals, and the mobile menu.",
+      },
+      {
+        technology: "DataTables · Select2",
+        purpose: "Sortable, searchable tables for the directories, with searchable drop-down filters.",
+      },
+      {
+        technology: "Highcharts",
+        purpose: "Pie and bar charts of approved companies by type and technology field.",
+      },
+      {
+        technology: "Flickity · AOS · countdowns",
+        purpose: "Sliders, scroll-in animations, animated counters, and live event countdowns.",
+      },
+    ],
+  },
 }

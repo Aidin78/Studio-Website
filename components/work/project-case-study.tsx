@@ -25,7 +25,7 @@ export function ProjectCaseStudy({ caseStudy }: ProjectCaseStudyProps) {
       <ExpandingReel reel={caseStudy.reel} urlLabel={urlLabel} title={caseStudy.title} />
       <CaseStudyOverview caseStudy={caseStudy} />
       <CaseStudyStats stats={caseStudy.stats} />
-      <PhotoMarquee photos={caseStudy.photos} title={caseStudy.photosTitle} />
+      {caseStudy.photos.length > 0 ? <PhotoMarquee photos={caseStudy.photos} title={caseStudy.photosTitle} /> : null}
       <CaseStudyDecisions decisions={caseStudy.decisions} urlLabel={urlLabel} />
       <ScreensGallery screens={caseStudy.screens} />
       <PinnedHomepage
